@@ -1,0 +1,39 @@
+{
+  "name": "validate-all-competency-packs",
+  "version": "1.0.0",
+  "description": "Enhanced Validate All Competency Packs skill migrated from olaf-specific-tools competency",
+  "pack": "olaf-specific-tools",
+  "protocol": "Propose-Act",
+  "dependencies": {
+    "templates": [],
+    "tools": [],
+    "external": []
+  },
+  "metadata": {
+    "category": "olaf-specific-tools",
+    "complexity": "standard",
+    "usage_frequency": "medium",
+    "id": "validate-all-competency-packs",
+    "name": "validate-all-competency-packs",
+    "description": "Enhanced Validate All Competency Packs skill migrated from olaf-specific-tools competency",
+    "shortDescription": "Enhanced Validate All Competency Packs skill migrated from olaf-specific-tools competency",
+    "objectives": [
+      "Use the validate-all-competency-packs skill"
+    ],
+    "tags": [
+      "olaf-specific-tools"
+    ],
+    "status": "experimental",
+    "exposure": "export",
+    "version": "1.0.0",
+    "protocol": "Propose-Act"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "validate-all-competency-packs",
+        "path": "/prompts/validate-all-competency-packs.md"
+      }
+    ]
+  }
+}

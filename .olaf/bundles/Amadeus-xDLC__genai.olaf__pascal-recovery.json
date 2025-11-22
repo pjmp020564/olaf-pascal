@@ -1,0 +1,14 @@
+{
+  "bundles": [
+    {
+      "name": "olaf.bundle-latest.zip",
+      "sha256": "25258d948ec0f2d3e7de1418619746d5c6c102d8ff0ca314872bcb815f2b3eaf",
+      "timestamp": "2025-11-18T08:44:53Z"
+    },
+    {
+      "name": "olaf.bundle-latest.tar.gz",
+      "sha256": "6f969ab5fce163fc25531fd3d4a45cc605fc15ae632217a2983c09e195c4f72e",
+      "timestamp": "2025-11-18T08:44:53Z"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "id": "create-prompt-template",
+    "name": "Create Prompt",
+    "shortDescription": "Generate structured prompts following established template and principles",
+    "description": "Create new structured prompts following OLAF template and best practices with comprehensive validation, error handling, and documentation generation",
+    "objectives": [
+      "Generate structured prompts following established template exactly",
+      "Apply prompting principles for clarity and execution",
+      "Ensure comprehensive error handling and success criteria",
+      "Update competency manifest with new entry point",
+      "Generate documentation and offer reindexing"
+    ],
+    "tags": ["prompt-engineer", "prompt", "generation", "engineering", "template"],
+    "status": "proven",
+    "exposure": "kernel",
+    "protocol": "Propose-Confirm-Act",
+    "aliases": [
+      "create prompt",
+      "new prompt",
+      "write prompt",
+      "generate prompt"
+    ],
+    "version": "1.0.0",
+    "author": "windsurf ai + p-square",
+    "created": "2025-11-14",
+    "updated": "2025-11-14",
+    "maintenance": {
+      "team": "xdlc prompt-engineers",
+      "primary_maintainer": "windsurf",
+      "created_by": "windsurf"
+    }
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "create-prompt",
+        "path": "/prompts/create-prompt.md",
+        "description": "Main prompt for creating structured prompts"
+      }
+    ],
+    "templates": [
+      {
+        "name": "prompt-template",
+        "path": "/templates/prompt-template.md",
+        "type": "markdown"
+      },
+      {
+        "name": "prompting-principles",
+        "path": "/templates/prompting-principles.md",
+        "type": "markdown"
+      },
+      {
+        "name": "step-by-step-tutorial-template",
+        "path": "/templates/step-by-step-tutorial-template.md",
+        "type": "markdown"
+      }
+    ],
+    "docs": [
+      {
+        "name": "description",
+        "path": "/docs/description.md",
+        "type": "description"
+      },
+      {
+        "name": "tutorial",
+        "path": "/docs/tutorial.md",
+        "type": "tutorial"
+      }
+    ]
+  }
+}
+

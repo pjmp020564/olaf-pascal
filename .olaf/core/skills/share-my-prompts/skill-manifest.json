@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "id": "share-my-prompts",
+    "name": "Share My Prompts",
+    "shortDescription": "Share your custom prompts with the OLAF community",
+    "description": "This skill enables users to contribute their custom prompts/skills to the OLAF registry. It scans your my-prompts competency, shows unshared prompts, lets you select which to share, and pushes them to the seed repository's user-prompt-contributions branch.",
+    "version": "1.0.0",
+    "objectives": [
+      "Scan user's my-prompts competency",
+      "Filter out already-shared prompts",
+      "Allow interactive selection",
+      "Push selected prompts to seed repository",
+      "Mark prompts as shared in skill manifest"
+    ],
+    "tags": [
+      "contribution",
+      "sharing",
+      "community",
+      "user-prompts"
+    ],
+    "author": "OLAF Framework",
+    "status": "experimental",
+    "exposure": "public",
+    "protocol": "Act",
+    "aliases": ["share prompts", "contribute prompts", "publish prompts"],
+    "created": "2025-11-18",
+    "updated": "2025-11-18",
+    "maintenance": {
+      "team": "community",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "OLAF Framework"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Compatible with all LLMs",
+      "tool_dependency": "Python 3.12+, Git CLI, GitHub token",
+      "platform_limitations": "Requires write access to seed repository"
+    }
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "share-my-prompts",
+        "path": "/prompts/share-my-prompts.md",
+        "description": "Interactive prompt sharing workflow"
+      }
+    ],
+    "docs": [
+      {
+        "name": "description",
+        "path": "/docs/description.md",
+        "type": "description"
+      }
+    ],
+    "scripts": [
+      {
+        "name": "push-to-contributions",
+        "path": "/scripts/push_to_contributions.py",
+        "description": "Python script to push selected prompts to seed repository",
+        "language": "python",
+        "entry_point": "push_to_contributions.py"
+      }
+    ],
+    "dependencies": []
+  }
+}

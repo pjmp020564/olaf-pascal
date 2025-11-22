@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "id": "developer",
+    "name": "Developer Competency Package",
+    "shortDescription": "Developer: code review, analysis, refactoring, and quality improvement",
+    "description": "Comprehensive developer competency package aggregating code review, analysis, testing, and quality improvement capabilities with specialized workflows for software development tasks",
+    "version": "1.0.0",
+    "objectives": [
+      "Provide developer code review and quality improvement capabilities",
+      "Enable core workflows for developer"
+    ],
+    "tags": ["developer", "code-review", "refactoring", "testing", "quality", "analysis"],
+    "author": "OLAF Framework",
+    "status": "experimental",
+    "exposure": "export",
+    "created": "2025-10-21",
+    "updated": "2025-10-21",
+    "maintenance": {
+      "team": "developer",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "Kiro AI Assistant"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Validated primarily with Windsurf using GPT Low Reasoning and GitHub Sonnet 4.x",
+      "tool_dependency": "Git, programming language tools, code analysis tools",
+      "platform_limitations": "Cross-platform compatible"
+    }
+  },
+  "bom": {
+    "competencies": [
+      "review-code",
+      "review-code-accessibility",
+      "review-github-pr",
+      "analyze-function-complexity",
+      "improve-cyclomatic-complexity",
+      "fix-code-smells",
+      "augment-code-unit-test",
+      "evolve-code-iteratively",
+      "generate-tech-spec-from-code",
+      "deepen-tech-spec-developer",
+      "check-todos-in-code",
+      "assess-code-quality-principles",
+      "detect-test-directives"
+    ],
+    "entry_points": [
+      { "id": "review-code", "manifest": "skills/review-code/skill-manifest.json" },
+      { "id": "review-code-accessibility", "manifest": "skills/review-code-accessibility/skill-manifest.json" },
+      { "id": "review-github-pr", "manifest": "skills/review-github-pr/skill-manifest.json" },
+      { "id": "analyze-function-complexity", "manifest": "skills/analyze-function-complexity/skill-manifest.json" },
+      { "id": "improve-cyclomatic-complexity", "manifest": "skills/improve-cyclomatic-complexity/skill-manifest.json" },
+      { "id": "fix-code-smells", "manifest": "skills/fix-code-smells/skill-manifest.json" },
+      { "id": "augment-code-unit-test", "manifest": "skills/augment-code-unit-test/skill-manifest.json" },
+      { "id": "evolve-code-iteratively", "manifest": "skills/evolve-code-iteratively/skill-manifest.json" },
+      { "id": "generate-tech-spec-from-code", "manifest": "skills/generate-tech-spec-from-code/skill-manifest.json" },
+      { "id": "deepen-tech-spec-developer", "manifest": "skills/deepen-tech-spec-developer/skill-manifest.json" },
+      { "id": "check-todos-in-code", "manifest": "skills/check-todos-in-code/skill-manifest.json" },
+      { "id": "assess-code-quality-principles", "manifest": "skills/assess-code-quality-principles/skill-manifest.json" },
+      { "id": "detect-test-directives", "manifest": "skills/detect-test-directives/skill-manifest.json" }
+    ]
+  }
+}

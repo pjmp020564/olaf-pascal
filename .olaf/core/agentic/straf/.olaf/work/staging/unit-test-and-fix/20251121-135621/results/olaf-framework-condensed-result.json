@@ -1,0 +1,15 @@
+{
+  "file": ".olaf/core/reference/.condensed/olaf-framework-condensed.md",
+  "success": false,
+  "cycles": 2,
+  "details": {
+    "start_time": "2025-11-21 13:56:27",
+    "validation_passed": true,
+    "cleanup_performed": false,
+    "augmentation_completed": false,
+    "tests_generated": 0,
+    "bugs_found": [],
+    "bugs_fixed": []
+  },
+  "timestamp": "2025-11-21T13:56:29.311566"
+}

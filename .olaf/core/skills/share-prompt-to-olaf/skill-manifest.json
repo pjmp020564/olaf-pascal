@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "id": "share-prompt-to-olaf",
+    "name": "Share Prompt to OLAF",
+    "shortDescription": "Share user-created prompts from my-prompts to OLAF seed repository user-prompt-contributions branch",
+    "description": "Enables users to contribute their custom skills to the OLAF community by pushing them to the seed repository's user-prompt-contributions branch. Tracks shared skills to prevent duplicates and maintains contribution history.",
+    "version": "1.0.0",
+    "objectives": [
+      "Identify unshared skills in my-prompts competency",
+      "Guide users through contribution workflow",
+      "Push selected skills to contributions branch using GitHub CLI",
+      "Track sharing status in skill manifests",
+      "Enable community skill contributions"
+    ],
+    "tags": [
+      "contribution",
+      "sharing",
+      "community",
+      "my-prompts",
+      "github",
+      "collaboration"
+    ],
+    "author": "Windsurf Cascade",
+    "status": "experimental",
+    "exposure": "internal",
+    "protocol": "Propose-Confirm-Act",
+    "aliases": [
+      "contribute prompt",
+      "share my prompt",
+      "contribute skill",
+      "push to olaf"
+    ],
+    "created": "2025-11-14",
+    "updated": "2025-11-14",
+    "maintenance": {
+      "team": "Windsurf Cascade",
+      "primary_maintainer": "Windsurf Cascade",
+      "created_by": "Windsurf Cascade"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Any LLM supporting OLAF framework",
+      "tool_dependency": "GitHub CLI (gh), Git, .olaf/olaf-seed.json file",
+      "platform_limitations": "Requires network access to GitHub and write permissions to seed repository"
+    }
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "share-prompt-to-olaf",
+        "path": "/prompts/share-prompt-to-olaf.md",
+        "description": "Main workflow for sharing user skills to OLAF contributions"
+      }
+    ],
+    "helpers": [],
+    "templates": [],
+    "docs": [
+      {
+        "name": "description",
+        "path": "/docs/description.md"
+      },
+      {
+        "name": "tutorial",
+        "path": "/docs/tutorial.md"
+      }
+    ]
+  }
+}
+

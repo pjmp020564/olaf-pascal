@@ -1,0 +1,39 @@
+{
+  "name": "generate-commits-from-changelog",
+  "version": "1.0.0",
+  "description": "Enhanced Generate Commits From Changelog skill migrated from project-manager competency",
+  "pack": "project-manager",
+  "protocol": "Propose-Act",
+  "dependencies": {
+    "templates": [],
+    "tools": [],
+    "external": []
+  },
+  "metadata": {
+    "category": "project-manager",
+    "complexity": "standard",
+    "usage_frequency": "medium",
+    "id": "generate-commits-from-changelog",
+    "name": "generate-commits-from-changelog",
+    "description": "Enhanced Generate Commits From Changelog skill migrated from project-manager competency",
+    "shortDescription": "Enhanced Generate Commits From Changelog skill migrated from project-manager competency",
+    "objectives": [
+      "Use the generate-commits-from-changelog skill"
+    ],
+    "tags": [
+      "project-manager"
+    ],
+    "status": "experimental",
+    "exposure": "export",
+    "version": "1.0.0",
+    "protocol": "Propose-Act"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "generate-commits-from-changelog",
+        "path": "/prompts/generate-commits-from-changelog.md"
+      }
+    ]
+  }
+}

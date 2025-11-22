@@ -1,0 +1,21 @@
+{
+  "test_file": "test_example_calculator.py",
+  "generated_at": "20251121-130147",
+  "total_actions": 1,
+  "actions": [
+    {
+      "source": "static_scan",
+      "issue_type": "conflicting_expectations",
+      "severity": "major",
+      "tests_involved": [
+        "test_power_negative_base_fractional_exponent_bug",
+        "test_power_negative_base_fractional_exponent_should_fail"
+      ],
+      "recommendation": "remove_test",
+      "details": {
+        "test_to_remove": "test_power_negative_base_fractional_exponent_bug",
+        "reasoning": "Bug documentation test conflicts with correct behavior test"
+      }
+    }
+  ]
+}

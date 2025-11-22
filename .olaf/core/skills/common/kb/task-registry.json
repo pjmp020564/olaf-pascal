@@ -1,0 +1,474 @@
+{
+  "$schema": "../../../schemas/task-registry.schema.json",
+  "version": "1.0.0",
+  "description": "Centralized registry of reusable tasks across OLAF skills",
+  "last_updated": "2025-11-20",
+  "tasks": [
+    {
+      "id": "retrieve-timestamp",
+      "name": "Environment Information Retrieval",
+      "description": "Retrieves current timestamp and environment details (OS, shell) by executing get-env.py script and reading olaf-env.txt",
+      "category": "environment",
+      "tags": ["timestamp", "environment", "initialization"],
+      "current_location": ".olaf/core/skills/common/tasks/retrieve-timestamp.md",
+      "used_in_skills": [
+        "review-github-pr",
+        "convert-skill-to-chain",
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [
+          {
+            "name": "get-env.py",
+            "location": ".olaf/core/skills/review-github-pr/tools/get-env.py",
+            "description": "Python script to capture environment information"
+          }
+        ],
+        "templates": [],
+        "state_variables": []
+      },
+      "outputs": {
+        "state_variables": [
+          "context.timestamp",
+          "context.environment_extracted",
+          "context.os_info",
+          "context.shell_info"
+        ],
+        "files_created": [
+          ".olaf/work/staging/olaf-env.txt"
+        ]
+      },
+      "reusability_score": 10,
+      "notes": "Highly reusable for any skill requiring timestamp or environment context"
+    },
+    {
+      "id": "backup-file",
+      "name": "Backup File with Timestamp",
+      "description": "Creates a timestamped backup copy of any file to preserve original before modifications",
+      "category": "filesystem",
+      "tags": ["backup", "file-operations", "safety", "preservation"],
+      "current_location": ".olaf/core/skills/common/tasks/backup-file.md",
+      "used_in_skills": [
+        "convert-skill-to-chain"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.file_to_backup",
+          "context.timestamp"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.backup_file",
+          "context.backup_created",
+          "context.backup_timestamp"
+        ],
+        "files_created": [
+          "[original-dir]/backups/[filename]-backup-[timestamp].[ext]"
+        ]
+      },
+      "reusability_score": 10,
+      "notes": "Universal file backup utility - works for any file type, highly reusable across all skills that modify files"
+    },
+    {
+      "id": "select-pr",
+      "name": "Pull Request Selection",
+      "description": "Allows user to select a specific PR by number or defaults to current branch's PR",
+      "category": "github",
+      "tags": ["github", "pull-request", "user-interaction"],
+      "current_location": ".olaf/core/skills/review-github-pr/tasks/select-pr.md",
+      "used_in_skills": [
+        "review-github-pr"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.timestamp"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.pr_number",
+          "task_status.select-pr"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 8,
+      "notes": "Reusable for any skill working with GitHub PRs"
+    },
+    {
+      "id": "extract-pr-data",
+      "name": "Extract PR Data from GitHub",
+      "description": "Retrieves PR metadata and diff from GitHub API and saves to staging files",
+      "category": "github",
+      "tags": ["github", "pull-request", "api", "extraction"],
+      "current_location": ".olaf/core/skills/review-github-pr/tasks/extract-pr-data.md",
+      "used_in_skills": [
+        "review-github-pr"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.pr_number",
+          "context.timestamp"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.pr_metadata_file",
+          "context.pr_diff_file",
+          "task_status.extract-pr-data"
+        ],
+        "files_created": [
+          ".olaf/work/staging/pr-{number}-metadata-{timestamp}.json",
+          ".olaf/work/staging/pr-{number}-diff-{timestamp}.txt"
+        ]
+      },
+      "reusability_score": 9,
+      "notes": "Core GitHub PR data extraction - reusable for any PR-related skill"
+    },
+    {
+      "id": "analyze-metadata",
+      "name": "Load PR Metadata for Analysis",
+      "description": "Reads and parses PR metadata file to prepare for analysis",
+      "category": "analysis",
+      "tags": ["metadata", "parsing", "analysis-prep"],
+      "current_location": ".olaf/core/skills/review-github-pr/tasks/analyze-metadata.md",
+      "used_in_skills": [
+        "review-github-pr"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.pr_metadata_file"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.pr_title",
+          "context.pr_description",
+          "context.pr_author",
+          "context.pr_state",
+          "task_status.analyze-metadata"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 7,
+      "notes": "Specialized for PR metadata but pattern reusable for other metadata parsing"
+    },
+    {
+      "id": "cleanup-extraction-files",
+      "name": "Cleanup Temporary Extraction Files",
+      "description": "Removes temporary staging files created during task execution",
+      "category": "cleanup",
+      "tags": ["cleanup", "filesystem", "housekeeping"],
+      "current_location": ".olaf/core/skills/review-github-pr/tasks/cleanup-extraction-files.md",
+      "used_in_skills": [
+        "review-github-pr"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.files_to_cleanup"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "task_status.cleanup-extraction-files"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 10,
+      "notes": "Highly reusable cleanup pattern for any skill creating temporary files"
+    },
+    {
+      "id": "collect-user-parameters",
+      "name": "Collect User Parameters",
+      "description": "Requests and validates required input parameters from user for search and learn workflow",
+      "category": "user-interaction",
+      "tags": ["user-input", "validation", "learning"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/collect-user-parameters.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.timestamp"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.learning_objective",
+          "context.current_knowledge",
+          "context.application_context"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Pattern reusable for any multi-parameter collection workflow"
+    },
+    {
+      "id": "validate-prerequisites",
+      "name": "Validate Prerequisites",
+      "description": "Verifies all requirements, tool access, and validates scope before execution",
+      "category": "validation",
+      "tags": ["validation", "prerequisites", "verification"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/validate-prerequisites.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.learning_objective",
+          "context.current_knowledge",
+          "context.application_context"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.prerequisites_met",
+          "context.validation_notes"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 7,
+      "notes": "General prerequisite validation pattern applicable to many workflows"
+    },
+    {
+      "id": "define-learning-goals",
+      "name": "Define Learning Goals",
+      "description": "Clarifies learning objectives, breaks down complex topics, establishes success criteria and scope boundaries",
+      "category": "learning",
+      "tags": ["learning", "goal-setting", "planning"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/define-learning-goals.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.learning_objective",
+          "context.current_knowledge",
+          "context.application_context"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.learning_goals",
+          "context.success_criteria",
+          "context.scope_boundaries"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 5,
+      "notes": "Specific to learning workflows but pattern could apply to other goal-setting tasks"
+    },
+    {
+      "id": "develop-search-strategy",
+      "name": "Develop Search Strategy",
+      "description": "Formulates precise search queries and identifies authoritative information sources",
+      "category": "research",
+      "tags": ["research", "search", "strategy", "planning"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/develop-search-strategy.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.learning_goals",
+          "context.current_knowledge",
+          "context.scope_boundaries"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.search_queries",
+          "context.information_sources",
+          "context.search_sequence"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Applicable to any research or information gathering workflow"
+    },
+    {
+      "id": "execute-systematic-search",
+      "name": "Execute Systematic Search",
+      "description": "Performs systematic searches across sources, documents findings with mandatory URLs, tracks quality",
+      "category": "research",
+      "tags": ["research", "search", "documentation", "url-collection"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/execute-systematic-search.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.search_queries",
+          "context.information_sources",
+          "context.search_sequence"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.sources_found",
+          "context.raw_information",
+          "context.information_gaps"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 7,
+      "notes": "Search execution pattern reusable for various research tasks"
+    },
+    {
+      "id": "evaluate-synthesize-information",
+      "name": "Evaluate and Synthesize Information",
+      "description": "Assesses source credibility, synthesizes information from multiple sources, creates concept connections",
+      "category": "analysis",
+      "tags": ["analysis", "synthesis", "credibility", "knowledge-building"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/evaluate-synthesize-information.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.sources_found",
+          "context.raw_information",
+          "context.learning_goals"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.synthesized_knowledge",
+          "context.key_insights",
+          "context.concept_relationships",
+          "context.credibility_assessment"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Information synthesis pattern applicable to research and analysis workflows"
+    },
+    {
+      "id": "apply-test-learning",
+      "name": "Apply and Test Learning",
+      "description": "Creates practical applications, tests understanding through exercises, validates against success criteria",
+      "category": "learning",
+      "tags": ["learning", "application", "validation", "testing"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/apply-test-learning.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.synthesized_knowledge",
+          "context.learning_goals",
+          "context.application_context",
+          "context.success_criteria"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.practical_applications",
+          "context.understanding_validation",
+          "context.actionable_takeaways",
+          "context.knowledge_gaps"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 5,
+      "notes": "Learning-specific but validation pattern could apply to other domains"
+    },
+    {
+      "id": "generate-learning-report",
+      "name": "Generate Learning Report",
+      "description": "Creates structured learning report with summary, sources, applications, and next steps",
+      "category": "reporting",
+      "tags": ["reporting", "documentation", "learning", "output"],
+      "current_location": ".olaf/core/skills/search-and-learn/tasks/generate-learning-report.md",
+      "used_in_skills": [
+        "search-and-learn"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [
+          {
+            "name": "learning-report-template.md",
+            "location": ".olaf/core/skills/search-and-learn/templates/learning-report-template.md",
+            "description": "Template for learning report structure"
+          }
+        ],
+        "state_variables": [
+          "context.timestamp",
+          "context.learning_objective",
+          "context.learning_goals",
+          "context.sources_found",
+          "context.synthesized_knowledge",
+          "context.practical_applications",
+          "context.understanding_validation"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.report_file",
+          "context.report_created"
+        ],
+        "files_created": [
+          ".olaf/work/staging/learning-reports/search-and-learn-[topic]-[timestamp].md"
+        ]
+      },
+      "reusability_score": 4,
+      "notes": "Learning report specific but report generation pattern could be adapted"
+    }
+  ],
+  "categories": {
+    "environment": {
+      "description": "Tasks related to environment detection and system information"
+    },
+    "github": {
+      "description": "Tasks for GitHub API interactions and data extraction"
+    },
+    "analysis": {
+      "description": "Tasks for analyzing data and preparing reports"
+    },
+    "cleanup": {
+      "description": "Tasks for cleaning up temporary files and resources"
+    },
+    "user-interaction": {
+      "description": "Tasks requiring user input or selections"
+    },
+    "filesystem": {
+      "description": "Tasks for file operations like backup, copy, move"
+    },
+    "validation": {
+      "description": "Tasks for validating prerequisites, requirements, and constraints"
+    },
+    "learning": {
+      "description": "Tasks specific to learning workflows and knowledge acquisition"
+    },
+    "research": {
+      "description": "Tasks for research, information gathering, and search operations"
+    },
+    "reporting": {
+      "description": "Tasks for generating reports and documentation"
+    }
+  }
+}

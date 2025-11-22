@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "id": "my-prompts",
+    "name": "My Prompts",
+    "shortDescription": "Container for user-created prompts and skills",
+    "description": "Container for user-created prompts and skills. This competency is installed in .olaf/ directory and serves as the registry for all prompts created by create-prompt and convert-prompt skills.",
+    "objectives": [
+      "Serve as registry for all user-created prompts",
+      "Enable discovery of custom skills",
+      "Support kernel-level integration",
+      "Provide automatic indexing"
+    ],
+    "tags": ["user-prompts", "custom-skills", "kernel", "registry"],
+    "status": "experimental",
+    "exposure": "kernel",
+    "version": "1.0.0",
+    "created": "2025-11-14",
+    "updated": "2025-11-14",
+    "author": "OLAF Framework",
+    "maintenance": {
+      "team": "user-managed",
+      "primary_maintainer": "user",
+      "created_by": "windsurf"
+    }
+  },
+  "bom": {
+    "competencies": [],
+    "entry_points": [],
+    "docs": [
+      {
+        "name": "readme",
+        "path": "/docs/README.md",
+        "type": "documentation"
+      }
+    ]
+  }
+}

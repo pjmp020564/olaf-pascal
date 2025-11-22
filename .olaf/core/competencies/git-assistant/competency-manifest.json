@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "id": "git-assistant",
+    "name": "Git Assistant Competency Package",
+    "shortDescription": "Git Assistant: branch management, feature extraction, workflow automation",
+    "description": "Git workflow management and branch operations competency package focusing on feature extraction, branch management, safe merging with tagging, intelligent commit operations, and pull request workflows",
+    "version": "1.2.0",
+    "objectives": [
+      "Provide Git workflow management capabilities",
+      "Enable core workflows for git-assistant"
+    ],
+    "tags": [
+      "git", "version-control", "branches", "workflow", "pr",
+      "feature-extraction", "merge", "safety", "tagging", "commit",
+      "staging", "intelligent-commit"
+    ],
+    "author": "OLAF Framework",
+    "status": "experimental",
+    "exposure": "export",
+    "created": "2025-10-21",
+    "updated": "2025-10-31",
+    "maintenance": {
+      "team": "developer",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "OLAF Competency Migration"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Validated primarily with Windsurf using GPT Low Reasoning and GitHub Sonnet 4.x",
+      "tool_dependency": "Git, GitHub CLI (optional), repository access",
+      "platform_limitations": "Cross-platform compatible, requires Git installation"
+    }
+  },
+  "bom": {
+    "competencies": [
+      "create-feature-for-pr",
+      "propose-commit-thread",
+      "merge-branch-with-safety",
+      "git-add-commit"
+    ],
+    "entry_points": [
+      { "id": "create-feature-for-pr", "manifest": "skills/create-feature-for-pr/skill-manifest.json" },
+      { "id": "propose-commit-thread", "manifest": "skills/propose-commit-thread/skill-manifest.json" },
+      { "id": "merge-branch-with-safety", "manifest": "skills/merge-branch-with-safety/skill-manifest.json" },
+      { "id": "git-add-commit", "manifest": "skills/git-add-commit/skill-manifest.json" }
+    ]
+  }
+}

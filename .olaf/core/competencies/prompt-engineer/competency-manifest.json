@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "id": "prompt-engineer",
+    "name": "Prompt Engineer Competency",
+    "shortDescription": "Prompt engineering: create, test, convert, and optimize LLM prompts",
+    "description": "Complete prompt engineering competency package aggregating all prompt creation, testing, conversion, and documentation capabilities with templates and best practices",
+    "version": "1.0.0",
+    "objectives": [
+      "Provide prompt creation, conversion, and validation capabilities",
+      "Enable core workflows for prompt-engineer"
+    ],
+    "tags": [
+      "prompt",
+      "engineering",
+      "llm",
+      "prompt-generation",
+      "workflow",
+      "templates",
+      "best-practices"
+    ],
+    "author": "OLAF Framework",
+    "status": "experimental",
+    "exposure": "export",
+    "created": "2025-10-21",
+    "updated": "2025-11-18",
+    "maintenance": {
+      "team": "prompt-engineer",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "Kiro AI Assistant"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Validated primarily with Windsurf using GPT Low Reasoning and GitHub Sonnet 4.x",
+      "tool_dependency": "File system access, terminal access",
+      "platform_limitations": "Cross-platform compatible"
+    }
+  },
+  "bom": {
+    "competencies": [
+      "check-prompt-compliance",
+      "condense-olaf-framework",
+      "convert-prompt",
+      "create-competency-package",
+      "create-prompt",
+      "deploy-imported-prompts",
+      "generate-step-by-step-tutorial",
+      "generate-workflow",
+      "import-prompts-to-competency",
+      "select-competency-collection"
+    ],
+    "entry_points": [
+      {
+        "id": "check-prompt-compliance",
+        "manifest": "skills/check-prompt-compliance/skill-manifest.json"
+      },
+      {
+        "id": "condense-olaf-framework",
+        "manifest": "skills/condense-olaf-framework/skill-manifest.json"
+      },
+      {
+        "id": "convert-prompt",
+        "manifest": "skills/convert-prompt/skill-manifest.json"
+      },
+      {
+        "id": "create-competency-package",
+        "manifest": "skills/create-competency-package/skill-manifest.json"
+      },
+      {
+        "id": "create-prompt",
+        "manifest": "skills/create-prompt/skill-manifest.json"
+      },
+      {
+        "id": "deploy-imported-prompts",
+        "manifest": "skills/deploy-imported-prompts/skill-manifest.json"
+      },
+      {
+        "id": "generate-step-by-step-tutorial",
+        "manifest": "skills/generate-step-by-step-tutorial/skill-manifest.json"
+      },
+      {
+        "id": "generate-workflow",
+        "manifest": "skills/generate-workflow/skill-manifest.json"
+      },
+      {
+        "id": "import-prompts-to-competency",
+        "manifest": "skills/import-prompts-to-competency/skill-manifest.json"
+      },
+      {
+        "id": "select-competency-collection",
+        "manifest": "skills/select-competency-collection/skill-manifest.json"
+      }
+    ]
+  }
+}

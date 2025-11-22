@@ -1,0 +1,42 @@
+# OLAF Agent Configuration
+# Simplified execution mode for structured prompts
+
+agent_config:
+  # Disable meta-thinking for structured prompts
+  enable_meta_thinking: false
+  
+  # Go straight to workflow execution for orchestrators
+  direct_workflow_mode: true
+  
+  # Structured prompt indicators (if any of these are found, use direct mode)
+  structured_indicators:
+    - "orchestrate-"
+    - "## Workflow Type"
+    - "Master/Orchestrator"
+    - "Sequential Workflow"  
+    - "Parallel Workflow"
+    - "onboard"
+    - "phase-"
+  
+  # Skip intelligence layers for these prompt types
+  skip_intelligence_layers:
+    - "orchestrator"
+    - "workflow"
+    - "onboard"
+    
+  # Default workflow settings
+  workflow_defaults:
+    parallel_execution: true
+    auto_start: false  # Still ask for confirmation
+    max_tasks: 15
+    
+  # Execution modes
+  modes:
+    structured: "direct_workflow"  # Skip thinking, go to workflow
+    unstructured: "simple"         # Simple execution
+    
+# Logging configuration  
+logging:
+  level: INFO
+  show_meta_thinking: false
+  show_intelligence_strategies: false

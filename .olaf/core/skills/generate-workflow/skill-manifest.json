@@ -1,0 +1,39 @@
+{
+  "name": "generate-workflow",
+  "version": "1.0.0",
+  "description": "Enhanced Generate Workflow skill migrated from prompt-engineer competency",
+  "pack": "prompt-engineer",
+  "protocol": "Propose-Confirm-Act",
+  "dependencies": {
+    "templates": [],
+    "tools": [],
+    "external": []
+  },
+  "metadata": {
+    "category": "prompt-engineer",
+    "complexity": "standard",
+    "usage_frequency": "medium",
+    "id": "generate-workflow",
+    "name": "generate-workflow",
+    "description": "Enhanced Generate Workflow skill migrated from prompt-engineer competency",
+    "shortDescription": "Enhanced Generate Workflow skill migrated from prompt-engineer competency",
+    "objectives": [
+      "Use the generate-workflow skill"
+    ],
+    "tags": [
+      "prompt-engineer"
+    ],
+    "status": "experimental",
+    "exposure": "export",
+    "version": "1.0.0",
+    "protocol": "Propose-Confirm-Act"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "generate-workflow",
+        "path": "/prompts/generate-workflow.md"
+      }
+    ]
+  }
+}

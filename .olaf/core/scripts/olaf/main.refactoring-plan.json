@@ -1,0 +1,124 @@
+﻿{
+  "source_file": "main.go",
+  "language": "go",
+  "line_count": 3038,
+  "analysis_date": "2025-11-21T16:17:57Z",
+  "violates_srp": true,
+  "recommended_split": true,
+  "domains": [
+    {
+      "name": "cli_handlers",
+      "description": "CLI command handlers and main entry point with subcommand routing",
+      "functions": [
+        "main",
+        "printRootHelp",
+        "handleSeed",
+        "handleLs",
+        "handleBundle",
+        "handleDistribute"
+      ],
+      "estimated_lines": 650,
+      "priority": "low",
+      "dependencies": [
+        "git_operations",
+        "archive_operations",
+        "file_operations",
+        "registry_operations",
+        "bundle_operations"
+      ]
+    },
+    {
+      "name": "git_operations",
+      "description": "Git repository discovery, remote parsing, and repository information extraction",
+      "functions": [
+        "parseGitRemote",
+        "findGitRepositories",
+        "getCurrentRepoRef"
+      ],
+      "estimated_lines": 280,
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "name": "file_operations",
+      "description": "File system operations including directory copying, selective copying, and file manipulation",
+      "functions": [
+        "copyDir",
+        "copyDirSelective",
+        "copyFile",
+        "copyCompetencyWithSkillsLocal",
+        "calculateSHA256"
+      ],
+      "estimated_lines": 420,
+      "priority": "high",
+      "dependencies": []
+    },
+    {
+      "name": "archive_operations",
+      "description": "Archive creation and extraction for ZIP and TAR.GZ formats",
+      "functions": [
+        "createZipFromDir",
+        "createTarGzFromDir",
+        "extractZip",
+        "extractTarGz"
+      ],
+      "estimated_lines": 380,
+      "priority": "high",
+      "dependencies": [
+        "file_operations"
+      ]
+    },
+    {
+      "name": "bundle_operations",
+      "description": "Bundle manifest generation, management, and distribution with SHA256 verification",
+      "functions": [
+        "generateBundleManifest",
+        "generateBundleManifestWithRepoInfo",
+        "downloadBundlesUsingManifest",
+        "cleanupHigherIndexBundles",
+        "findLatestBundle"
+      ],
+      "estimated_lines": 480,
+      "priority": "medium",
+      "dependencies": [
+        "file_operations",
+        "archive_operations",
+        "api_operations"
+      ]
+    },
+    {
+      "name": "registry_operations",
+      "description": "Registry fetching, configuration loading, and repository reference management",
+      "functions": [
+        "fetchRegistry"
+      ],
+      "estimated_lines": 180,
+      "priority": "medium",
+      "dependencies": [
+        "api_operations"
+      ]
+    },
+    {
+      "name": "api_operations",
+      "description": "GitHub API interactions for branch detection and remote operations",
+      "functions": [
+        "apiGetDefaultBranch"
+      ],
+      "estimated_lines": 120,
+      "priority": "medium",
+      "dependencies": []
+    },
+    {
+      "name": "utility_functions",
+      "description": "General utility and helper functions for timestamps, string coalescing, and common operations",
+      "functions": [
+        "ts",
+        "coalesce"
+      ],
+      "estimated_lines": 80,
+      "priority": "low",
+      "dependencies": []
+    }
+  ],
+  "refactoring_notes": "This 3038-line Go file severely violates SRP and should be refactored into separate packages. Recommended package structure: pkg/git/ (git_operations), pkg/fs/ (file_operations), pkg/archive/ (archive_operations), pkg/bundle/ (bundle_operations), pkg/registry/ (registry_operations), pkg/api/ (api_operations), pkg/util/ (utility_functions), and cmd/olaf/ (cli_handlers in main.go). High-priority domains (git_operations, file_operations, archive_operations) have clear boundaries and minimal external dependencies, making them ideal candidates for immediate extraction. The cli_handlers domain should remain in main.go as the entry point but can be simplified once other domains are extracted. Bundle operations are tightly coupled with archive and file operations but represent a distinct business concern. API operations are currently minimal but will likely grow and benefit from early separation. Consider creating internal/model/ package for shared data structures (RepoInfo, BundleManifest, etc.) to avoid circular dependencies during refactoring."
+}

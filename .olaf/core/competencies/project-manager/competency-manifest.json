@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "id": "project-manager",
+    "name": "Project Manager Competency Package",
+    "shortDescription": "Project Manager: project tracking, task management, and team coordination",
+    "description": "Comprehensive project manager competency package for project tracking, task management, and team coordination with specialized workflows for project management activities",
+    "version": "1.0.0",
+    "objectives": [
+      "Provide project tracking and task management capabilities",
+      "Enable core workflows for project-manager"
+    ],
+    "tags": ["project-manager", "project-tracking", "task-management", "coordination", "planning"],
+    "author": "OLAF Framework",
+    "status": "experimental",
+    "exposure": "internal",
+    "created": "2025-10-21",
+    "updated": "2025-11-19",
+    "maintenance": {
+      "team": "project-manager",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "Kiro AI Assistant"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Validated primarily with Windsurf using GPT Low Reasoning and GitHub Sonnet 4.x",
+      "tool_dependency": "Git for version control and tracking",
+      "platform_limitations": "Cross-platform compatible"
+    }
+  },
+  "bom": {
+    "competencies": [
+      "add-product-changelog-entry",
+      "analyze-changelog-and-report",
+      "archive-changelog-entries",
+      "create-changelog-entry",
+      "create-decision-record",
+      "create-job",
+      "create-person-record",
+      "generate-commits-from-changelog",
+      "generate-professional-release-notes",
+      "generate-tasklist",
+      "prepare-conversation-handover",
+      "review-progress",
+      "store-conversation-record",
+      "work-on-job"
+    ],
+    "entry_points": [
+      { "id": "add-product-changelog-entry", "manifest": "skills/add-product-changelog-entry/skill-manifest.json" },
+      { "id": "analyze-changelog-and-report", "manifest": "skills/analyze-changelog-and-report/skill-manifest.json" },
+      { "id": "archive-changelog-entries", "manifest": "skills/archive-changelog-entries/skill-manifest.json" },
+      { "id": "create-changelog-entry", "manifest": "skills/create-changelog-entry/skill-manifest.json" },
+      { "id": "create-decision-record", "manifest": "skills/create-decision-record/skill-manifest.json" },
+      { "id": "create-job", "manifest": "skills/create-job/skill-manifest.json" },
+      { "id": "create-person-record", "manifest": "skills/create-person-record/skill-manifest.json" },
+      { "id": "generate-commits-from-changelog", "manifest": "skills/generate-commits-from-changelog/skill-manifest.json" },
+      { "id": "generate-professional-release-notes", "manifest": "skills/generate-professional-release-notes/skill-manifest.json" },
+      { "id": "generate-tasklist", "manifest": "skills/generate-tasklist/skill-manifest.json" },
+      { "id": "prepare-conversation-handover", "manifest": "skills/prepare-conversation-handover/skill-manifest.json" },
+      { "id": "review-progress", "manifest": "skills/review-progress/skill-manifest.json" },
+      { "id": "store-conversation-record", "manifest": "skills/store-conversation-record/skill-manifest.json" },
+      { "id": "work-on-job", "manifest": "skills/work-on-job/skill-manifest.json" }
+    ]
+  }
+}

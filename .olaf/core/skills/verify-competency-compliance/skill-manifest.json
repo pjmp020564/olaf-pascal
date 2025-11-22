@@ -1,0 +1,39 @@
+{
+  "name": "verify-competency-compliance",
+  "version": "1.0.0",
+  "description": "Enhanced Verify Competency Compliance skill migrated from olaf-specific-tools competency",
+  "pack": "olaf-specific-tools",
+  "protocol": "Propose-Act",
+  "dependencies": {
+    "templates": [],
+    "tools": [],
+    "external": []
+  },
+  "metadata": {
+    "category": "olaf-specific-tools",
+    "complexity": "standard",
+    "usage_frequency": "medium",
+    "id": "verify-competency-compliance",
+    "name": "verify-competency-compliance",
+    "description": "Enhanced Verify Competency Compliance skill migrated from olaf-specific-tools competency",
+    "shortDescription": "Enhanced Verify Competency Compliance skill migrated from olaf-specific-tools competency",
+    "objectives": [
+      "Use the verify-competency-compliance skill"
+    ],
+    "tags": [
+      "olaf-specific-tools"
+    ],
+    "status": "experimental",
+    "exposure": "export",
+    "version": "1.0.0",
+    "protocol": "Propose-Act"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "verify-competency-compliance",
+        "path": "/prompts/verify-competency-compliance.md"
+      }
+    ]
+  }
+}

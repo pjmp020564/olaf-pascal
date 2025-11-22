@@ -1,0 +1,17 @@
+{
+  "include": [
+    ".github/copilot-instructions.md",
+    ".github/prompts",
+    ".github/instructions",
+    ".windsurf/rules",
+    ".windsurf/workflows",
+    ".olaf/core",
+    ".olaf/data",
+    ".olaf/docs"
+  ],
+  "skeleton": [
+    ".olaf/work/staging",
+    ".olaf/work/carry-over",
+    ".olaf/work/stash"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "deploy-imported-prompts",
+  "version": "1.0.0",
+  "description": "Enhanced Deploy Imported Prompts skill migrated from prompt-engineer competency",
+  "pack": "prompt-engineer",
+  "protocol": "Propose-Confirm-Act",
+  "dependencies": {
+    "templates": [],
+    "tools": [],
+    "external": []
+  },
+  "metadata": {
+    "category": "prompt-engineer",
+    "complexity": "standard",
+    "usage_frequency": "medium",
+    "id": "deploy-imported-prompts",
+    "name": "deploy-imported-prompts",
+    "description": "Enhanced Deploy Imported Prompts skill migrated from prompt-engineer competency",
+    "shortDescription": "Enhanced Deploy Imported Prompts skill migrated from prompt-engineer competency",
+    "objectives": [
+      "Use the deploy-imported-prompts skill"
+    ],
+    "tags": [
+      "prompt-engineer"
+    ],
+    "status": "experimental",
+    "exposure": "export",
+    "version": "1.0.0",
+    "protocol": "Propose-Confirm-Act"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "deploy-imported-prompts",
+        "path": "/prompts/deploy-imported-prompts.md"
+      }
+    ]
+  }
+}

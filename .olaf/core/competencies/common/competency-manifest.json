@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "id": "common",
+    "name": "Common Competency Package",
+    "shortDescription": "Cross-organizational utilities for ad-hoc users, decision-makers, and general staff",
+    "description": "Cross-organizational utilities competency package for ad-hoc users, decision-makers, and general staff with specialized workflows for common use cases",
+    "version": "1.0.0",
+    "objectives": [
+      "Provide kernel utilities for all users",
+      "Enable session management and context switching",
+      "Facilitate help discovery and competency selection",
+      "Support decision-making and GenAI assessment"
+    ],
+    "tags": ["common", "utilities", "ai-assessment", "expert-finding", "kernel"],
+    "author": "OLAF Framework",
+    "status": "proven",
+    "exposure": "export",
+    "created": "2025-10-21",
+    "updated": "2025-11-14",
+    "maintenance": {
+      "team": "admin",
+      "primary_maintainer": "OLAF Framework Core Team",
+      "created_by": "Kiro AI Assistant"
+    },
+    "technical_requirements": {
+      "recommended_llm": "Validated primarily with Windsurf using GPT Low Reasoning and GitHub Sonnet 4.x",
+      "tool_dependency": "Minimal - mostly pure LLM capabilities",
+      "platform_limitations": "Cross-platform compatible"
+    }
+  },
+  "bom": {
+    "competencies": [
+      "carry-on-session",
+      "carry-over-session",
+      "delete-stash",
+      "find-expert-contact",
+      "assess-genai-initiative-idea",
+      "olaf-help-me",
+      "report-my-daily",
+      "switch-context",
+      "should-i-use-ai",
+      "stash-restart-session",
+      "stash-work-session",
+      "use-skill",
+      "list-skills"
+    ],
+    "entry_points": [
+      {
+        "id": "carry-on-session",
+        "manifest": "skills/carry-on-session/skill-manifest.json"
+      },
+      {
+        "id": "carry-over-session",
+        "manifest": "skills/carry-over-session/skill-manifest.json"
+      },
+      {
+        "id": "find-expert-contact",
+        "manifest": "skills/find-expert-contact/skill-manifest.json"
+      },
+      {
+        "id": "assess-genai-initiative-idea",
+        "manifest": "skills/assess-genai-initiative-idea/skill-manifest.json"
+      },
+      {
+        "id": "switch-context",
+        "manifest": "skills/switch-context/skill-manifest.json"
+      },
+      {
+        "id": "report-my-daily",
+        "manifest": "skills/report-my-daily/skill-manifest.json"
+      },
+      {
+        "id": "should-i-use-ai",
+        "manifest": "skills/should-i-use-ai/skill-manifest.json"
+      },
+      {
+        "id": "stash-restart-session",
+        "manifest": "skills/stash-restart-session/skill-manifest.json"
+      },
+      {
+        "id": "stash-work-session",
+        "manifest": "skills/stash-work-session/skill-manifest.json"
+      },
+      {
+        "id": "delete-stash",
+        "manifest": "skills/delete-stash/skill-manifest.json"
+      },
+      {
+        "id": "olaf-help-me",
+        "manifest": "skills/olaf-help-me/skill-manifest.json"
+      },
+      {
+        "id": "use-skill",
+        "manifest": "skills/use-skill/skill-manifest.json"
+      },
+      {
+        "id": "list-skills",
+        "manifest": "skills/list-skills/skill-manifest.json"
+      }
+    ]
+  }
+}

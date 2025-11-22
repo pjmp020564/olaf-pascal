@@ -1,0 +1,86 @@
+﻿================================================================================
+BUG FIX SUMMARY REPORT
+================================================================================
+Date: 2025-11-21 12:29:02
+Task: Fix bugs in example_calculator.py identified by failing unit tests
+
+================================================================================
+FAILING TEST IDENTIFIED
+================================================================================
+Test: test_example_calculator.py::TestCalculator::test_chained_operations
+
+Test Description:
+    Test multiple chained operations work correctly:
+    1. add(10, 5) -> Expected: 15
+    2. multiply(15, 2) -> Expected: 30
+    3. divide(30, 3) -> Expected: 10
+    4. subtract(10, 5) -> Expected: 5
+
+================================================================================
+BUG IDENTIFIED
+================================================================================
+Location: example_calculator.py, line 27
+Method: Calculator.subtract(self, a: float, b: float)
+
+Bug Description:
+    The subtract method had swapped operands. The docstring says "Subtract b 
+    from a" (meaning a - b), but the implementation calculated b - a instead.
+
+BEFORE (Buggy Code):
+    def subtract(self, a: float, b: float) -> float:
+        \"\"\"Subtract b from a\"\"\"
+        result = round(b - a, self.precision)  # BUG: Swapped operands!
+        self.history.append(f\"{a} - {b} = {result}\")
+        return result
+
+AFTER (Fixed Code):
+    def subtract(self, a: float, b: float) -> float:
+        \"\"\"Subtract b from a\"\"\"
+        result = round(a - b, self.precision)
+        self.history.append(f\"{a} - {b} = {result}\")
+        return result
+
+Impact:
+    - subtract(10, 5) was returning -5 instead of 5
+    - This caused the test_chained_operations test to fail at step 4
+
+================================================================================
+FIX APPLIED
+================================================================================
+Changed: Line 27 in example_calculator.py
+From:    result = round(b - a, self.precision)  # BUG: Swapped operands!
+To:      result = round(a - b, self.precision)
+
+================================================================================
+VERIFICATION RESULTS
+================================================================================
+Test Run: python -m pytest test_example_calculator.py::TestCalculator::test_chained_operations -v
+
+Result: PASSED ✓
+
+All Tests Run: python -m pytest test_example_calculator.py -v
+
+Results:
+    - Total Tests: 102
+    - Passed: 101
+    - Failed: 1
+    
+Note: The 1 failing test (test_power_negative_base_fractional_exponent_should_fail)
+      is a test that documents a KNOWN BUG in the power() method. This is not
+      a regression - it's an intentional test that expects the bug to exist.
+      Per instructions, we only fix bugs causing previously passing tests to fail.
+
+Previously Passing Tests Still Passing: YES ✓
+Target Failing Test Now Passing: YES ✓
+
+================================================================================
+SUMMARY
+================================================================================
+✓ Bug successfully identified in Calculator.subtract() method
+✓ Fix applied: Changed operand order from (b - a) to (a - b)
+✓ Target test now passes: test_chained_operations
+✓ No regressions: All previously passing tests still pass
+✓ Source code fixed without modifying test expectations
+
+The bug fix is complete and verified.
+================================================================================

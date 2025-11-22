@@ -1,0 +1,16 @@
+CARRY-OVER - 2025-11-19 11:58
+========================
+
+## NEXT PROMPT
+olaf migrate-competency-to-skill
+
+Continue technical writer competency migration: migrate "generate-post-from-plan" feature from feature/olaf-feature-system branch technical-writer competency to skill with same name. This is the 2nd migration in the sequence (4→5→2→1). Use the enhanced workflow with step-by-step tutorial template.
+
+## FILES NEEDED (Absolute Paths)
+c:\Users\ppaccaud\coderepos\genai.olaf\.olaf\core\scripts\migration-to-v2\MISSING-TECHNICAL-WRITER-FEATURES-20251119-1137.md
+c:\Users\ppaccaud\coderepos\genai.olaf\.olaf\core\skills\migrate-competency-to-skill\prompts\migrate-competency-to-skill.md
+c:\Users\ppaccaud\coderepos\genai.olaf\.olaf\core\schemas\olaf-skill-manifest.schema.json
+c:\Users\ppaccaud\coderepos\genai.olaf\.olaf\core\reference\query-competency-index.md
+
+## CONTEXT
+Successfully migrated create-presentation-plan (1/7 complete). Enhanced migrate-competency-to-skill with step-by-step tutorial template. Next: generate-post-from-plan → generate-post-from-plan skill. Following user-defined migration order: 4→5→2→1 (create-presentation-plan✅, generate-post-from-plan, create-presentation-and-posts-workflow, generate-pptx-from-plan).

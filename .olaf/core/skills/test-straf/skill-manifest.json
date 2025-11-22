@@ -1,0 +1,73 @@
+{
+  "name": "test-straf",
+  "version": "1.0.0",
+  "description": "Test STRAF agentic framework integration for automated code review",
+  "category": "code-review",
+  "tags": ["straf", "agentic", "code-review", "testing", "python", "go"],
+  "author": "OLAF Framework",
+  "protocol": "Propose-Act",
+  "chain_enabled": true,
+  "tasks": [
+    {
+      "id": "retrieve-timestamp",
+      "name": "Retrieve timestamp and environment information",
+      "file": "../common/tasks/retrieve-timestamp.md",
+      "required": true
+    },
+    {
+      "id": "detect-language",
+      "name": "Detect language from code files",
+      "file": "tasks/task-1-detect-language.md",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "id": "prepare-context",
+      "name": "Prepare code context for STRAF",
+      "file": "tasks/task-2-prepare-context.md",
+      "required": true,
+      "dependencies": ["detect-language"]
+    },
+    {
+      "id": "execute-straf",
+      "name": "Execute STRAF code review",
+      "file": "../common/tasks/call-straf-agent.md",
+      "required": true,
+      "dependencies": ["prepare-context"]
+    },
+    {
+      "id": "display-results",
+      "name": "Display review results",
+      "file": "tasks/task-4-display-results.md",
+      "required": true,
+      "dependencies": ["execute-straf"]
+    }
+  ],
+  "inputs": {
+    "code_files": {
+      "type": "array",
+      "description": "List of code file paths to review",
+      "required": false
+    },
+    "language": {
+      "type": "string",
+      "enum": ["python", "go"],
+      "description": "Programming language to review",
+      "required": false
+    }
+  },
+  "outputs": {
+    "review_result": {
+      "type": "string",
+      "description": "Complete code review from STRAF agent"
+    },
+    "output_file": {
+      "type": "string",
+      "description": "Path to saved review output"
+    }
+  },
+  "requirements": {
+    "tools": ["STRAF agent framework"],
+    "dependencies": ["AWS Bedrock access", "Python 3.x", "strands-agents package"]
+  }
+}

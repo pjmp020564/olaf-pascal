@@ -1,0 +1,6 @@
+{
+  "secondary-repos": [
+    "Amadeus-xDLC/genai.olaf@main"
+  ],
+  "use-oss": true
+}

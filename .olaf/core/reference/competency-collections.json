@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2025-11-19T12:00:00.000000",
+  "collections": [
+    {
+      "id": "core",
+      "name": "Core/Always-On",
+      "description": "Always included in all indices. Universal kernel competencies essential for all users.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills"
+      ],
+      "locked": true,
+      "created": "2025-11-18T08:25:13.433945",
+      "notes": "This collection cannot be modified or deleted. It forms the foundation for all custom selections."
+    },
+    {
+      "id": "business-analyst",
+      "name": "business-analyst Persona",
+      "description": "Competencies for business-analyst: specialized workflows and tools.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "business-analyst"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433953"
+    },
+    {
+      "id": "common",
+      "name": "common Persona",
+      "description": "Competencies for common: specialized workflows and tools.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "common"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433959"
+    },
+    {
+      "id": "developer",
+      "name": "developer Persona",
+      "description": "Competencies for developer: specialized workflows and tools.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "developer"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433964"
+    },
+    {
+      "id": "git-assistant",
+      "name": "git-assistant Persona",
+      "description": "Competencies for git-assistant: specialized workflows and tools.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "git-assistant"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433966"
+    },
+    {
+      "id": "prompt-engineer",
+      "name": "prompt-engineer Persona",
+      "description": "Competencies for prompt-engineer: specialized workflows and tools.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "prompt-engineer"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433969"
+    },
+    {
+      "id": "researcher",
+      "name": "researcher Persona",
+      "description": "Competencies for researcher: research, analysis, and knowledge synthesis.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "researcher"
+      ],
+      "locked": false,
+      "created": "2025-11-19T12:00:00.000000"
+    },
+    {
+      "id": "technical-writer",
+      "name": "technical-writer Persona",
+      "description": "Competencies for technical-writer: content creation, presentations, and documentation.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "technical-writer"
+      ],
+      "locked": false,
+      "created": "2025-11-19T12:00:00.000000"
+    },
+    {
+      "id": "all",
+      "name": "All Competencies",
+      "description": "Complete collection including all available competencies with prompts.",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "business-analyst",
+        "common",
+        "developer",
+        "git-assistant",
+        "prompt-engineer",
+        "researcher",
+        "technical-writer"
+      ],
+      "locked": false,
+      "created": "2025-11-18T08:25:13.433972"
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2025-11-19T13:14:16.868648",
+    "active_collection": "all"
+  }
+}

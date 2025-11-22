@@ -1,0 +1,15 @@
+{
+  "file": ".olaf/core/scripts/olaf/main.go",
+  "success": false,
+  "cycles": 2,
+  "details": {
+    "start_time": "2025-11-21 14:05:12",
+    "validation_passed": true,
+    "cleanup_performed": false,
+    "augmentation_completed": false,
+    "tests_generated": 0,
+    "bugs_found": [],
+    "bugs_fixed": []
+  },
+  "timestamp": "2025-11-21T14:05:13.366448"
+}
