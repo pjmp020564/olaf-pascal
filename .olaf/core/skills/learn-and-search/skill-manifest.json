@@ -6,16 +6,15 @@
     "description": "Guide systematic information discovery, knowledge acquisition, and practical application with focus on lean methodology for efficient research and learning workflows",
     "objectives": [
       "Guide systematic information discovery and knowledge acquisition",
-      "Enable practical application of discovered knowledge", 
+      "Enable practical application of discovered knowledge",
       "Create structured learning reports with validated sources",
-      "Support focused learning objectives with immediate application",
-      "Connect new knowledge to existing understanding",
+      "Support focused learning objectives and connect new knowledge to existing understanding",
       "Generate actionable insights and next steps"
     ],
     "tags": ["research", "learning", "information", "knowledge", "search", "discovery", "systematic"],
-    "status": "production",
-    "exposure": "public",
-    "protocol": "Confirm-Act", 
+    "status": "mainstream",
+    "exposure": "export",
+    "protocol": "Propose-Confirm-Act", 
     "aliases": [
       "learn and search",
       "search and learn",
@@ -30,7 +29,17 @@
     "competencyOrigin": "researcher",
     "migrationNotes": "Migrated from researcher competency feature-system branch, transformed into standalone skill"
   },
-  "dependencies": {
+  "bom": {
+    "prompts": [
+      {
+        "name": "learn-and-search",
+        "path": "/prompts/learn-and-search.md",
+        "description": "Main prompt for systematic learning and knowledge discovery"
+      }
+    ]
+  },
+  "legacy_metadata": {
+    "dependencies": {
     "requires": [],
     "recommends": [],
     "conflicts": [],
@@ -80,5 +89,6 @@
     },
     "outputFormat": "markdown_report",
     "saveLocation": "[id:findings_dir]"
+  }
   }
 }
