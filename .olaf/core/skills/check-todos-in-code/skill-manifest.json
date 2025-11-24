@@ -8,8 +8,7 @@
       "Search and catalogue all TODO comments in hierarchical structure (Repository → Folder → File → TODO)",
       "Assess validity and priority classification of each TODO (Critical, High, Medium, Low)",
       "Generate complete, ready-to-implement code solutions with specific line ranges",
-      "Create user decision tracking system with safety defaults",
-      "Provide implementation checklists and effort estimates",
+      "Create user decision tracking system with safety defaults and implementation checklists",
       "Generate structured resolution documents for technical debt management"
     ],
     "tags": ["todo", "code-analysis", "technical-debt", "cleanup", "developer", "documentation"],
