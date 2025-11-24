@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["extend spec", "expand specification", "enhance spec", "add to specification"]
   },
   "bom": {
     "prompts": [

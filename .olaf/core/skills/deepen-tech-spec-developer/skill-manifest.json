@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Act"
+    "protocol": "Act",
+    "aliases": ["deepen spec", "enhance tech spec", "detailed specification", "expand technical spec"]
   },
   "bom": {
     "prompts": [

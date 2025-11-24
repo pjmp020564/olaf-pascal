@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Confirm-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["create workflow", "build workflow", "workflow generation", "new workflow"]
   },
   "bom": {
     "prompts": [

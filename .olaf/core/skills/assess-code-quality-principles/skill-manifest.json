@@ -32,7 +32,8 @@
       "primary_maintainer": "OLAF Framework Core Team",
       "created_by": "competency-to-skills-migration"
     },
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["code quality", "assess quality", "quality principles", "evaluate code quality"]
   },
   "templates": [
     {

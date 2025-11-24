@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Confirm-Act"
+    "protocol": "Propose-Confirm-Act",
+    "aliases": ["prompt compliance", "check prompt standards", "validate prompt", "prompt audit"]
   },
   "bom": {
     "prompts": [

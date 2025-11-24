@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Act"
+    "protocol": "Act",
+    "aliases": ["code smells", "fix smells", "clean code", "refactor smells"]
   },
   "bom": {
     "prompts": [

@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Confirm-Act"
+    "protocol": "Propose-Confirm-Act",
+    "aliases": ["new competency", "create competency", "build competency package", "competency package"]
   },
   "bom": {
     "prompts": [

@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["analyze requirements", "business requirements", "requirements analysis", "analyze business needs"]
   },
   "bom": {
     "prompts": [

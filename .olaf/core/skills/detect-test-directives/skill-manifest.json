@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Act"
+    "protocol": "Act",
+    "aliases": ["test directives", "find test instructions", "detect test markers", "test annotations"]
   },
   "bom": {
     "prompts": [

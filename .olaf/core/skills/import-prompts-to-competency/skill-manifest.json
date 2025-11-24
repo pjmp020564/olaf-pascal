@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Confirm-Act"
+    "protocol": "Propose-Confirm-Act",
+    "aliases": ["import prompts", "add prompts to competency", "import to competency", "competency import"]
   },
   "bom": {
     "prompts": [

@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["validate competencies", "check competency packs", "validate all competencies", "competency validation"]
   },
   "bom": {
     "prompts": [

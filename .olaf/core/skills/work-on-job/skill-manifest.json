@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["work on task", "execute job", "do job", "start job"]
   },
   "bom": {
     "prompts": [

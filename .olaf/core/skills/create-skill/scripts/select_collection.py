@@ -617,14 +617,14 @@ end-of-competency-index
         
         # Determine content based on extension
         if extension == '.prompt.md':
-            # GitHub Copilot format - new standardized format
-            content = f"```prompt\n\nolaf,Execute the `{standardized_path}` prompt.\n```\n"
+            # GitHub Copilot format
+            content = f"\nolaf Execute the `{standardized_path}` skill.\n"
         else:
             # Windsurf format - with auto_execution_mode for seamless execution
             description = competency_name.replace('-', ' ')
             # Use configurable auto_execution_mode 
             execution_mode = getattr(self, 'execution_mode', 1)
-            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\nolaf,Execute the `{standardized_path}` prompt.\n"
+            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\nolaf Execute the `{standardized_path}` skill.\n"
         
         with open(file_path, 'w', encoding='utf-8') as f:
             f.write(content)

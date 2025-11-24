@@ -25,6 +25,7 @@
     "status": "experimental",
     "exposure": "export",
     "protocol": "Act",
+    "aliases": ["prompt engineer assistant", "guide me on prompting", "prompt engineering help", "recommend prompt skills"],
     "created": "2025-11-24",
     "updated": "2025-11-24",
     "maintenance": {

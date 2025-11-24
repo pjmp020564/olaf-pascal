@@ -26,7 +26,8 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Propose-Act"
+    "protocol": "Propose-Act",
+    "aliases": ["commits from changelog", "generate commits", "changelog to commits", "create commits from log"]
   },
   "bom": {
     "prompts": [
