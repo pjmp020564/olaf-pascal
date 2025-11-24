@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "id": "onboard-me",
+    "name": "Onboard Me",
+    "shortDescription": "Progressive repository onboarding with quick, standard, or deep analysis modes",
+    "description": "Comprehensive repository onboarding skill that performs progressive analysis with three depth modes: quick scan for immediate orientation, standard analysis for practical understanding, or deep dive for comprehensive documentation",
+    "version": "1.0.0",
+    "objectives": [
+      "Detect repository context and determine appropriate onboarding depth",
+      "Index repository structure and analyze tech stack",
+      "Analyze testing setup and documentation coverage",
+      "Generate structured onboarding artifacts and knowledge base",
+      "Provide actionable insights for new team members"
+    ],
+    "tags": ["onboarding", "repository-analysis", "documentation", "progressive-depth"],
+    "author": "OLAF Framework",
+    "status": "mainstream",
+    "exposure": "export",
+    "protocol": "Act",
+    "aliases": ["onboard me", "analyze repository", "repo onboarding"],
+    "created": "2025-11-24",
+    "updated": "2025-11-24",
+    "maintenance": {
+      "team": "onboarding",
+      "primary_maintainer": "OLAF Framework Core Team"
+    }
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "onboard-me",
+        "path": "/prompts/onboard-me.md",
+        "description": "Main repository onboarding orchestrator"
+      }
+    ],
+    "tasks": [
+      {
+        "name": "retrieve-timestamp",
+        "path": "/tasks/retrieve-timestamp.md",
+        "description": "Retrieve timestamp and environment information"
+      },
+      {
+        "name": "detect-repository-context",
+        "path": "/tasks/detect-repository-context.md",
+        "description": "Detect repository type and context"
+      },
+      {
+        "name": "determine-onboarding-depth",
+        "path": "/tasks/determine-onboarding-depth.md",
+        "description": "Determine appropriate analysis depth"
+      },
+      {
+        "name": "index-repository-structure",
+        "path": "/tasks/index-repository-structure.md",
+        "description": "Create repository structure index"
+      },
+      {
+        "name": "analyze-tech-stack",
+        "path": "/tasks/analyze-tech-stack.md",
+        "description": "Analyze technology stack and build system"
+      },
+      {
+        "name": "analyze-testing-setup",
+        "path": "/tasks/analyze-testing-setup.md",
+        "description": "Analyze testing framework and coverage"
+      }
+    ]
+  }
+}
