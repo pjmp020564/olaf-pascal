@@ -5,18 +5,14 @@
     "shortDescription": "Generate structured skills following established template and principles for OLAF skills architecture",
     "description": "Create new structured skills following OLAF skills architecture with comprehensive validation, error handling, manifest creation, and documentation generation. Handles component discovery (templates, tools, helpers, kb), enforces template separation (external vs embedded), and generates complete BOM with all user-requested dependencies.",
     "objectives": [
-      "Discover user component requirements through interactive questioning",
-      "Generate structured skills following established skills architecture exactly",
-      "Enforce template separation: external files vs embedded content",
-      "Create component files based on user needs (templates, tools, helpers, kb)",
+      "Discover user component requirements and generate structured skills following OLAF architecture",
+      "Enforce template separation (external files vs embedded content) and create component files",
       "Apply prompting principles and template structure for clarity and execution",
       "Create complete skill manifest with comprehensive BOM including all components",
-      "Generate comprehensive documentation and tutorial materials",
-      "Ensure all external file references have corresponding actual files",
-      "Validate skill structure and manifest against OLAF standards"
+      "Generate documentation, ensure file references exist, and validate against OLAF standards"
     ],
     "tags": ["prompt-engineer", "skill", "generation", "engineering", "template", "architecture", "components", "separation"],
-    "status": "kernel",
+    "status": "proven",
     "exposure": "internal",
     "protocol": "Propose-Confirm-Act",
     "aliases": [
@@ -56,12 +52,6 @@
         "path": "/templates/prompting-principles.md",
         "type": "markdown",
         "description": "OLAF prompting principles and best practices"
-      },
-      {
-        "name": "step-by-step-tutorial-template",
-        "path": "/templates/step-by-step-tutorial-template.md",
-        "type": "markdown",
-        "description": "Template for creating skill tutorials"
       }
     ],
     "scripts": [
