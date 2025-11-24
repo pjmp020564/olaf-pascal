@@ -44,13 +44,8 @@
     "templates": [
       {
         "name": "user-story-review-template",
-        "path": "/templates/business-analyst/user-story-review-template.md",
-        "description": "Template for user-story-review-template"
-      },
-      {
-        "name": "user-story-review-template",
-        "path": "/templates/business-analyst/user-story-review-template.md",
-        "description": "Template for user-story-review-template"
+        "path": "/templates/user-story-review-template.md",
+        "description": "Template for user story review reporting"
       }
     ],
     "tools": [],
