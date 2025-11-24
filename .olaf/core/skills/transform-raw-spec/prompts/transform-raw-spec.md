@@ -86,7 +86,7 @@ For each step:
 
 8) Step 7 — Testability Assessment [AUTOMATED]
 - Propose: Coverage grid and acceptance criteria categories; CI blocks; environment matrix.
-- Act: Save `step7-<timestamp>.md` following GitHub Sonnet4’s structure:
+- Act: Save `step7-<timestamp>.md` following GitHub Sonnet4's structure:
   - Verification criteria framework (per requirement group)
   - Installation process tests
   - Git integration tests
@@ -97,10 +97,35 @@ For each step:
   - Test automation framework and environment matrix
   - Quality metrics and success thresholds
 
+9) Final Specification Consolidation [AUTOMATED]
+- **Critical for ESDI Phase 3**: Create definitive specification file for design phase consumption
+- Act: Save `specification.md` (or `specification-final.md`) with:
+  - Complete EARS requirements from latest Step 2 (post-refresh if applicable)
+  - All decisions and clarifications from Steps 3-5 integrated
+  - Reference links to step files for traceability
+  - Clear structure for consumption by generate-design skill
+- This file becomes the **input for Phase 3 (generate-design)** in ESDI workflow
+- File name must be deterministic (no timestamp) for easy reference
+
 ## Outputs to USER
 - Present each generated step as Markdown.
 - Summarize decisions and outstanding prompts.
 - Confirm save locations under `[output_folder]`.
+- **Final deliverable**: `specification.md` - Consolidated EARS specification ready for Phase 3 (design)
+
+## Output Files Structure
+```
+[output_folder]/
+├── step1-<timestamp>.md          # Clarify & Group
+├── step2-<timestamp>.md          # Initial EARS
+├── step2-<timestamp2>.md         # Refreshed EARS (if applicable)
+├── step3-<timestamp>.md          # Quality Check + Decisions
+├── step4-<timestamp>.md          # Completeness + Decisions
+├── step5-<timestamp>.md          # Challenge + Decisions
+├── step6-<timestamp>.md          # Visual Documentation
+├── step7-<timestamp>.md          # Testability Assessment
+└── specification.md              # ⭐ FINAL consolidated EARS spec (for Phase 3)
+```
 
 ## Domain-Specific Notes
 - Mermaid generation quality depends on the model; prefer strong models for Step 6.
