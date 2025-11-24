@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "id": "architect",
+    "name": "Software Architect",
+    "shortDescription": "Software architecture, design patterns, and system design",
+    "description": "Provides comprehensive architecture and design capabilities including ESDI workflow (Exploration → Specification → Design → Implementation), layered architecture patterns, and system design from requirements to implementation plans.",
+    "version": "1.0.0",
+    "objectives": [
+      "Execute complete ESDI workflow from idea to implementation plan",
+      "Transform specifications into layered system designs",
+      "Generate implementation plans with task breakdowns",
+      "Apply proven architecture patterns and best practices",
+      "Detect and manage schema drift and design evolution"
+    ],
+    "tags": ["architecture", "design", "esdi", "patterns", "system-design"],
+    "author": "OLAF Framework Core Team",
+    "status": "mainstream",
+    "exposure": "export",
+    "created": "2025-11-24",
+    "updated": "2025-11-24",
+    "maintenance": {
+      "team": "architect",
+      "primary_maintainer": "OLAF Framework Core Team"
+    }
+  },
+  "skills": [
+    "esdi-chain",
+    "generate-design",
+    "generate-implementation-plan",
+    "detect-schema-drift",
+    "bootstrap-functional-spec-from-code"
+  ],
+  "bom": {
+    "entry_points": [
+      {
+        "id": "esdi-chain",
+        "manifest": "skills/esdi-chain/skill-manifest.json"
+      },
+      {
+        "id": "generate-design",
+        "manifest": "skills/generate-design/skill-manifest.json"
+      },
+      {
+        "id": "generate-implementation-plan",
+        "manifest": "skills/generate-implementation-plan/skill-manifest.json"
+      },
+      {
+        "id": "detect-schema-drift",
+        "manifest": "skills/detect-schema-drift/skill-manifest.json"
+      },
+      {
+        "id": "bootstrap-functional-spec-from-code",
+        "manifest": "skills/bootstrap-functional-spec-from-code/skill-manifest.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "id": "olaf-admin",
+    "name": "OLAF Administrator",
+    "shortDescription": "OLAF framework management and operations",
+    "description": "Provides comprehensive OLAF framework administration capabilities including competency management, skill creation, framework condensation, validation, and operational tooling.",
+    "version": "1.0.0",
+    "objectives": [
+      "Manage OLAF competencies and skills lifecycle",
+      "Condense and maintain framework artifacts",
+      "Validate framework compliance and integrity",
+      "Support framework evolution and migrations",
+      "Provide operational guidance and tooling"
+    ],
+    "tags": ["olaf", "admin", "framework", "management", "operations"],
+    "author": "OLAF Framework Core Team",
+    "status": "mainstream",
+    "exposure": "export",
+    "created": "2025-11-24",
+    "updated": "2025-11-24",
+    "maintenance": {
+      "team": "olaf-admin",
+      "primary_maintainer": "OLAF Framework Core Team"
+    }
+  },
+  "skills": [
+    "condense-olaf-framework",
+    "create-competency-package",
+    "create-skill",
+    "manage-competencies",
+    "merge-competency-pack-to-main",
+    "migrate-competency-to-skill",
+    "should-i-use-ai",
+    "validate-all-competency-packs",
+    "validate-olaf-artifacts",
+    "verify-competency-compliance",
+    "assist-me-as-prompt-engineer",
+    "convert-skill-to-chain",
+    "evaluate-prompt-for-adoption",
+    "generate-ai-agent-instructions",
+    "generate-validation-report",
+    "straf-skill-runner",
+    "test-create-skill",
+    "test-straf",
+    "validate-prompt-value"
+  ],
+  "bom": {
+    "entry_points": [
+      {
+        "id": "condense-olaf-framework",
+        "manifest": "skills/condense-olaf-framework/skill-manifest.json"
+      },
+      {
+        "id": "create-competency-package",
+        "manifest": "skills/create-competency-package/skill-manifest.json"
+      },
+      {
+        "id": "create-skill",
+        "manifest": "skills/create-skill/skill-manifest.json"
+      },
+      {
+        "id": "manage-competencies",
+        "manifest": "skills/manage-competencies/skill-manifest.json"
+      },
+      {
+        "id": "merge-competency-pack-to-main",
+        "manifest": "skills/merge-competency-pack-to-main/skill-manifest.json"
+      },
+      {
+        "id": "migrate-competency-to-skill",
+        "manifest": "skills/migrate-competency-to-skill/skill-manifest.json"
+      },
+      {
+        "id": "should-i-use-ai",
+        "manifest": "skills/should-i-use-ai/skill-manifest.json"
+      },
+      {
+        "id": "validate-all-competency-packs",
+        "manifest": "skills/validate-all-competency-packs/skill-manifest.json"
+      },
+      {
+        "id": "validate-olaf-artifacts",
+        "manifest": "skills/validate-olaf-artifacts/skill-manifest.json"
+      },
+      {
+        "id": "verify-competency-compliance",
+        "manifest": "skills/verify-competency-compliance/skill-manifest.json"
+      },
+      {
+        "id": "assist-me-as-prompt-engineer",
+        "manifest": "skills/assist-me-as-prompt-engineer/skill-manifest.json"
+      },
+      {
+        "id": "convert-skill-to-chain",
+        "manifest": "skills/convert-skill-to-chain/skill-manifest.json"
+      },
+      {
+        "id": "evaluate-prompt-for-adoption",
+        "manifest": "skills/evaluate-prompt-for-adoption/skill-manifest.json"
+      },
+      {
+        "id": "generate-ai-agent-instructions",
+        "manifest": "skills/generate-ai-agent-instructions/skill-manifest.json"
+      },
+      {
+        "id": "generate-validation-report",
+        "manifest": "skills/generate-validation-report/skill-manifest.json"
+      },
+      {
+        "id": "straf-skill-runner",
+        "manifest": "skills/straf-skill-runner/skill-manifest.json"
+      },
+      {
+        "id": "test-create-skill",
+        "manifest": "skills/test-create-skill/skill-manifest.json"
+      },
+      {
+        "id": "test-straf",
+        "manifest": "skills/test-straf/skill-manifest.json"
+      },
+      {
+        "id": "validate-prompt-value",
+        "manifest": "skills/validate-prompt-value/skill-manifest.json"
+      }
+    ]
+  }
+}
