@@ -27,7 +27,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "analyze-business-requirements",
       "analyze-spec-vs-code",
       "bootstrap-functional-spec-from-code",

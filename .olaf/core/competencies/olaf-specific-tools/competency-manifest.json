@@ -34,7 +34,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "detect-schema-drift",
       "generate-validation-report",
       "merge-competency-pack-to-main",

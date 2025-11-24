@@ -11,7 +11,7 @@
       "Automate testing workflows"
     ],
     "tags": ["testing", "validation", "quality-assurance", "regression", "olaf-framework"],
-    "status": "active",
+    "status": "experimental",
     "exposure": "internal",
     "version": "1.0.0",
     "author": "windsurf ai + p-square",
@@ -23,13 +23,17 @@
       "created_by": "windsurf"
     }
   },
-  "skills": [
-    {
-      "id": "test-create-skill",
-      "name": "Test Create Skill",
-      "description": "Regression test for create-skill functionality",
-      "path": "/skills/test-create-skill",
-      "tags": ["regression", "create-skill", "testing"]
-    }
-  ]
+  "bom": {
+    "skills": [
+      "test-create-skill"
+    ],
+    "entry_points": [
+      {
+        "id": "test-create-skill",
+        "manifest": "skills/test-create-skill/skill-manifest.json",
+        "name": "Test Create Skill",
+        "description": "Regression test for create-skill functionality"
+      }
+    ]
+  }
 }

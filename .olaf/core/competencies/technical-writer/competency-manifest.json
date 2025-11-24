@@ -28,7 +28,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "generate-post-from-plan",
       "create-presentation-plan",
       "create-presentation-and-posts-workflow",

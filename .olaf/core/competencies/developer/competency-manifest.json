@@ -27,7 +27,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "review-code",
       "review-code-accessibility",
       "review-github-pr",

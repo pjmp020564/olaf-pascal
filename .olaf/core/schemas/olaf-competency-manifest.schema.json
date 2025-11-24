@@ -151,7 +151,7 @@
         "entry_points": {
           "type": "array",
           "description": "Entry points (skills) exposed by this competency package",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "type": "object",
             "required": ["id", "manifest"],

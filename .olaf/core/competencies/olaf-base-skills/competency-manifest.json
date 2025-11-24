@@ -33,7 +33,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "add-product-changelog-entry",
       "bootstrap-functional-spec-from-code",
       "carry-over-session",

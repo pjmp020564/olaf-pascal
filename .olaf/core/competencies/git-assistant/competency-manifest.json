@@ -31,7 +31,7 @@
     }
   },
   "bom": {
-    "competencies": [
+    "skills": [
       "create-feature-for-pr",
       "propose-commit-thread",
       "merge-branch-with-safety",
