@@ -19,22 +19,32 @@ conditions: []
 
 1. **List Available Skills**:
    - Read `.olaf/core/skills/` directory
-   - Filter out `common` folder
-   - Display skill names to user
+   - Filter out `common` folder and `task-registry.json`
+   - Sort skill names alphabetically
+   - Create numbered list for user selection
 
 2. **Present Options**:
 ```
 **Skill Conversion - Select Source Skill**
 
-Available skills in .olaf/core/skills/:
-[list of skill names]
+Available skills to convert (choose by number OR skill name):
 
-Which skill would you like to convert to master-chain pattern?
-(Provide the skill folder name)
+1. skill-name-1
+2. skill-name-2
+3. skill-name-3
+...
+
+Enter the NUMBER or EXACT SKILL NAME you want to convert to master-chain pattern:
+(Note: This is for CONVERSION, not execution)
 ```
 
 3. **Get User Selection**:
-   - Wait for user to specify skill name
+   - Wait for user to provide either:
+     - A NUMBER from the list (e.g., "4" or "42")
+     - An EXACT skill name (e.g., "review-diff")
+   - **CRITICAL**: If user provides a skill name that exists in the list, treat it as a selection for CONVERSION
+   - **DO NOT** attempt to execute the skill when user provides a skill name
+   - Map number to corresponding skill name if number provided
    - Validate skill exists in `.olaf/core/skills/[skill-name]`
    - Confirm skill has a `prompts/` directory
 
@@ -42,6 +52,18 @@ Which skill would you like to convert to master-chain pattern?
    - Check if `.olaf/core/skills/[skill-name]/prompts/[skill-name].md` exists
    - If not found, look for any `.md` file in `prompts/` directory
    - Confirm with user if multiple prompts found
+
+5. **Confirm Selection for Conversion**:
+   - Display clear confirmation message:
+   ```
+   ✓ Selected skill for CONVERSION: [skill-name]
+   
+   This skill will be analyzed and converted to master-chain pattern.
+   (We will NOT execute this skill, only convert its structure)
+   
+   Proceeding with conversion analysis...
+   ```
+   - Store skill information in context variables
 
 ## Output Requirements
 

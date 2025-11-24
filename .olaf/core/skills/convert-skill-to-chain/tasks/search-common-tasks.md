@@ -11,7 +11,8 @@ conditions: []
 **Required Context Variables**: 
 - `context.skill_structure`: Structure analysis from previous task
 - `context.skill_content`: Full skill prompt content
-**Required Files**: None
+**Required Files**: 
+- `.olaf/work/staging/temporary/task-search-results.json` (created by search-tasks.py)
 **Required Tools**: 
 - `search-tasks.py` script at `.olaf/core/skills/common/tools/search-tasks.py`
 
@@ -38,13 +39,21 @@ conditions: []
    python .olaf/core/skills/common/tools/search-tasks.py category github
    python .olaf/core/skills/common/tools/search-tasks.py category cleanup
    ```
+   
+   **Note**: Script outputs to terminal AND saves results to:
+   `.olaf/work/staging/temporary/task-search-results.json`
 
-3. **Match Common Tasks to Skill Needs**:
+3. **Read Search Results from File**:
+   - Read `.olaf/work/staging/temporary/task-search-results.json`
+   - Parse JSON to extract task list
+   - Extract relevant fields: id, name, location, reusability_score, description
+
+4. **Match Common Tasks to Skill Needs**:
    - Compare skill workflow steps with available common tasks
    - Identify which common tasks can be reused
    - Note any tasks that need to be created
 
-4. **Create Reusability Map**:
+5. **Create Reusability Map**:
 ```markdown
 **Common Tasks Available for Reuse**:
 - ✓ retrieve-timestamp (environment)
