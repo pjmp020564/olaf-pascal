@@ -6,12 +6,10 @@
     "description": "Generate new structured prompts from one or more existing prompt files, preserving core functionality while applying OLAF template structure, principles, and comprehensive error handling. This is prompt creation starting from existing source material rather than from scratch.",
     "objectives": [
       "Create new prompts from existing source file(s) following established template exactly",
-      "Preserve and enhance core functionality from source material",
+      "Preserve and enhance core functionality from source material, merging multiple files when applicable",
       "Apply prompting principles for clarity and execution",
-      "Merge multiple source files when applicable",
       "Generate complete skill structure with documentation",
-      "Update my-prompts competency manifest with new entry point",
-      "Offer reindexing for immediate discoverability"
+      "Update my-prompts competency manifest and offer reindexing for immediate discoverability"
     ],
     "tags": ["prompt-engineer", "prompt", "conversion", "refactor", "template"],
     "status": "proven",
@@ -50,11 +48,6 @@
       {
         "name": "prompting-principles",
         "path": "/templates/prompting-principles.md",
-        "type": "markdown"
-      },
-      {
-        "name": "step-by-step-tutorial-template",
-        "path": "/templates/step-by-step-tutorial-template.md",
         "type": "markdown"
       }
     ],
