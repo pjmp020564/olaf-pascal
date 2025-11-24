@@ -9,8 +9,7 @@
       "Edit existing competencies safely (files, structure, dependencies, manifest)",
       "Delete competencies with dependency validation and backup",
       "Validate competency structure, manifest, and file integrity",
-      "Manage competency dependencies and external tool requirements",
-      "Ensure competency follows OLAF standards and best practices"
+      "Manage dependencies and ensure competency follows OLAF standards and best practices"
     ],
     "tags": [
       "competency",
