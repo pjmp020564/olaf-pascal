@@ -63,6 +63,7 @@
                          ],
                 "skill_dependencies":  [
                                            {
+                                               "name":  "time-retrieval",
                                                "skill_id":  "time-retrieval",
                                                "path":  "skills/time-retrieval/prompts/time-retrieval.md",
                                                "description":  "Timestamp generation for stash operations"
