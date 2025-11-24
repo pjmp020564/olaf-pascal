@@ -2,7 +2,7 @@
   "$schema": "../../../schemas/task-registry.schema.json",
   "version": "1.0.0",
   "description": "Centralized registry of reusable tasks across OLAF skills",
-  "last_updated": "2025-11-20",
+  "last_updated": "2025-11-24",
   "tasks": [
     {
       "id": "retrieve-timestamp",
@@ -14,7 +14,9 @@
       "used_in_skills": [
         "review-github-pr",
         "convert-skill-to-chain",
-        "search-and-learn"
+        "search-and-learn",
+        "review-diff",
+        "git-add-commit"
       ],
       "dependencies": {
         "tools": [
@@ -71,6 +73,179 @@
       },
       "reusability_score": 10,
       "notes": "Universal file backup utility - works for any file type, highly reusable across all skills that modify files"
+    },
+    {
+      "id": "collect-parameters",
+      "name": "Collect Git Add Commit Parameters",
+      "description": "Gathers and validates user-provided parameters for git add and commit operations including message mode, staging control, and safety settings",
+      "category": "git",
+      "tags": ["git", "parameters", "user-input", "configuration"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/collect-parameters.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": ["context.timestamp"]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.message", "context.files", "context.skill_name", "context.pattern",
+          "context.include_untracked", "context.staged_action", "context.skip_safety_checks",
+          "context.auto_confirm", "context.dry_run", "context.commit_context",
+          "context.commit_type", "context.message_template", "context.interactive_mode"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 4,
+      "notes": "Created from git-add-commit conversion - specific to git operations"
+    },
+    {
+      "id": "analyze-git-status",
+      "name": "Analyze Git Repository Status",
+      "description": "Executes git status --porcelain and parses output into categorized file lists (staged, unstaged, untracked)",
+      "category": "git",
+      "tags": ["git", "status", "parsing", "analysis"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/analyze-git-status.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": []
+      },
+      "outputs": {
+        "state_variables": [
+          "context.staged_files", "context.unstaged_files", "context.untracked_files",
+          "context.staged_count", "context.unstaged_count", "context.untracked_count",
+          "context.git_state_category", "context.git_status_raw"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 8,
+      "notes": "Created from git-add-commit conversion - highly reusable for any git workflow analysis"
+    },
+    {
+      "id": "filter-files",
+      "name": "Filter Files by Criteria",
+      "description": "Applies skill_name, pattern, or specific file filters to git file lists based on user criteria",
+      "category": "git",
+      "tags": ["git", "filtering", "file-selection"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/filter-files.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.staged_files", "context.unstaged_files", "context.untracked_files",
+          "context.skill_name", "context.pattern"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.filtered_staged", "context.filtered_unstaged", "context.filtered_untracked",
+          "context.filtered_files_count", "context.filter_applied", "context.files_to_stage"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Created from git-add-commit conversion - reusable for filtered git operations"
+    },
+    {
+      "id": "determine-staging-scenario",
+      "name": "Determine Staging Scenario and Action",
+      "description": "Identifies git staging scenario (A/B/C/D) based on file states and determines appropriate action",
+      "category": "git",
+      "tags": ["git", "staging", "decision", "branching"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/determine-staging-scenario.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.git_state_category", "context.filtered_staged",
+          "context.filtered_unstaged", "context.staged_action"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.scenario_type", "context.scenario_description", "context.action_decision",
+          "context.files_for_commit", "context.files_to_add", "context.proceed_to_commit"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 5,
+      "notes": "Created from git-add-commit conversion - scenario logic specific to staging workflows"
+    },
+    {
+      "id": "generate-commit-message",
+      "name": "Generate Commit Message",
+      "description": "Creates context-aware commit messages from file changes, supporting multiple template styles (conventional, descriptive, minimal)",
+      "category": "git",
+      "tags": ["git", "commit", "message-generation", "conventions"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/generate-commit-message.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": ["context.files_for_commit", "context.message"]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.commit_message", "context.message_source", "context.message_approved"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 7,
+      "notes": "Created from git-add-commit conversion - reusable for any commit message generation"
+    },
+    {
+      "id": "perform-safety-checks",
+      "name": "Perform Safety Checks",
+      "description": "Validates files for large sizes (>10MB) and sensitive data patterns (API keys, passwords, tokens) before commit",
+      "category": "git",
+      "tags": ["git", "safety", "validation", "security"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/perform-safety-checks.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": ["context.files_for_commit", "context.skip_safety_checks"]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.safety_warnings", "context.large_files_count",
+          "context.sensitive_patterns_count", "context.proceed_with_commit",
+          "context.safety_check_passed"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 8,
+      "notes": "Created from git-add-commit conversion - highly reusable for pre-commit validation"
+    },
+    {
+      "id": "execute-git-operations",
+      "name": "Execute Git Add and Commit",
+      "description": "Executes git add and git commit commands with error handling and result parsing",
+      "category": "git",
+      "tags": ["git", "commit", "execution", "automation"],
+      "current_location": ".olaf/core/skills/git-add-commit/tasks/execute-git-operations.md",
+      "used_in_skills": ["git-add-commit"],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.files_to_add", "context.commit_message", "context.proceed_with_commit"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.commit_result", "context.commit_hash", "context.commit_hash_full",
+          "context.files_changed", "context.insertions", "context.deletions",
+          "context.git_add_output", "context.git_commit_output"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Created from git-add-commit conversion - reusable for git commit automation"
     },
     {
       "id": "select-pr",
@@ -437,6 +612,171 @@
       },
       "reusability_score": 4,
       "notes": "Learning report specific but report generation pattern could be adapted"
+    },
+    {
+      "id": "validate-review-parameters",
+      "name": "Validate Review Parameters and Environment",
+      "description": "Validates input parameters for code review (diff_content, review_scope, target_path, save_report, include_actions) and checks git repository availability",
+      "category": "validation",
+      "tags": ["validation", "parameters", "git", "code-review"],
+      "current_location": ".olaf/core/skills/review-diff/tasks/validate-review-parameters.md",
+      "used_in_skills": [
+        "review-diff"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": ["context.timestamp"]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.diff_content",
+          "context.review_scope",
+          "context.target_path",
+          "context.save_report",
+          "context.include_actions",
+          "context.git_repo_valid"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Parameter validation pattern adaptable to other review workflows"
+    },
+    {
+      "id": "collect-git-diff",
+      "name": "Collect Git Diff Content",
+      "description": "Executes git diff command based on review scope or uses pre-provided diff content, extracts changed file list",
+      "category": "github",
+      "tags": ["git", "diff", "code-review", "extraction"],
+      "current_location": ".olaf/core/skills/review-diff/tasks/collect-git-diff.md",
+      "used_in_skills": [
+        "review-diff"
+      ],
+      "dependencies": {
+        "tools": [
+          {
+            "name": "git",
+            "location": "system",
+            "description": "Git command-line tool"
+          }
+        ],
+        "templates": [],
+        "state_variables": [
+          "context.diff_content",
+          "context.review_scope",
+          "context.target_path",
+          "context.git_repo_valid"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.diff_text",
+          "context.diff_file_list",
+          "context.diff_empty"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 7,
+      "notes": "Git diff collection pattern reusable for other diff-based workflows"
+    },
+    {
+      "id": "detect-file-languages",
+      "name": "Detect File Languages",
+      "description": "Analyzes file extensions from diff and categorizes files by programming language (Python, C++, Java, Go, JavaScript), filters exclusions",
+      "category": "analysis",
+      "tags": ["language-detection", "file-analysis", "categorization"],
+      "current_location": ".olaf/core/skills/review-diff/tasks/detect-file-languages.md",
+      "used_in_skills": [
+        "review-diff"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": ["context.diff_file_list"]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.language_categories",
+          "context.files_by_language",
+          "context.excluded_files",
+          "context.reviewable_file_count"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 8,
+      "notes": "Language detection logic broadly applicable to multi-language codebases"
+    },
+    {
+      "id": "analyze-diff-with-router",
+      "name": "Analyze Diff with Language Router",
+      "description": "Applies language-specific code review standards using router helper, performs security scan and quality assessment, categorizes findings by severity",
+      "category": "analysis",
+      "tags": ["code-review", "security", "quality", "router", "language-specific"],
+      "current_location": ".olaf/core/skills/review-diff/tasks/analyze-diff-with-router.md",
+      "used_in_skills": [
+        "review-diff"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [
+          "helpers/review-diff-router.md",
+          "[id:practices_dir]code-reviews/review-standard-python.md",
+          "[id:practices_dir]code-reviews/review-standard-cplusplus.md",
+          "[id:practices_dir]code-reviews/review-standard-java.md",
+          "[id:practices_dir]code-reviews/review-standard-go.md"
+        ],
+        "state_variables": [
+          "context.diff_text",
+          "context.files_by_language"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.findings",
+          "context.security_issues",
+          "context.quality_issues",
+          "context.actionable_commands",
+          "context.findings_count"
+        ],
+        "files_created": []
+      },
+      "reusability_score": 6,
+      "notes": "Router-based analysis pattern specific to review-diff but demonstrates reusable architecture"
+    },
+    {
+      "id": "generate-review-report",
+      "name": "Generate Review Report",
+      "description": "Creates comprehensive code review report with language detection, security assessment, quality findings, and actionable commands; supports file save or screen display",
+      "category": "reporting",
+      "tags": ["reporting", "code-review", "documentation", "output"],
+      "current_location": ".olaf/core/skills/review-diff/tasks/generate-review-report.md",
+      "used_in_skills": [
+        "review-diff"
+      ],
+      "dependencies": {
+        "tools": [],
+        "templates": [],
+        "state_variables": [
+          "context.findings",
+          "context.save_report",
+          "context.include_actions",
+          "context.timestamp"
+        ]
+      },
+      "outputs": {
+        "state_variables": [
+          "context.report_file",
+          "context.actions_file",
+          "context.report_displayed",
+          "context.report_summary"
+        ],
+        "files_created": [
+          "[id:staging_dir]diff-reviews/review-report-[timestamp].md",
+          "[id:staging_dir]diff-reviews/actions-[timestamp].md"
+        ]
+      },
+      "reusability_score": 5,
+      "notes": "Report generation structure adaptable to other review/analysis workflows"
     }
   ],
   "categories": {
@@ -469,6 +809,9 @@
     },
     "reporting": {
       "description": "Tasks for generating reports and documentation"
+    },
+    "git": {
+      "description": "Tasks for git operations including status analysis, commit automation, and repository management"
     }
   }
 }

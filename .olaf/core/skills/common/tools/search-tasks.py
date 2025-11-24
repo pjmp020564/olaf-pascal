@@ -11,6 +11,9 @@ from pathlib import Path
 # Path to registry
 REGISTRY_PATH = Path(__file__).parent.parent / "kb" / "task-registry.json"
 
+# Output file for task search results
+OUTPUT_FILE = Path(__file__).parent.parent.parent.parent.parent / "work" / "staging" / "temporary" / "task-search-results.json"
+
 
 def load_registry():
     """Load the task registry"""
@@ -75,6 +78,25 @@ def print_task_summary(task):
         print(f"Output Variables: {', '.join(task['outputs']['state_variables'])}")
 
 
+def save_results_to_file(results, search_type, search_param=None):
+    """Save search results to JSON file"""
+    # Ensure output directory exists
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    
+    output_data = {
+        "search_type": search_type,
+        "search_parameter": search_param,
+        "result_count": len(results),
+        "tasks": results
+    }
+    
+    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+        json.dump(output_data, f, indent=2, ensure_ascii=False)
+    
+    print(f"\n💾 Results saved to: {OUTPUT_FILE}")
+    return OUTPUT_FILE
+
+
 def main():
     """Main CLI interface"""
     if len(sys.argv) < 2:
@@ -126,6 +148,9 @@ def main():
     
     print(f"\n{'='*60}\n")
     print(f"Total: {len(results)} task(s) found")
+    
+    # Save results to file
+    save_results_to_file(results, command, sys.argv[2] if len(sys.argv) > 2 else None)
 
 
 if __name__ == '__main__':
