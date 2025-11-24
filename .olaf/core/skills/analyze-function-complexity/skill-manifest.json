@@ -8,8 +8,7 @@
       "Calculate cyclomatic complexity using standard patterns (decisions, loops, logical operators)",
       "Analyze function structure including nesting depth and variable scope",
       "Assess code quality indicators (readability, maintainability, testability)",
-      "Generate risk assessment with standard thresholds",
-      "Provide specific, actionable recommendations for improvement",
+      "Generate risk assessment with standard thresholds and actionable recommendations",
       "Format comprehensive analysis report with detailed metrics"
     ],
     "tags": ["function-analysis", "complexity", "code-quality", "metrics", "developer", "refactoring"],
