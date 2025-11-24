@@ -12,7 +12,7 @@
       "Add OLAF metadata layer for discoverability"
     ],
     "tags": ["import", "preserve", "unchanged", "as-is", "prompt", "competency"],
-    "status": "kernel",
+    "status": "proven",
     "exposure": "kernel",
     "protocol": "Propose-Confirm-Act",
     "aliases": [
