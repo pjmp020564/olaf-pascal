@@ -1,99 +1,226 @@
 ---
 name: review-diff
-description: Comprehensive code review for git diffs using language-specific standards
-tags: [code-review, git, diff, quality, standards, workflow]
-protocol: Act
+description: Master coordinator for comprehensive code review of git diffs using language-specific standards
+tags: [code-review, git, diff, quality, standards, workflow, master-chain]
+protocol: Propose-Act
 ---
 
-CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read the full .olaf/core/reference/.condensed/olaf-framework-condensed.md.
+# Review Diff - Master Chain Coordinator
 
-## Diff Review Process
-**EXECUTION PROTOCOL**: Act - Execute directly without user confirmation for standard reviews
+## Master Chain Protocol
 
-### STEP 1: Validation & Setup
-**REQUIRED**: Verify environment and parameters
+**CRITICAL EXECUTION RULES**:
+- ALWAYS display the complete task list at the start of execution
+- Execute tasks in STRICT SEQUENTIAL ORDER
+- Load only ONE task prompt at a time
+- Pass context between tasks via simple variables
+- NO anticipation or optimization across tasks
+- Each task must complete fully before next
 
-1. **Parameter Validation**:
-   - **diff_content**: string - Pre-collected diff content (OPTIONAL - for external integrations)
-   - **review_scope**: string|"workspace"|"folder"|"file" - Scope of review (OPTIONAL - default: workspace)
-   - **target_path**: string - Specific folder or file path to review (OPTIONAL - only if review_scope is folder/file)
-   - **save_report**: boolean - Save report to staging directory (OPTIONAL - default: false)
-   - **include_actions**: boolean - Include actionable fix commands in report (OPTIONAL - default: true)
-2. **Environment Check**:
-   - Confirm git repository is available in workspace
-   - Validate target path exists (if specified)
-   - Check access to review standards and templates
-3. **Time Retrieval**: Get timestamp using PowerShell: `Get-Date -Format "yyyyMMdd-HHmm"` or Bash: `date +%Y%m%d-%H%M`
+**STARTUP REQUIREMENT**:
+Before executing any tasks, MUST display:
+```
+📋 Review Diff - Git Code Review
+================================
+Task 0: Retrieve timestamp and environment info
+Task 1: Validate review parameters and environment
+Task 2: Collect git diff content
+Task 3: Detect file languages
+Task 4: Analyze diff with language router
+Task 5: Generate review report
+================================
+```
 
-### STEP 2: Diff Acquisition & Language Detection
-**REQUIRED**: Collect and analyze git diff content
+## Task Chain Definition
 
-1. **Diff Collection**:
-   IF diff_content parameter provided:
-   - Use provided diff content directly
-   - Skip git diff command execution
-   - Validate diff content is not empty
-   ELSE:
-   - Change directory to target location
-   - Execute command: `git diff` (workspace) OR `git diff .` (folder) OR `git diff filename` (file)
-   - Validate git diff output exists
+```yaml
+task_chain:
+  - id: "retrieve-timestamp"
+    name: "Retrieve timestamp and environment info"
+    prompt: "../../common/tasks/retrieve-timestamp.md"
+    required: true
+    
+  - id: "validate-review-parameters"
+    name: "Validate review parameters and environment"
+    prompt: "tasks/validate-review-parameters.md"
+    required: true
+    depends_on: ["retrieve-timestamp"]
+    
+  - id: "collect-git-diff"
+    name: "Collect git diff content"
+    prompt: "tasks/collect-git-diff.md"
+    required: true
+    depends_on: ["validate-review-parameters"]
+    
+  - id: "detect-file-languages"
+    name: "Detect file languages"
+    prompt: "tasks/detect-file-languages.md"
+    required: true
+    depends_on: ["collect-git-diff"]
+    
+  - id: "analyze-diff-with-router"
+    name: "Analyze diff with language router"
+    prompt: "tasks/analyze-diff-with-router.md"
+    required: true
+    depends_on: ["detect-file-languages"]
+    
+  - id: "generate-review-report"
+    name: "Generate review report"
+    prompt: "tasks/generate-review-report.md"
+    required: true
+    depends_on: ["analyze-diff-with-router"]
+```
 
-2. **Language Detection**:
-   - Analyze file extensions from diff content (provided or collected)
-   - Categorize files by language (.py, .cpp, .h, .java, .go, .js, etc.)
-   - Route each file to appropriate review standards
+## State Management
 
-### STEP 3: Router-Based Code Analysis
-**APPLY HELPER**: Execute `helpers/review-diff-router.md` helper instructions
+### Simple Context Passing
+Context is passed between tasks using simple variables:
+- `timestamp`: Session timestamp (YYYYMMDD-HHMMSS)
+- `os_info`: Operating system information
+- `shell_info`: Shell information
 
-1. **Language-Specific Analysis**:
-   - Apply language-specific standards from central practices:
-     - Python files: `[id:practices_dir]code-reviews/review-standard-python.md`
-     - C++ files: `[id:practices_dir]code-reviews/review-standard-cplusplus.md`
-     - Java files: `[id:practices_dir]code-reviews/review-standard-java.md`
-     - Go files: `[id:practices_dir]code-reviews/review-standard-go.md`
-   - Exclude regression test files (.play, .gsv, /regression/ directories)
-   - Scan for security vulnerabilities (hardcoded secrets, credentials)
+### Task 0 Outputs (retrieve-timestamp)
+- `timestamp`: Extracted timestamp string
+- `environment_extracted`: Boolean flag
+- `os_info`: OS details
+- `shell_info`: Shell details
 
-2. **Code Quality Assessment**:
-   - Check code quality, formatting, naming conventions
-   - Validate test coverage and documentation
-   - Generate actionable fix commands for each finding (if include_actions=true)
+### Task 1 Outputs (validate-review-parameters)
+- `diff_content`: Pre-provided diff content or null
+- `review_scope`: "workspace", "folder", or "file"
+- `target_path`: Validated absolute path or null
+- `save_report`: Boolean flag
+- `include_actions`: Boolean flag
+- `git_repo_valid`: Boolean indicating git availability
 
-### STEP 4: Report Generation & Output
-**Choose Output Method**:
+### Task 2 Outputs (collect-git-diff)
+- `diff_text`: Complete diff content as string
+- `diff_file_list`: Array of changed file paths
+- `diff_empty`: Boolean flag (true if no changes)
 
-**Option A - Save to Staging Directory** (when save_report=true):
-- **Directory**: `[id:staging_dir]diff-reviews/`
-- **File**: `review-report-[timestamp].md`
-- **Actions File**: `actions-[timestamp].md` (if include_actions=true)
+### Task 3 Outputs (detect-file-languages)
+- `language_categories`: Array of detected languages
+- `files_by_language`: Object mapping languages to file lists
+- `excluded_files`: Array of excluded file paths
+- `reviewable_file_count`: Count of files to review
 
-**Option B - Display Results on Screen** (default):
-- **Format**: Structured markdown output following router format
-- **Sections**: Severity-based findings with file/line references
-- **Include**: All HIGH/MEDIUM/LOW priority items with actionable recommendations
+### Task 4 Outputs (analyze-diff-with-router)
+- `findings`: Structured findings object (HIGH/MEDIUM/LOW)
+- `security_issues`: Array of security findings
+- `quality_issues`: Array of code quality issues
+- `actionable_commands`: Array of fix commands
+- `findings_count`: Total number of findings
 
-## Report Structure
+### Task 5 Outputs (generate-review-report)
+- `report_file`: Path to saved report (if saved)
+- `actions_file`: Path to actions file (if saved)
+- `report_displayed`: Boolean flag
+- `report_summary`: Summary statistics object
 
-### Required Sections:
-1. **Language Detection Results**: File categorization and standards applied
-2. **Security Assessment**: Credential exposure, vulnerabilities  
-3. **Code Quality Findings**: HIGH/MEDIUM/LOW severity issues with file/line references
-4. **Test Coverage Assessment**: Missing tests and validation gaps
-5. **Actionable Commands**: Specific fix commands (if include_actions=true)
+## Master Execution Protocol
 
-## Key Requirements
-- **MANDATORY**: Use review-diff-router helper for language detection and routing
-- **FILE/LINE REFS**: Every finding must include file path as Markdown link and line numbers
-- **SEVERITY GROUPING**: Organize findings by HIGH/MEDIUM/LOW with clear categories
-- **ACTIONABLE**: Provide specific, prioritized recommendations for each finding
-- **SECURITY FOCUS**: Always scan for hardcoded secrets and vulnerabilities
+### 1. Initialize Session
+Display task list (mandatory startup requirement).
 
-## Domain-Specific Constraints
-- **Rule 1**: ONLY use `git diff` commands - no other git operations for review
-- **Rule 2**: Every finding MUST include file path as Markdown link and line number references  
-- **Rule 3**: Apply language-specific standards individually to each changed file
-- **Rule 4**: Exclude regression test files and directories from review scope
-- **Rule 5**: Scan for security vulnerabilities in all file types
+### 2. Execute Task Chain Loop
+For each task in task_chain:
 
-**IMPORTANT**: Focus only on changes shown by `git diff`. Do NOT run any other git commands for review purposes.
+1. **Load Task Prompt**: Read task-specific prompt file
+2. **Check Dependencies**: Verify required context variables exist
+3. **Execute Task**: Run task with available context
+4. **Pass Context**: Make results available to next task
+5. **Continue to Next**: Move to next task in chain
+
+### 3. Task Execution Template
+```markdown
+**EXECUTING TASK: [task_name]**
+
+**Context Available**:
+- Session Timestamp: [timestamp]
+- Previous Results: [available variables]
+
+**Task-Specific Instructions**:
+[load_and_execute_task_prompt]
+
+**Context Updates**: 
+- Store results in simple variables for next tasks
+```
+
+### 4. Error Handling
+- **Task Failure**: Stop chain, report error
+- **Missing Dependencies**: Show clear dependency requirements
+- **Empty Diff**: Complete gracefully with message if no changes detected
+- **Git Not Available**: Error if git_repo_valid=false and diff_content not provided
+
+## Execution Instructions
+
+When invoked, execute this pattern:
+
+1. **Display Task List** (mandatory startup)
+2. **Execute Task 0**: Load and run retrieve-timestamp task
+3. **Execute Task 1**: Load and run validate-review-parameters task
+4. **Execute Task 2**: Load and run collect-git-diff task
+5. **Execute Task 3**: Load and run detect-file-languages task
+6. **Execute Task 4**: Load and run analyze-diff-with-router task
+7. **Execute Task 5**: Load and run generate-review-report task
+
+**NO SHORTCUTS**: Load each task prompt individually and execute completely before next task.
+
+## Task Prompt Requirements
+
+Each task prompt MUST include:
+
+### Header Structure
+```markdown
+---
+task_id: "task-name"
+task_name: "[descriptive name]"
+dependencies: ["context-variable-Y"]
+---
+
+# Task: [Name]
+
+## Input Context
+**Required Context Variables**: [list]
+**Required Files**: [list] 
+**Required Tools**: [list]
+
+## Task Instructions
+[focused task-specific instructions]
+
+## Output Requirements
+**Context Variables Created**: [what to store]
+**Files Created**: [list]
+```
+
+### Focus Principles
+- **Single Responsibility**: Each task does ONE thing only
+- **Clear Boundaries**: Explicit input/output definitions
+- **No Forward References**: No mention of future tasks
+- **Context Driven**: Use only provided context variables
+- **Atomic Completion**: Complete task or fail, no partial states
+
+## Usage Examples
+
+### Example 1: Review Workspace Changes
+```
+olaf review-diff
+```
+Uses defaults: workspace scope, display report, include actions
+
+### Example 2: Review Specific Folder
+```
+olaf review-diff review_scope=folder target_path=src/
+```
+
+### Example 3: Save Report to File
+```
+olaf review-diff save_report=true
+```
+Saves to: `.olaf/work/staging/diff-reviews/review-report-[timestamp].md`
+
+### Example 4: Pre-provided Diff Content
+```
+olaf review-diff diff_content="[diff text]"
+```
+Uses provided diff instead of executing git diff

@@ -12,7 +12,7 @@
       "Provide actionable feedback with file/line references"
     ],
     "tags": ["code-review", "git", "diff", "quality", "standards", "workflow"],
-    "status": "stable",
+    "status": "proven",
     "exposure": "internal",
     "protocol": "Act",
     "aliases": ["review", "code-review", "diff-review", "git-review"],
@@ -56,9 +56,9 @@
     ],
     "helpers": [
       {
-        "name": "review-diff-process-manager",
-        "path": "/helpers/review-diff-process-manager.md",
-        "description": "Core review process management and workflow orchestration"
+        "name": "review-diff-router",
+        "path": "/helpers/review-diff-router.md",
+        "description": "Core review routing and workflow orchestration"
       }
     ],
     "references": [
