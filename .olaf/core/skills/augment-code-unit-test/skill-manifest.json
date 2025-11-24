@@ -46,8 +46,16 @@
     ],
     "templates": [],
     "docs": [
-      "docs/description.md",
-      "docs/tutorial.md"
+      {
+        "name": "description",
+        "path": "/docs/description.md",
+        "type": "description"
+      },
+      {
+        "name": "tutorial",
+        "path": "/docs/tutorial.md",
+        "type": "tutorial"
+      }
     ],
     "tools": []
   }
