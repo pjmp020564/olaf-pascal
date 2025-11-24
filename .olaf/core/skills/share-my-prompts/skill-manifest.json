@@ -20,7 +20,7 @@
     ],
     "author": "OLAF Framework",
     "status": "experimental",
-    "exposure": "public",
+    "exposure": "export",
     "protocol": "Act",
     "aliases": ["share prompts", "contribute prompts", "publish prompts"],
     "created": "2025-11-18",
