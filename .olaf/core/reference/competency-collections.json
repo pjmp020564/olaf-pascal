@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2025-11-19T12:00:00.000000",
+  "last_updated": "2025-11-24T12:00:00.000000",
   "collections": [
     {
       "id": "core",
@@ -8,43 +8,79 @@
       "description": "Always included in all indices. Universal kernel competencies essential for all users.",
       "competencies": [
         "my-prompts",
-        "olaf-base-skills"
+        "olaf-base-skills",
+        "common",
+        "session-manager"
       ],
       "locked": true,
       "created": "2025-11-18T08:25:13.433945",
       "notes": "This collection cannot be modified or deleted. It forms the foundation for all custom selections."
     },
     {
-      "id": "business-analyst",
-      "name": "business-analyst Persona",
-      "description": "Competencies for business-analyst: specialized workflows and tools.",
+      "id": "amadeus-specialist",
+      "name": "Amadeus Specialist",
+      "description": "Amadeus enterprise tools expertise: OTF and BMS",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
+        "amadeus-specialist"
+      ],
+      "locked": false,
+      "created": "2025-11-24T12:00:00.000000"
+    },
+    {
+      "id": "architect",
+      "name": "Software Architect",
+      "description": "Software architecture, design patterns, and ESDI workflow",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "common",
+        "session-manager",
+        "architect"
+      ],
+      "locked": false,
+      "created": "2025-11-24T12:00:00.000000"
+    },
+    {
+      "id": "business-analyst",
+      "name": "Business Analyst",
+      "description": "Requirements analysis, specifications, and business workflows",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "common",
+        "session-manager",
         "business-analyst"
       ],
       "locked": false,
       "created": "2025-11-18T08:25:13.433953"
     },
     {
-      "id": "common",
-      "name": "common Persona",
-      "description": "Competencies for common: specialized workflows and tools.",
+      "id": "community-manager",
+      "name": "Community Manager",
+      "description": "Knowledge sharing, collaboration, and onboarding",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
-        "common"
+        "common",
+        "session-manager",
+        "community-manager"
       ],
       "locked": false,
-      "created": "2025-11-18T08:25:13.433959"
+      "created": "2025-11-24T12:00:00.000000"
     },
     {
       "id": "developer",
-      "name": "developer Persona",
-      "description": "Competencies for developer: specialized workflows and tools.",
+      "name": "Software Developer",
+      "description": "Code development, testing, and quality",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
         "developer"
       ],
       "locked": false,
@@ -52,23 +88,55 @@
     },
     {
       "id": "git-assistant",
-      "name": "git-assistant Persona",
-      "description": "Competencies for git-assistant: specialized workflows and tools.",
+      "name": "Git Assistant",
+      "description": "Git workflows, branching, and version control",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
         "git-assistant"
       ],
       "locked": false,
       "created": "2025-11-18T08:25:13.433966"
     },
     {
-      "id": "prompt-engineer",
-      "name": "prompt-engineer Persona",
-      "description": "Competencies for prompt-engineer: specialized workflows and tools.",
+      "id": "olaf-admin",
+      "name": "OLAF Administrator",
+      "description": "OLAF framework management and operations",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
+        "olaf-admin"
+      ],
+      "locked": false,
+      "created": "2025-11-24T12:00:00.000000"
+    },
+    {
+      "id": "project-manager",
+      "name": "Project Manager",
+      "description": "Project management, planning, and delivery",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "common",
+        "session-manager",
+        "project-manager"
+      ],
+      "locked": false,
+      "created": "2025-11-24T12:00:00.000000"
+    },
+    {
+      "id": "prompt-engineer",
+      "name": "Prompt Engineer",
+      "description": "Prompt creation, validation, and optimization",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "common",
+        "session-manager",
         "prompt-engineer"
       ],
       "locked": false,
@@ -76,11 +144,13 @@
     },
     {
       "id": "researcher",
-      "name": "researcher Persona",
-      "description": "Competencies for researcher: research, analysis, and knowledge synthesis.",
+      "name": "Researcher",
+      "description": "Research, analysis, and knowledge synthesis",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
         "researcher"
       ],
       "locked": false,
@@ -88,11 +158,13 @@
     },
     {
       "id": "technical-writer",
-      "name": "technical-writer Persona",
-      "description": "Competencies for technical-writer: content creation, presentations, and documentation.",
+      "name": "Technical Writer",
+      "description": "Content creation, presentations, and documentation",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
+        "common",
+        "session-manager",
         "technical-writer"
       ],
       "locked": false,
@@ -101,14 +173,20 @@
     {
       "id": "all",
       "name": "All Competencies",
-      "description": "Complete collection including all available competencies with prompts.",
+      "description": "Complete collection including all available competencies",
       "competencies": [
         "my-prompts",
         "olaf-base-skills",
-        "business-analyst",
         "common",
+        "session-manager",
+        "amadeus-specialist",
+        "architect",
+        "business-analyst",
+        "community-manager",
         "developer",
         "git-assistant",
+        "olaf-admin",
+        "project-manager",
         "prompt-engineer",
         "researcher",
         "technical-writer"
@@ -118,7 +196,7 @@
     }
   ],
   "metadata": {
-    "lastUpdated": "2025-11-19T13:14:16.868648",
+    "lastUpdated": "2025-11-24T16:22:54.882440",
     "active_collection": "all"
   }
 }

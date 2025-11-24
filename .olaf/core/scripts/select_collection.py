@@ -267,6 +267,7 @@ class CollectionSelector:
         print("\n🔧 Generating index from selected competencies...")
         
         index_entries = []
+        processed_skills = set()  # Track skills already added to prevent duplicates
         timestamp = self._get_timestamp()
         
         for competency_id in selected_competencies:
@@ -296,6 +297,10 @@ class CollectionSelector:
             for ep in entry_points:
                 skill_id = ep.get('id')
                 skill_manifest_path = ep.get('manifest', '')
+                
+                # Skip if already processed
+                if skill_id in processed_skills:
+                    continue
                 
                 if not skill_manifest_path:
                     print(f"  ⚠️  No manifest path for entry point {skill_id}")
@@ -336,6 +341,7 @@ class CollectionSelector:
                 aliases_str = ', '.join(f'"{a}"' for a in aliases)
                 entry = f'  [{{{aliases_str}}}, "{full_path}", "{protocol}"]'
                 index_entries.append(entry)
+                processed_skills.add(skill_id)  # Mark skill as processed
 
 
         
@@ -608,16 +614,22 @@ end-of-competency-index
             print(f"⚠️  Could not find competency file path for: {competency_name}")
             return
         
+        # Convert path to standardized format: ./.olaf/core/...
+        if comp_file_path.startswith('core/'):
+            standardized_path = f"./.olaf/{comp_file_path}"
+        else:
+            standardized_path = f"./.olaf/core/{comp_file_path}"
+        
         # Determine content based on extension
         if extension == '.prompt.md':
             # GitHub Copilot format
-            content = f"\nExecute the `{comp_file_path}` competency.\n"
+            content = f"\nolaf Execute the `{standardized_path}` skill.\n"
         else:
             # Windsurf format - with auto_execution_mode for seamless execution
             description = competency_name.replace('-', ' ')
             # Use configurable auto_execution_mode 
             execution_mode = getattr(self, 'execution_mode', 1)
-            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\nExecute the `{comp_file_path}` competency.\n"
+            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\nolaf Execute the `{standardized_path}` skill.\n"
         
         with open(file_path, 'w', encoding='utf-8') as f:
             f.write(content)

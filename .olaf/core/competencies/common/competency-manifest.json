@@ -42,7 +42,10 @@
       "stash-restart-session",
       "stash-work-session",
       "use-skill",
-      "list-skills"
+      "list-skills",
+      "tell-me",
+      "challenge-me",
+      "learn-and-search"
     ],
     "entry_points": [
       {
@@ -96,6 +99,18 @@
       {
         "id": "list-skills",
         "manifest": "skills/list-skills/skill-manifest.json"
+      },
+      {
+        "id": "tell-me",
+        "manifest": "skills/tell-me/skill-manifest.json"
+      },
+      {
+        "id": "challenge-me",
+        "manifest": "skills/challenge-me/skill-manifest.json"
+      },
+      {
+        "id": "learn-and-search",
+        "manifest": "skills/learn-and-search/skill-manifest.json"
       }
     ]
   }
