@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "id": "share-skills-with-team",
+    "name": "Share Skills with Team",
+    "shortDescription": "Share custom skills, competencies, and knowledge base with your team repository",
+    "description": "Enable team leads to share curated skills, competencies, and knowledge base articles with their team by committing them to the project repository. Automatically configures .gitignore and .git/info/exclude to ensure selected items are tracked in version control.",
+    "version": "1.0.0",
+    "objectives": [
+      "Scan available skills, competencies, and KB in user workspace",
+      "Allow interactive selection of items to share",
+      "Configure .gitignore and .git/info/exclude to track selected items",
+      "Git add and commit selected items to repository",
+      "Provide clear summary of what was shared"
+    ],
+    "tags": [
+      "sharing",
+      "team",
+      "repository",
+      "git",
+      "collaboration",
+      "prompt-engineer"
+    ],
+    "author": "OLAF Team",
+    "status": "experimental",
+    "exposure": "export",
+    "protocol": "Propose-Confirm-Act",
+    "aliases": [
+      "share with team",
+      "commit skills",
+      "publish to team",
+      "share competencies"
+    ],
+    "created": "2025-11-24",
+    "updated": "2025-11-24"
+  },
+  "bom": {
+    "prompts": [
+      {
+        "name": "share-skills-with-team",
+        "path": "/prompts/share-skills-with-team.md",
+        "description": "Main prompt for sharing skills with team repository"
+      }
+    ],
+    "docs": [
+      {
+        "name": "description",
+        "path": "/docs/description.md"
+      },
+      {
+        "name": "tutorial",
+        "path": "/docs/tutorial.md"
+      }
+    ]
+  }
+}
