@@ -30,7 +30,7 @@
     "prompts": [
       {
         "name": "validate-prompt-value",
-        "path": "prompts/validate-prompt-value.md",
+        "path": "/prompts/validate-prompt-value.md",
         "type": "primary"
       }
     ],
