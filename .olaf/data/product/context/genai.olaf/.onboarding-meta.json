@@ -1,0 +1,17 @@
+{
+  "timestamp": "20251124-102416",
+  "depth_mode": "quick",
+  "sections_generated": [
+    "Repository Overview",
+    "Technology Stack",
+    "Directory Structure",
+    "Getting Started",
+    "Build & Run",
+    "Testing",
+    "Quick Reference"
+  ],
+  "repository": "genai.olaf",
+  "primary_language": "Python",
+  "framework": "Documentation/Framework system",
+  "guide_size_lines": 165
+}

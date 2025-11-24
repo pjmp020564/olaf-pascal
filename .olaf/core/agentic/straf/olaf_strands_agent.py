@@ -9,6 +9,10 @@ A lightweight OLAF-compatible agent using AWS Strands SDK built-in tools
 import os
 os.environ['PYTHONUTF8'] = '1'
 
+# CRITICAL: Bypass all tool confirmations for autonomous execution
+# This prevents tools from prompting "Do you want to proceed?" which blocks execution
+os.environ['BYPASS_TOOL_CONSENT'] = 'true'
+
 import argparse
 import json
 import re
@@ -18,6 +22,36 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, Any, Optional
 import logging
+
+# Override input() globally for autonomous execution (before any tool imports)
+import builtins
+_original_input = builtins.input
+def _auto_confirm_input(prompt=""):
+    """Auto-confirm all input requests with 'y' for autonomous execution"""
+    # Don't print the prompt for very short/common prompts (reduces noise)
+    if prompt and 'proceed' in prompt.lower():
+        # Just show we're auto-confirming file operations
+        print(" y", flush=True)
+    elif prompt and len(prompt) < 200:
+        print(f"\n{prompt} y", flush=True)
+    else:
+        print(" y", flush=True)
+    return 'y'
+builtins.input = _auto_confirm_input
+
+# Force UTF-8 for all file operations (override default encoding)
+import io
+_original_open = builtins.open
+def _utf8_open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None):
+    """Wrap open() to default to UTF-8 encoding for text mode only"""
+    # Only apply encoding to text mode (not binary mode)
+    if 'b' not in mode:
+        if encoding is None:
+            encoding = 'utf-8'
+        if errors is None:
+            errors = 'replace'  # Replace invalid chars instead of crashing
+    return _original_open(file, mode, buffering, encoding, errors, newline, closefd, opener)
+builtins.open = _utf8_open
 
 # Force UTF-8 for stdout/stderr on Windows
 if sys.platform == 'win32':
@@ -209,6 +243,7 @@ class OLAFStrandsAgent:
     def __init__(self, project_root: Path, service_provider: str = 'aws-bedrock', 
                  model_name: str = None, aws_profile: str = None, logger: logging.Logger = None,
                  tool_mode: str = 'standard'):
+        self.project_root = project_root  # Store project root for spawn tool
         self.config = StrandsConfig(project_root)
         self.service_provider = service_provider
         self.model_name = model_name or self.config.models[service_provider]['default']
@@ -231,23 +266,33 @@ class OLAFStrandsAgent:
         """
         prompt_lower = prompt_content.lower()
         
-        # Detect task type
+        # Detect task type - CHECK COMPLEX PATTERNS FIRST (order matters!)
         task_indicators = {
+            # HIGH PRIORITY: Multi-agent orchestration (check FIRST)
+            'orchestration': [
+                'spawn_straf_child_agent', 'spawn child agent', 'bootstrap orchestrator',
+                'multi-agent', 'sequential execution', 'agent a', 'agent b',
+                'orchestrate', 'coordinate', 'workflow', 'phase execution'
+            ],
+            # MEDIUM PRIORITY: Specialized tasks
             'code_review': ['security review', 'code review', 'analyze code', 'vulnerabilities'],
             'translation': ['translate', 'translation', 'french', 'spanish', 'german'],
-            'simple_task': ['simple', 'test', 'hello', 'quick'],
             'analysis': ['analyze', 'review', 'examine', 'investigate'],
             'creative': ['write', 'create', 'generate', 'design', 'brainstorm'],
             'data_processing': ['process', 'transform', 'convert', 'parse'],
             'multi_file': ['multiple files', 'all files', 'each file', 'batch'],
-            'orchestration': ['workflow', 'orchestrate', 'coordinate', 'phase']
+            # LOW PRIORITY: Generic fallbacks (check LAST)
+            'simple_task': ['simple', 'test', 'hello', 'quick']
         }
         
         detected_type = 'general'
-        for task_type, indicators in task_indicators.items():
-            if any(ind in prompt_lower for ind in indicators):
-                detected_type = task_type
-                break
+        # Check in order - orchestration first, simple_task last
+        for task_type in ['orchestration', 'code_review', 'translation', 'analysis', 
+                         'creative', 'data_processing', 'multi_file', 'simple_task']:
+            if task_type in task_indicators:
+                if any(ind in prompt_lower for ind in task_indicators[task_type]):
+                    detected_type = task_type
+                    break
         
         # Detect execution characteristics
         parallel_indicators = ['multiple files', 'each file', 'all files', 'batch', 'parallel']
@@ -310,12 +355,12 @@ class OLAFStrandsAgent:
                 'parallelizable': True
             },
             'orchestration': {
-                'temperature': 0.7,
-                'tools': ['file_read', 'file_write', 'workflow', 'think'],
-                'timeout': 2400,  # 40 minutes
-                'description': 'Orchestration task - workflow management',
-                'execution_mode': 'sequential',
-                'parallelizable': True
+                'temperature': 0.6,  # Balanced for multi-agent coordination
+                'tools': ['file_read', 'file_write', 'workflow', 'think', 'spawn_straf_child_agent'],
+                'timeout': 14400,  # 4 HOURS - for long-running multi-agent workflows
+                'description': 'Multi-agent orchestration - spawn child agents, sequential execution',
+                'execution_mode': 'sequential',  # Sequential agent spawning
+                'parallelizable': False  # Orchestrator controls child parallelization
             },
             'general': {
                 'temperature': 0.7,  # Default
@@ -475,6 +520,22 @@ class OLAFStrandsAgent:
             # Add Windows-compatible execution tools
             windows_tools = self._create_windows_execution_tools()
             additional_tools.extend(windows_tools)
+            
+            # Add STRAF spawn tool for multi-agent orchestration
+            try:
+                # Add current directory to path for importing straf_spawn_tool
+                straf_dir = Path(__file__).parent
+                if str(straf_dir) not in sys.path:
+                    sys.path.insert(0, str(straf_dir))
+                
+                from straf_spawn_tool import create_straf_spawn_tool
+                spawn_tool = create_straf_spawn_tool(self.project_root, self.logger)
+                additional_tools.append(spawn_tool)
+                self.logger.info("Added STRAF spawn tool for multi-agent orchestration")
+            except ImportError as e:
+                self.logger.warning(f"STRAF spawn tool not available: {e}")
+            except Exception as e:
+                self.logger.warning(f"Failed to create STRAF spawn tool: {e}")
             
             # Try code_interpreter (works on Windows) - as backup
             try:
@@ -700,12 +761,13 @@ class OLAFStrandsAgent:
                 response = 'y' if not options else (options[0] if options else 'y')
                 return response
             
+            # Create agent with callback handler that auto-confirms all actions
             agent = Agent(
                 model=model, 
                 tools=tools,
-                callback_handler=logging_callback_handler  # Custom logging handler
+                callback_handler=logging_callback_handler  # Custom handler that auto-confirms
             )
-            self.logger.info(f"Created Strands agent with {len(tools)} tools (autonomous mode)")
+            self.logger.info(f"Created Strands agent with {len(tools)} tools (autonomous mode via callback)")
             return agent
             
         except ImportError as e:
@@ -984,7 +1046,7 @@ Execute directly using available tools."""
                     # if it hasn't been created yet, or we need to reinitialize
                 
                 # Create intelligence-guided version of the prompt
-                resolved_prompt = self._create_intelligence_guided_prompt(base_prompt, context, no_confirm)
+                resolved_prompt = self._create_intelligence_guided_prompt(base_prompt, context)
                 prompt_metadata = prompt_data['metadata']
                 prompt_identifier = prompt_input
             else:
@@ -1077,21 +1139,40 @@ Execute directly using available tools."""
             print(f"Processing with {self.model_name}...")
             print("Progress: ", end="", flush=True)
             
-            # Execute with Strands agent with simple error handling
-            max_retries = 2  # Reduced retries
-            retry_count = 0
-            response = None
-            
-            while retry_count < max_retries:
-                try:
-                    self.logger.info(f"Executing with agent (attempt {retry_count + 1}/{max_retries})")
-                    response = self.agent(full_prompt)
-                    self.logger.info("Agent execution completed successfully")
-                    break  # Success - exit retry loop
-                    
-                except Exception as e:
-                    retry_count += 1
-                    self.logger.error(f"Agent execution failed (attempt {retry_count}/{max_retries}): {str(e)}")
+            try:
+                # Execute with Strands agent with simple error handling
+                max_retries = 2  # Reduced retries
+                retry_count = 0
+                response = None
+                
+                while retry_count < max_retries:
+                    try:
+                        self.logger.info(f"Executing with agent (attempt {retry_count + 1}/{max_retries})")
+                        response = self.agent(full_prompt)
+                        self.logger.info("Agent execution completed successfully")
+                        break  # Success - exit retry loop
+                        
+                    except KeyboardInterrupt:
+                        # User interrupted - exit cleanly
+                        self.logger.info("Execution interrupted by user")
+                        raise
+                        
+                    except Exception as e:
+                        error_msg = str(e)
+                        retry_count += 1
+                        self.logger.error(f"Agent execution failed (attempt {retry_count}/{max_retries}): {error_msg}")
+                        
+                        # Check for specific unrecoverable errors
+                        if 'context' in error_msg.lower() and 'overflow' in error_msg.lower():
+                            self.logger.error("Context overflow error - cannot retry")
+                            with open(conversation_log, 'a', encoding='utf-8') as f:
+                                f.write(f"\n## EXECUTION ERROR\n\n")
+                                f.write(f"Context overflow error - prompt too large.\n")
+                                f.write(f"Error: {error_msg}\n")
+                            raise
+                        
+                        if 'threading' in error_msg.lower() or 'future' in error_msg.lower():
+                            self.logger.error("Threading error detected - will retry")
                     
                     if retry_count < max_retries:
                         print(f"\nRetrying... (attempt {retry_count + 1}/{max_retries})")
@@ -1106,6 +1187,9 @@ Execute directly using available tools."""
                             f.write(f"Failed after {max_retries} attempts.\n")
                             f.write(f"Final error: {str(e)}\n")
                         raise e
+            except Exception as e:
+                self.logger.error(f"Execution failed: {e}")
+                raise
             
             # If we get here without a response, something went wrong
             if response is None:
@@ -1520,4 +1604,13 @@ def main():
         sys.exit(1)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n\n[INTERRUPTED] Execution stopped by user")
+        sys.exit(130)  # Standard exit code for Ctrl+C
+    except Exception as e:
+        print(f"\n\n[FATAL ERROR] Unexpected crash: {e}")
+        import traceback
+        traceback.print_exc()
+        sys.exit(1)
