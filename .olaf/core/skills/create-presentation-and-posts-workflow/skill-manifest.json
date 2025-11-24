@@ -48,22 +48,25 @@
   "bom": {
     "prompts": [
       {
+        "name": "create-presentation-and-posts-workflow",
         "id": "create-presentation-and-posts-workflow",
-        "path": "prompts/create-presentation-and-posts-workflow.md", 
+        "path": "/prompts/create-presentation-and-posts-workflow.md", 
         "description": "Main workflow orchestration prompt"
       }
     ],
     "docs": [
       {
+        "name": "readme",
         "id": "readme", 
-        "path": "docs/README.md",
+        "path": "/docs/README.md",
         "description": "Skill documentation and usage guide"
       }
     ],
     "templates": [
       {
+        "name": "workflow-summary",
         "id": "workflow-summary",
-        "path": "templates/workflow-summary-template.md",
+        "path": "/templates/workflow-summary-template.md",
         "description": "Template for workflow completion summary"
       }
     ],
