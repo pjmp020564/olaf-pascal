@@ -620,16 +620,28 @@ end-of-competency-index
         else:
             standardized_path = f"./.olaf/core/{comp_file_path}"
         
+        # OLAF framework loading instructions (common to both formats)
+        framework_instructions = f"""BEFORE executing the skill:
+
+1. **Load OLAF Framework**: Read `./.olaf/core/reference/.condensed/olaf-framework-condensed.md` (entire file)
+2. **Load Current Context**: Read `./.olaf/data/context/context-current.md`
+3. **Reload Intent Router**: Read `./.github/instructions/intent-based-context-injector.instructions.md`
+4. **Apply Intent Detection**: Scan this request and load matching practice guidelines
+5. **Announce**: "🔄 OLAF framework loaded" + any practice guidelines loaded
+
+Then: Execute the `{standardized_path}` skill.
+"""
+        
         # Determine content based on extension
         if extension == '.prompt.md':
             # GitHub Copilot format
-            content = f"\nolaf Execute the `{standardized_path}` skill.\n"
+            content = f"\n{framework_instructions}\n"
         else:
             # Windsurf format - with auto_execution_mode for seamless execution
             description = competency_name.replace('-', ' ')
             # Use configurable auto_execution_mode 
             execution_mode = getattr(self, 'execution_mode', 1)
-            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\nolaf Execute the `{standardized_path}` skill.\n"
+            content = f"---\ndescription: {description}\nauto_execution_mode: {execution_mode}\n---\n\n{framework_instructions}\n"
         
         with open(file_path, 'w', encoding='utf-8') as f:
             f.write(content)
