@@ -2,15 +2,19 @@
   "metadata": {
     "id": "share-skills-with-team",
     "name": "Share Skills with Team",
-    "shortDescription": "Share custom skills, competencies, and knowledge base with your team repository",
-    "description": "Enable team leads to share curated skills, competencies, and knowledge base articles with their team by committing them to the project repository. Automatically configures .gitignore and .git/info/exclude to ensure selected items are tracked in version control.",
-    "version": "1.0.0",
+    "shortDescription": "Share selected OLAF collections with team via dedicated git branch",
+    "description": "Enable selective OLAF framework sharing by creating an isolated git branch with filtered competency collections. Team gets curated OLAF skills while you retain full framework locally. Automates git configuration, filtering, and push/PR workflow.",
+    "version": "2.0.0",
     "objectives": [
-      "Scan available skills, competencies, and KB in user workspace",
-      "Allow interactive selection of items to share",
-      "Configure .gitignore and .git/info/exclude to track selected items",
-      "Git add and commit selected items to repository",
-      "Provide clear summary of what was shared"
+      "Display collection selection interface",
+      "Show strong warning about team collaboration impact",
+      "Create isolated git branch for team sharing",
+      "Filter .olaf/core/ to selected collections only",
+      "Configure .gitignore and git exclude for OLAF tracking",
+      "Commit filtered OLAF + IDE integrations to branch",
+      "Push branch or create PR for team review",
+      "Restore full OLAF framework locally",
+      "Cleanup temporary branch"
     ],
     "tags": [
       "sharing",
@@ -18,7 +22,9 @@
       "repository",
       "git",
       "collaboration",
-      "prompt-engineer"
+      "onboarding",
+      "collections",
+      "filtering"
     ],
     "author": "OLAF Team",
     "status": "experimental",
@@ -26,12 +32,12 @@
     "protocol": "Propose-Confirm-Act",
     "aliases": [
       "share with team",
-      "commit skills",
-      "publish to team",
-      "share competencies"
+      "share olaf with team",
+      "share collections with team",
+      "enable olaf for team"
     ],
     "created": "2025-11-24",
-    "updated": "2025-11-24"
+    "updated": "2025-11-25"
   },
   "bom": {
     "prompts": [
