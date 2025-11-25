@@ -1,0 +1,14 @@
+{
+  "processes": [
+    {
+      "id": "ee1f178e-db12-4fec-b344-a6c7fc6d283c",
+      "name": "doc-gen-olaf",
+      "root": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\.olaf\\core\\scripts\\olaf",
+      "output": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\.olaf\\data\\product\\kb\\test-tracking",
+      "status": "running",
+      "started_at": "2025-11-25T09:34:04.499340",
+      "pid": null,
+      "log_file": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\.olaf\\data\\product\\kb\\test-tracking\\generation.log"
+    }
+  ]
+}
