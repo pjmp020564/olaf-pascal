@@ -63,6 +63,23 @@ You WILL determine what optional components the user needs:
 
 ### 2. Execution Phase
 
+**Critical Knowledge Loading:**
+<!-- <structure_schema> -->
+You MUST read canonical structure reference: `[id:skills_dir]create-skill/kb/skill-structure-schema.md`
+<!-- </structure_schema> -->
+
+<!-- <file_safety_rules> -->
+You MUST read file modification rules: `[id:skills_dir]create-skill/kb/file-modification-rules.md`
+<!-- </file_safety_rules> -->
+
+<!-- <skill_schema> -->
+You MUST read and validate against: `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+<!-- </skill_schema> -->
+
+<!-- <competency_schema> -->
+You MUST read and validate against: `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
+<!-- </competency_schema> -->
+
 **Template and Principles Loading:**
 <!-- <template_analysis> -->
 You MUST read and analyze: `[id:skills_dir]create-skill/templates/skill-template.md` 
@@ -133,7 +150,14 @@ For each kb article in kb_list:
 - Include KB article structure based on type (reference/specification/examples/data)
 - Add KB reference in main prompt as: `Refer to: /kb/[kb_name].md`
 
-**Skill Manifest Structure:**
+**Skill Manifest Generation:**
+**CRITICAL**: Generate manifest following `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+- Validate all required fields per schema
+- Ensure field types and patterns match schema
+- Include all user-requested BOM sections
+- Validate against schema after generation
+
+**Skill Manifest Structure Example:**
 ```json
 {
   "metadata": {
@@ -215,46 +239,76 @@ For each kb article in kb_list:
 ### 3. Competency Assignment Phase
 You WILL assign the skill to the specified competency:
 
+**CRITICAL**: Follow file modification rules from knowledge base - competency index is READ-ONLY
+
 **If target_competency is existing competency:**
 - Read competency manifest: `[id:competencies_dir][target_competency]/competency-manifest.json`
-- Add skill reference to the competency's skills array
+- Add skill reference to the competency's skills array (✅ SAFE - direct edit)
 - Update competency manifest file
+- ❌ NEVER directly edit query-competency-index.md (auto-generated)
 
 **If target_competency is "new:[competency-name]":**
 - Create new competency directory: `[id:competencies_dir][competency-name]/`
 - Generate competency manifest with skill reference
 - Create competency structure following OLAF competency standards
+- ❌ NEVER directly edit query-competency-index.md (auto-generated)
 
 **Competency Manifest Update:**
-- Add skill entry to competency's skill list
-- Include skill metadata (name, description, tags)
-- Validate competency manifest schema compliance
+**CRITICAL**: Update manifest following `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
+- Add skill entry to competency's skills array per schema
+- Include required fields: id, path, description, patterns, protocol
+- Include skill metadata (name, description, tags, patterns, protocol)
+- Validate competency manifest against schema after update
+- Ensure all field types and structures match schema requirements
 
 ### 4. Skills Registry Update Phase
-You WILL update the skills registry after skill is created:
+**CRITICAL FILE SAFETY**: query-competency-index.md is READ-ONLY (auto-generated)
 
-**Skills Index Update Process:**
-- Check if skills index exists in `[id:skills_dir]`
-- Add new skill entry to any existing skill registries
-- Update condensed framework patterns if reindexing is available
-- Validate skill can be discovered through OLAF query mechanisms
+You MUST follow file modification rules from knowledge base:
+
+**Safe Operations (Direct Edit):**
+- ✅ Competency manifest already updated in Phase 3
+- ✅ Skill files created in new skill directory
+- ✅ Any manual skill registries (check for auto-generated markers)
+
+**Read-Only Operations (Script Required):**
+- ❌ NEVER directly edit query-competency-index.md
+- ❌ NEVER directly edit olaf-framework-condensed.md
+- ❌ NEVER modify files with AUTO-GENERATED markers
+- ✅ OFFER to run regeneration scripts instead
+
+**Detection of Auto-Generated Files:**
+- Check file headers for `<!-- AUTO-GENERATED -->` marker
+- Known read-only: query-competency-index.md, olaf-framework-condensed.md
+- If uncertain, check against file-modification-rules.md
 
 ### 5. Reindexing Proposal Phase
-You MUST offer to update the competency index after skill is created:
+**CRITICAL**: query-competency-index.md is READ-ONLY and MUST NOT be edited directly
+
+You MUST offer script execution, NOT direct file modification:
 
 **Reindexing Offer:**
 Present to user:
 ```
-✅ Skill created and competency updated!
+✅ Skill created successfully!
+✅ Competency manifest updated with new skill reference
 
-Next step: Update your competency index to make this skill discoverable?
+Next step: Regenerate competency index to make your skill discoverable?
 
-The competency index needs to be regenerated to include the new skill in:
-- Query competency index
+The query-competency-index.md is auto-generated and needs regeneration.
+This will run: python scripts/select_collection.py --collection [collection]
 
-RECOMMENDED for immediate access.
+Ready to regenerate? (yes/no)
+```
 
-Ready to reindex? (yes/no)
+**User Education:**
+Explain why we use script instead of direct edit:
+```
+Note: The competency index (query-competency-index.md) is auto-generated.
+Direct edits would be lost on next regeneration.
+
+We've updated the competency manifest (source of truth).
+Now we need to regenerate the index from all manifests.
 ```
 
 **Reindexing Execution:**
@@ -267,14 +321,16 @@ If user agrees:
 
 ### 6. Validation Phase
 You WILL validate the generated skill meets all requirements:
-- Conforms to skill manifest schema completely
-- Follows proper skills directory structure
+- **SCHEMA VALIDATION**: Validate skill manifest against `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+- **SCHEMA VALIDATION**: If competency updated, validate against `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
+- Conforms to skill manifest schema completely (all required fields, correct types, valid patterns)
+- Follows proper skills directory structure from `/kb/skill-structure-schema.md`
 - Uses imperative language consistently throughout main prompt
 - Includes comprehensive error handling scenarios
 - Has measurable success criteria
 - Contains proper XML markup where appropriate
-- All BOM paths are valid and relative to skill root
-- Skill manifest validates against schema
+- All BOM paths are valid and relative to skill root (start with `/`)
+- All files referenced in BOM actually exist
 
 ## Output Format
 You WILL generate outputs following this structure:
@@ -308,8 +364,9 @@ You WILL clearly define:
 
 ## Domain-Specific Rules
 You MUST follow these constraints:
-- Rule 1: Generated skill MUST follow skills architecture exactly
-- Rule 2: Skill manifest MUST validate against schema with complete BOM
+- Rule 1: Generated skill MUST follow skills architecture from `/kb/skill-structure-schema.md`
+- Rule 2: **SCHEMA COMPLIANCE**: Skill manifest MUST validate against `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+- Rule 2b: **SCHEMA COMPLIANCE**: Competency manifest updates MUST validate against `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
 - Rule 3: Generated prompt MUST use imperative language consistently
 - Rule 4: Generated skill MUST include comprehensive error handling
 - Rule 5: Skill name MUST be kebab-case, max 4 words
@@ -320,6 +377,9 @@ You MUST follow these constraints:
 - Rule 10: **TEMPLATE SEPARATION**: Templates must be separate files in `/templates/`, not embedded in prompt
 - Rule 11: Component files MUST only be created if user explicitly requests them
 - Rule 12: All generated external references MUST have corresponding files created
+- Rule 13: **FILE SAFETY**: Follow modification rules from `/kb/file-modification-rules.md` - NEVER edit auto-generated files
+- Rule 14: **READ-ONLY FILES**: query-competency-index.md and olaf-framework-condensed.md are auto-generated - offer script execution instead
+- Rule 15: **COMPETENCY UPDATES**: Only modify competency manifests directly, regenerate indexes via scripts
 
 ## Success Criteria
 You WILL consider the task complete when:
@@ -364,6 +424,8 @@ You WILL handle these scenarios:
 - **Skills Registry Update Failed**: Inform user and provide manual update instructions
 - **Reindexing Script Not Found**: Provide alternate path suggestions and manual reindexing instructions
 - **Reindexing Script Execution Failed**: Show error output and troubleshooting steps
+- **Attempted Modification of Read-Only File**: Block operation, explain file is auto-generated, offer script execution
+- **Auto-Generated File Detection Failed**: Default to safe mode - offer script execution for any index/condensed files
 
 ⚠️ **Critical Requirements**
 - MANDATORY: Follow Propose-Confirm-Act protocol for all skill generation

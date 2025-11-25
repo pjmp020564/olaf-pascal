@@ -54,6 +54,20 @@
         "description": "OLAF prompting principles and best practices"
       }
     ],
+    "kb": [
+      {
+        "name": "skill-structure-schema",
+        "path": "/kb/skill-structure-schema.md",
+        "type": "reference",
+        "description": "Canonical skill directory structure reference - eliminates need to search for examples"
+      },
+      {
+        "name": "file-modification-rules",
+        "path": "/kb/file-modification-rules.md",
+        "type": "specification",
+        "description": "File safety rules defining read-only vs modifiable files, auto-generated file detection"
+      }
+    ],
     "scripts": [
       {
         "name": "select_collection",
