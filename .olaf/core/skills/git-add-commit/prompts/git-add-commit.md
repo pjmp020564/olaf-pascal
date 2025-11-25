@@ -1,319 +1,422 @@
 ---
 name: git-add-commit
-description: Master coordinator for intelligent git add and commit operations with staging analysis and commit message generation
-tags: [developer-workflow, git-operations, version-control, commit-automation, staging-analysis, master-chain]
+description: Intelligent git add and commit with smart file filtering and semantic diff analysis
+tags: [developer-workflow, git-operations, version-control, commit-automation]
 protocol: Act
 ---
 
-# Git Add and Commit - Master Chain Coordinator
+# Git Add and Commit
 
 CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read the full .olaf/core/reference/.condensed/olaf-framework-condensed.md.
 
-## Master Chain Protocol
+## Purpose
 
-**CRITICAL EXECUTION RULES**:
-- ALWAYS display the complete task list at the start of execution
-- Execute tasks in STRICT SEQUENTIAL ORDER
-- Load only ONE task prompt at a time
-- Pass context between tasks via simple variables
-- NO anticipation or optimization across tasks
-- Each task must complete fully before next
+You WILL intelligently commit git changes by:
+1. Smart filtering changes by scope, time, and proximity
+2. Deep semantic analysis of actual diffs
+3. Generating meaningful commit messages
+4. Safe execution with validation
 
-**STARTUP REQUIREMENT**:
-Before executing any tasks, MUST display:
-```
-📋 Git Add and Commit - Task Chain
-====================================
-Task 0: Retrieve timestamp and environment
-Task 1: Collect parameters
-Task 2: Analyze git status
-Task 3: Filter files by criteria
-Task 4: Determine staging scenario
-Task 5: Generate commit message
-Task 6: Perform safety checks
-Task 7: Execute git operations
-====================================
+## Execution Protocol
+
+### Step 1: Discover Changes by Scope
+
+**Get git status:**
+```bash
+git status --porcelain
 ```
 
-## Workflow Type
-**Pattern**: Conditional branching  
-**Scenario-based execution**: Task 4 (determine-staging-scenario) selects execution path based on git state
+**Filter by user's scope:**
+- User said: "commit create-prompt"
+- Scope: `create-prompt`
+- Find files where path contains scope string
 
-## Task Chain Definition
-
-```yaml
-task_chain:
-  - task_id: 0
-    task_name: "Retrieve timestamp and environment"
-    task_file: "../../common/tasks/retrieve-timestamp.md"
-    dependencies: []
-    purpose: "Get session timestamp and environment info"
-  
-  - task_id: 1
-    task_name: "Collect parameters"
-    task_file: "tasks/collect-parameters.md"
-    dependencies: ["context.timestamp"]
-    purpose: "Gather user-provided parameters and set defaults"
-  
-  - task_id: 2
-    task_name: "Analyze git status"
-    task_file: "tasks/analyze-git-status.md"
-    dependencies: []
-    purpose: "Execute git status and parse into file categories"
-  
-  - task_id: 3
-    task_name: "Filter files by criteria"
-    task_file: "tasks/filter-files.md"
-    dependencies: ["context.staged_files", "context.unstaged_files", "context.untracked_files", "context.skill_name", "context.pattern"]
-    purpose: "Apply skill_name or pattern filters to file lists"
-  
-  - task_id: 4
-    task_name: "Determine staging scenario"
-    task_file: "tasks/determine-staging-scenario.md"
-    dependencies: ["context.git_state_category", "context.filtered_staged", "context.filtered_unstaged"]
-    branch_controller: true
-    purpose: "Decide action based on git state (Scenario A/B/C/D)"
-    branches:
-      - name: scenario_a_unstaged_only
-        condition: "git_state_category == 'unstaged-only'"
-        description: "Only unstaged/untracked files present"
-      - name: scenario_b_staged_only
-        condition: "git_state_category == 'staged-only'"
-        description: "Only staged files present"
-      - name: scenario_c_mixed
-        condition: "git_state_category == 'mixed'"
-        description: "Both staged and unstaged files present"
-      - name: scenario_d_clean
-        condition: "git_state_category == 'clean'"
-        description: "No changes to commit"
-  
-  - task_id: 5
-    task_name: "Generate commit message"
-    task_file: "tasks/generate-commit-message.md"
-    dependencies: ["context.files_for_commit", "context.message"]
-    conditions: ["context.proceed_to_commit == true"]
-    purpose: "Create meaningful commit message from changes"
-  
-  - task_id: 6
-    task_name: "Perform safety checks"
-    task_file: "tasks/perform-safety-checks.md"
-    dependencies: ["context.files_for_commit"]
-    conditions: ["context.proceed_to_commit == true"]
-    purpose: "Check for large files and sensitive data patterns"
-  
-  - task_id: 7
-    task_name: "Execute git operations"
-    task_file: "tasks/execute-git-operations.md"
-    dependencies: ["context.files_to_add", "context.commit_message", "context.proceed_with_commit"]
-    conditions: ["context.proceed_to_commit == true", "context.proceed_with_commit == true"]
-    purpose: "Stage files and execute git commit"
+**Initial matches** (staged + unstaged + untracked):
+```
+M  .olaf/core/skills/create-prompt/prompts/create-prompt.md
+M  .olaf/core/skills/create-prompt/skill-manifest.json
+?? .olaf/core/skills/create-prompt/kb/prompt-structure-schema.md
+?? .olaf/core/skills/create-prompt/kb/file-modification-rules.md
 ```
 
-## State Management
+### Step 2: Reference Chasing (Dependency Discovery)
 
-### Input Parameters (from Task 1)
-```yaml
-parameters:
-  commit_message_mode:
-    - message: Pre-defined commit message (or null)
-    - message_template: conventional|descriptive|minimal (default: descriptive)
+**For each matched file, analyze references:**
+
+You MUST read each file and extract:
+
+1. **Code imports** (Python, TypeScript, etc):
+   ```python
+   from .services import GitHubService
+   import ../utils/logger
+   ```
+
+2. **Markdown links**:
+   ```markdown
+   See [documentation](../docs/guide.md)
+   [id:skills_dir]create-prompt/kb/prompt-structure-schema.md
+   ```
+
+3. **JSON paths** (manifests, configs):
+   ```json
+   "manifest": "skills/create-prompt/skill-manifest.json"
+   ```
+
+4. **Relative references**:
+   ```
+   ../templates/prompt-template.md
+   ./kb/file-modification-rules.md
+   ```
+
+**Check if referenced files are in git status:**
+- If referenced file is modified/new → add to commit set
+- If referenced file is unchanged → note but don't include
+
+**Loop until stable** (no new references found)
+
+**Example for create-prompt:**
+```
+Iteration 1:
+  Current: create-prompt.md
+  References found: 
+    - kb/prompt-structure-schema.md
+    - kb/file-modification-rules.md
+    - templates/prompt-template.md (not modified ✗)
+    - schemas/olaf-skill-manifest.schema.json (not modified ✗)
+  Add to set: kb/prompt-structure-schema.md, kb/file-modification-rules.md
+
+Iteration 2:
+  Current: kb/prompt-structure-schema.md
+  References found: (none)
   
-  staging_control:
-    - files: Specific files to stage (array or null)
-    - skill_name: Filter for skill directory (string or null)
-    - pattern: Glob pattern for matching (string or null)
-    - include_untracked: Include untracked files (boolean, default: true)
-    - staged_action: Action for staged files (commit|add-all|cancel|ask, default: ask)
+  Current: kb/file-modification-rules.md  
+  References found: (none)
   
-  safety_validation:
-    - skip_safety_checks: Skip warnings (boolean, default: false)
-    - auto_confirm: Skip confirmations (boolean, default: false)
-    - dry_run: Show actions without executing (boolean, default: false)
-  
-  message_generation:
-    - commit_context: Additional context (string or null)
-    - commit_type: Type hint (feature|fix|docs|config|refactor|test, or null)
+  No new references → STOP
 ```
 
-### Context Variables (passed between tasks)
-```yaml
-context_flow:
-  # Task 0 outputs:
-  - timestamp: Session timestamp (YYYYMMDD-HHMMSS)
-  - os_info: Operating system info
-  - shell_info: Shell information
-  
-  # Task 1 outputs:
-  - message: Pre-defined message or null
-  - files: Specific files or null
-  - skill_name: Skill filter or null
-  - pattern: Glob pattern or null
-  - include_untracked: Boolean
-  - staged_action: String
-  - skip_safety_checks: Boolean
-  - auto_confirm: Boolean
-  - dry_run: Boolean
-  - commit_context: String or null
-  - commit_type: String or null
-  - message_template: String
-  - interactive_mode: Boolean
-  
-  # Task 2 outputs:
-  - staged_files: Array of staged file paths
-  - unstaged_files: Array of unstaged file paths
-  - untracked_files: Array of untracked file paths
-  - staged_count: Number
-  - unstaged_count: Number
-  - untracked_count: Number
-  - git_state_category: staged-only|unstaged-only|mixed|clean
-  - git_status_raw: String
-  
-  # Task 3 outputs:
-  - filtered_staged: Filtered staged files
-  - filtered_unstaged: Filtered unstaged files
-  - filtered_untracked: Filtered untracked files
-  - filtered_files_count: Number
-  - filter_applied: none|files|skill|pattern
-  - files_to_stage: Combined list for staging
-  
-  # Task 4 outputs (branch controller):
-  - scenario_type: A|B|C|D
-  - scenario_description: String
-  - action_decision: String
-  - files_for_commit: Array
-  - files_to_add: Array
-  - proceed_to_commit: Boolean
-  
-  # Task 5 outputs:
-  - commit_message: Final message
-  - message_source: pre-defined|generated|user-provided|edited
-  - message_approved: Boolean
-  
-  # Task 6 outputs:
-  - safety_warnings: Array of warning objects
-  - large_files_count: Number
-  - sensitive_patterns_count: Number
-  - proceed_with_commit: Boolean
-  - safety_check_passed: Boolean
-  
-  # Task 7 outputs:
-  - commit_result: success|cancelled|failed|dry-run
-  - commit_hash: Short hash
-  - commit_hash_full: Full hash
-  - files_changed: Number
-  - insertions: Number
-  - deletions: Number
-  - git_add_output: String
-  - git_commit_output: String
+**Present dependency graph:**
+```
+📦 Changes for 'create-prompt' (4 files):
+
+Modified:
+  M .olaf/core/skills/create-prompt/prompts/create-prompt.md
+  M .olaf/core/skills/create-prompt/skill-manifest.json
+
+New files (referenced by create-prompt.md):
+  ?? .olaf/core/skills/create-prompt/kb/prompt-structure-schema.md
+     ↳ Referenced at line 34: [id:skills_dir]create-prompt/kb/...
+  ?? .olaf/core/skills/create-prompt/kb/file-modification-rules.md
+     ↳ Referenced at line 37: [id:skills_dir]create-prompt/kb/...
+
+Also referenced (unchanged):
+  ✓ .olaf/core/templates/prompt-template.md
+  ✓ .olaf/core/schemas/olaf-skill-manifest.schema.json
+
+Commit all 4 files? (y/n/select)
 ```
 
-### Branch Controls
-```yaml
-branch_controls:
-  decision_variable: git_state_category
-  evaluated_at_task: 4
-  scenarios:
-    - scenario_a: Only unstaged/untracked → proceed with add and commit
-    - scenario_b: Only staged → commit staged files
-    - scenario_c: Mixed state → user decision required
-    - scenario_d: Clean repo → exit with message
+### Step 3: Deep Semantic Analysis
+
+**Get diffs for all files in commit set:**
+```bash
+git diff <file1> <file2> <file3>
+# For untracked files, show full content
 ```
 
-## Master Execution Protocol
+**Analyze semantically:**
 
-### 1. Initialize Session
-Execute Task 0 to get environment info and timestamp.
+You MUST examine diffs and identify:
 
-### 2. Execute Task Chain
-For each task in task_chain (0 through 7):
+1. **Structural Changes:**
+   - New sections added (headings, code blocks)
+   - Sections removed or reorganized
+   - File renames or moves
 
-1. **Load Task Prompt**: Read task-specific prompt file
-2. **Check Dependencies**: Verify required context variables exist
-3. **Check Conditions**: Evaluate any conditional execution requirements
-4. **Execute Task**: Run task with available context
-5. **Pass Context**: Make results available to next task
-6. **Continue to Next**: Move to next task in chain
+2. **Functional Changes:**
+   - New features/capabilities added
+   - Behavior modifications
+   - Bug fixes or corrections
+   - Configuration updates
 
-### 3. Conditional Execution (Task 4)
+3. **Knowledge Base Changes:**
+   - KB files added/modified
+   - Schema enforcement added
+   - Validation rules updated
+   - Documentation requirements
 
-**Branch Controller Behavior**:
-- Task 4 evaluates `git_state_category`
-- Sets `scenario_type` and `action_decision`
-- Controls `proceed_to_commit` flag
-- If `proceed_to_commit == false` (Scenario D or user cancellation):
-  - Tasks 5, 6, 7 check condition and skip execution
-  - Display appropriate exit message
-  - End chain gracefully
+4. **Terminology/UX Changes:**
+   - User-facing text changes
+   - Error messages updated
+   - Help text improvements
 
-**Scenario Flow**:
+5. **Dependencies:**
+   - New imports/references
+   - Schema updates
+   - Tool dependencies
+
+**Example Analysis:**
 ```
-Scenario A (unstaged-only):
-  → set files_to_add, proceed_to_commit=true
-  → continue to Task 5 (message generation)
-
-Scenario B (staged-only):
-  → files already staged, proceed_to_commit=true
-  → continue to Task 5 (message generation)
-
-Scenario C (mixed):
-  → present user options
-  → based on choice: commit-staged / add-all / cancel
-  → set proceed_to_commit accordingly
-  → continue to Task 5 if proceeding
-
-Scenario D (clean):
-  → set proceed_to_commit=false
-  → Tasks 5, 6, 7 skip execution
-  → display "No changes to commit"
+Analyzing diff for: create-prompt.md
+- Added: 4 new KB file loading requirements (structure schema, file safety, JSON schemas)
+- Added: File modification rules section (read-only vs editable)
+- Added: Minimal BOM validation requirements
+- Changed: 15 instances "skill" → "prompt" in user communication
+- Preserved: Internal technical references unchanged
 ```
 
-### 4. Task Execution Template
-```markdown
-**EXECUTING TASK N: [task_name]**
+### Step 4: Generate Intelligent Commit Message
 
-**Context Available**:
-- [list of context variables available to this task]
+**Use Conventional Commits format:**
+```
+<type>(<scope>): <subject>
 
-**Task-Specific Instructions**:
-[load and execute task prompt from task_file]
+<body>
 
-**Context Updates**: 
-- [new variables created by this task]
+<footer>
 ```
 
-### 5. Error Handling
-- **Task Failure**: Stop chain, report error with context
-- **Missing Dependencies**: Show clear dependency requirements
-- **Condition Not Met**: Skip task with message explaining why
-- **Safety Check Failure**: Allow user to cancel or override (unless auto_confirm)
+**Types:**
+- `feat`: New feature
+- `fix`: Bug fix
+- `refactor`: Code restructuring without behavior change
+- `docs`: Documentation only
+- `chore`: Maintenance, configs
+- `test`: Test updates
 
-### 6. Early Exit Conditions
-- **Scenario D (Clean)**: Exit after Task 4 with "No changes" message
-- **User Cancellation**: Exit after Task 4 or Task 6 with "Cancelled" message
-- **Safety Check Block**: Exit after Task 6 if user chooses not to proceed
+**Body Requirements:**
+- Explain WHAT changed (high-level)
+- Explain WHY (motivation, problem solved)
+- List major changes as bullets
+- Mention KB/schema changes explicitly
+- Note any breaking changes
 
-## Execution Instructions
+**Example:**
+```
+refactor(create-prompt): enforce KB-driven structure validation and file safety
 
-When invoked, execute this pattern:
+Added mandatory KB loading for canonical structure enforcement:
+- prompt-structure-schema.md: minimal BOM requirements
+- file-modification-rules.md: read-only vs editable file rules
+- JSON schema validation: skill + competency manifest compliance
 
-1. **Display Task List** (mandatory startup - see STARTUP REQUIREMENT above)
-2. **Execute Task 0**: Load and run retrieve-timestamp task
-3. **Execute Task 1**: Load and run collect-parameters task
-4. **Execute Task 2**: Load and run analyze-git-status task
-5. **Execute Task 3**: Load and run filter-files task
-6. **Execute Task 4**: Load and run determine-staging-scenario task
-   - **Evaluate branching logic**: Check git_state_category
-   - **Set execution flags**: proceed_to_commit, action_decision
-7. **Execute Task 5** (if proceed_to_commit == true): Load and run generate-commit-message task
-8. **Execute Task 6** (if proceed_to_commit == true): Load and run perform-safety-checks task
-9. **Execute Task 7** (if proceed_to_commit && proceed_with_commit == true): Load and run execute-git-operations task
+Improved user experience:
+- Changed "skill" → "prompt" in all user-facing messages
+- Preserved internal technical references for consistency
+- Added education about auto-generated files
 
-**NO SHORTCUTS**: Load each task prompt individually and execute completely before next task.
+Strengthened validation:
+- Enforce minimal BOM (prompts + docs only, no bloat)
+- Directory structure restrictions
+- Schema compliance checks
+
+Ensures prompts follow canonical structure and users don't corrupt 
+auto-generated files like query-competency-index.md.
+```
+
+### Step 5: Safety Validation
+
+**Check for issues:**
+
+1. **Large Files** (>10MB):
+   - Warn user
+   - Suggest Git LFS or .gitignore
+
+2. **Sensitive Data Patterns:**
+   - API keys, tokens, passwords
+   - Connection strings
+   - Private keys
+   - **Note**: Warn only, don't block (could be false positives)
+
+3. **Unintended Files:**
+   - node_modules/, .venv/, __pycache__/
+   - .env files
+   - IDE configs (.vscode/, .idea/)
+
+**Display Warnings:**
+```
+⚠️  SAFETY CHECK
+═══════════════════
+✓ No large files detected
+✓ No sensitive data patterns found
+✓ No common ignorable files
+
+Ready to commit.
+```
+
+### Step 6: Execute Commit
+
+**Show Preview:**
+```
+📝 Commit Preview
+═════════════════
+Files (1):
+  M .olaf/core/skills/create-prompt/prompts/create-prompt.md
+
+Message:
+─────────────────────────────────────────────
+refactor(create-prompt): enforce KB-driven structure validation
+
+Added mandatory KB loading for canonical structure...
+[truncated for display]
+─────────────────────────────────────────────
+
+Proceed? (y/n/edit)
+```
+
+**User Options:**
+- `y`: Execute commit
+- `n`: Cancel
+- `edit`: Provide custom message
+
+**Execute:**
+```bash
+# Stage files if not already staged
+git add <file1> <file2> <file3>
+
+# Commit with generated message
+git commit -m "[message]"
+```
+
+**Display Result:**
+```
+✅ Commit successful
+
+Commit: abc1234
+Branch: pascal-clean
+Files: 1 changed, 45 insertions(+), 12 deletions(-)
+```
+
+## Input Parameters
+
+**Required:**
+- `scope`: Path/folder/file to commit (e.g., "create-prompt", "vscode-extension/src", "README.md")
+
+**Optional:**
+- `message`: Pre-defined commit message (skip generation)
+- `include_untracked`: Also include new files (default: false)
+- `commit_type`: Hint for message type (feat/fix/refactor/docs/chore/test)
+- `no_proximity`: Disable grouping of nearby files (default: false)
+
+**Parameter Collection:**
+```
+What to commit (folder/file/scope): [REQUIRED - e.g., 'create-prompt']
+Include new untracked files? (y/n, default n): [user input]
+Custom commit message (optional): [user input or empty]
+```
+
+## Output Format
+
+**Structured Response:**
+1. Filtered file summary (counts, filters applied)
+2. Semantic analysis of changes
+3. Generated commit message with explanation
+4. Safety check results
+5. Commit execution confirmation
+
+## User Communication
+
+### Progress Updates
+- File discovery results (raw counts → filtered counts)
+- Semantic analysis findings
+- Generated commit message preview
+- Safety check status
+- Commit execution result
+
+### Completion Summary
+```
+✅ Commit completed successfully
+
+Scope: create-prompt
+Files committed: 1
+Commit hash: abc1234
+Message: refactor(create-prompt): enforce KB-driven structure validation
+```
+
+## Domain-Specific Rules
+
+1. **ALWAYS do reference chasing** - find connected files via imports/links/references
+2. **ALWAYS loop until stable** - keep finding references until no new files appear
+3. **ALWAYS show dependency graph** - explain WHY files are related
+4. **ALWAYS perform semantic diff analysis** - understand what changed, not just files
+5. **ALWAYS use Conventional Commits format** - type(scope): subject
+6. **ALWAYS explain WHY in commit body** - not just what
+7. **ALWAYS mention new files/KB/schema changes explicitly** - critical for understanding
+8. **NEVER commit without safety checks** - large files, sensitive data
+9. **NEVER use generic commit messages** - "update files", "fixes", "changes"
+10. **WORKS for any language** - Python imports, TypeScript imports, markdown links, JSON paths
 
 ## Success Criteria
-- Proper staging conflict resolution via scenario branching
-- Meaningful commit messages generated from context
-- User control maintained through confirmations
-- Safety warnings when needed
-- Clear feedback on results
-- Graceful handling of all git states
+
+- [ ] git status executed and parsed
+- [ ] Files matching scope identified
+- [ ] Reference chasing performed (loop until stable)
+- [ ] Dependency graph shown to user
+- [ ] Semantic analysis performed on all diffs
+- [ ] Commit message generated with type, scope, subject, body
+- [ ] Commit body explains what, why, and major changes
+- [ ] New files/KB/schema changes mentioned explicitly
+- [ ] Safety checks passed
+- [ ] User approval obtained
+- [ ] Files staged (git add)
+- [ ] Commit executed successfully
+- [ ] Commit hash displayed
+
+## Error Handling
+
+**No files found matching scope:**
+```
+❌ No files match scope 'xyz' in git status.
+
+Suggestions:
+- Check spelling of scope
+- Try broader scope (e.g., parent directory name)
+- Run 'git status' to see all changes
+```
+
+**Reference resolution failed:**
+```
+⚠️  Could not resolve reference: ../missing/file.md
+
+This is OK - file might not exist yet or reference might be incorrect.
+Continuing with other files...
+```
+
+**Safety check warnings:**
+```
+⚠️  Large file detected: data.bin (25 MB)
+
+Recommendations:
+- Add to .gitignore
+- Use Git LFS
+- Split into smaller files
+
+Continue anyway? (y/n)
+```
+
+**Git commit failed:**
+```
+❌ Commit failed: [git error message]
+
+Common fixes:
+- Ensure files are staged
+- Check for merge conflicts
+- Verify git config (user.name, user.email)
+```
+
+## Critical Requirements
+
+- **MANDATORY**: Run git status to get all changes
+- **MANDATORY**: Do reference chasing - read files and extract imports/links/paths
+- **MANDATORY**: Loop until no new referenced files found in git status
+- **MANDATORY**: Show dependency graph explaining file relationships
+- **MANDATORY**: Perform deep semantic analysis of diffs, not just file lists
+- **MANDATORY**: Generate meaningful commit messages with type, scope, body
+- **MANDATORY**: Explain WHY changes were made in commit body
+- **MANDATORY**: Mention new files/KB/schema/structural changes explicitly
+- **MANDATORY**: Run safety checks before commit
+- **MANDATORY**: Stage files with git add before commit
+- **NEVER** commit without user approval
+- **NEVER** use generic/vague commit messages
+- **ALWAYS** use Conventional Commits format
+- **WORKS** for any language: Python, TypeScript, Java, markdown, JSON, etc.

@@ -2,35 +2,38 @@
   "metadata": {
     "id": "git-add-commit",
     "name": "Git Add Commit",
-    "shortDescription": "P1 git-assistant skill: git-add-commit",
-    "description": "Enhanced P1 skill migrated from git-assistant competency pack with comprehensive reference detection",
+    "shortDescription": "Intelligent git commit with dependency-aware file discovery",
+    "description": "LLM-driven git commit workflow that uses dependency analysis (imports, references, links) to find all related changes and generate semantic commit messages following Conventional Commits format",
     "objectives": [
-      "Provide git-assistant capabilities for git-add-commit",
-      "Support P1 operational requirements",
-      "Maintain compatibility with existing workflows",
-      "Preserve all template and tool dependencies"
+      "Discover related files through dependency chasing (imports, references, links)",
+      "Perform deep semantic analysis of code changes",
+      "Generate meaningful conventional commit messages",
+      "Execute safe git operations with validation"
     ],
     "tags": [
-      "git-assistant",
-      "p1-priority",
-      "experimental",
-      "gitaddcommit"
+      "git",
+      "version-control",
+      "commit",
+      "developer-workflow",
+      "automation",
+      "dependency-analysis"
     ],
     "status": "experimental",
     "exposure": "export",
-    "protocol": "Act",
+    "protocol": "Propose-Confirm-Act",
     "aliases": [
-      "git add commit",
-      "git-add-commit skill"
+      "git commit",
+      "commit changes",
+      "commit files"
     ],
-    "version": "1.0.0",
+    "version": "2.0.0",
     "author": "OLAF Framework Core Team",
     "created": "2025-11-15",
-    "updated": "2025-11-15",
+    "updated": "2025-11-25",
     "maintenance": {
       "team": "git-assistant",
       "primary_maintainer": "OLAF Framework Core Team",
-      "created_by": "Enhanced P1 Migration Analyzer"
+      "created_by": "Enhanced refactoring from P1 migration"
     }
   },
   "bom": {
@@ -38,11 +41,24 @@
       {
         "name": "git-add-commit",
         "path": "/prompts/git-add-commit.md",
-        "description": "Main git-add-commit prompt with enhanced reference detection"
+        "description": "Main prompt implementing dependency-aware git commit workflow"
       }
     ],
     "templates": [],
     "tools": [],
-    "docs": []
+    "helpers": [],
+    "kb": [],
+    "docs": [
+      {
+        "name": "description",
+        "path": "/docs/description.md",
+        "description": "Comprehensive skill overview and usage guide"
+      },
+      {
+        "name": "tutorial",
+        "path": "/docs/tutorial.md",
+        "description": "Step-by-step tutorial for using git-add-commit"
+      }
+    ]
   }
 }
