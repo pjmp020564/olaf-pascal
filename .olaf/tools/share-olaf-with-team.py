@@ -194,21 +194,46 @@ class OLAFTeamSharer:
             print(f"⚠️  Branch '{branch_name}' already exists")
             response = input("    Delete and recreate? (yes/no): ")
             if response.lower() == "yes":
-                subprocess.run(
+                result = subprocess.run(
                     ["git", "branch", "-D", branch_name],
                     cwd=self.workspace_root,
-                    check=True
+                    capture_output=True,
+                    text=True
                 )
+                if result.returncode != 0:
+                    print(f"❌ Failed to delete branch: {result.stderr}")
+                    return False
+                print(f"  ✓ Deleted existing branch")
             else:
                 return False
         
         # Create and checkout new branch
-        subprocess.run(
+        print(f"  ⏳ Creating and checking out branch...")
+        result = subprocess.run(
             ["git", "checkout", "-b", branch_name],
             cwd=self.workspace_root,
-            check=True,
-            capture_output=True
+            capture_output=True,
+            text=True
         )
+        
+        if result.returncode != 0:
+            print(f"❌ Failed to create branch: {result.stderr}")
+            return False
+        
+        # Verify we're on the new branch
+        result = subprocess.run(
+            ["git", "branch", "--show-current"],
+            cwd=self.workspace_root,
+            capture_output=True,
+            text=True,
+            check=True
+        )
+        
+        current_branch = result.stdout.strip()
+        if current_branch != branch_name:
+            print(f"❌ Branch verification failed: on '{current_branch}', expected '{branch_name}'")
+            return False
+        
         print(f"  ✓ Created and checked out: {branch_name}")
         return True
     
@@ -217,7 +242,7 @@ class OLAFTeamSharer:
         print(f"🔧 Filtering .olaf/core/ to collections: {', '.join(collections)}")
         
         # Load collection definitions
-        collections_file = self.olaf_root / "data" / "competencies" / "competency-collections.json"
+        collections_file = self.core_dir / "reference" / "competency-collections.json"
         if not collections_file.exists():
             print(f"❌ Collection file not found: {collections_file}")
             return False
@@ -225,19 +250,21 @@ class OLAFTeamSharer:
         with open(collections_file, 'r', encoding='utf-8') as f:
             all_collections = json.load(f)
         
-        # Validate selected collections exist
-        available_names = [c['name'] for c in all_collections.get('collections', [])]
-        for coll_name in collections:
-            if coll_name not in available_names:
-                print(f"❌ Collection not found: {coll_name}")
-                print(f"   Available: {', '.join(available_names)}")
-                return False
+        # Validate selected collections exist (by ID or name)
+        available_ids = {c['id']: c for c in all_collections.get('collections', [])}
+        available_names = {c['name']: c for c in all_collections.get('collections', [])}
         
-        # Get selected collection data
-        selected_collections = [
-            c for c in all_collections.get('collections', [])
-            if c['name'] in collections
-        ]
+        selected_collections = []
+        for coll_identifier in collections:
+            if coll_identifier in available_ids:
+                selected_collections.append(available_ids[coll_identifier])
+            elif coll_identifier in available_names:
+                selected_collections.append(available_names[coll_identifier])
+            else:
+                print(f"❌ Collection not found: {coll_identifier}")
+                print(f"   Available IDs: {', '.join(available_ids.keys())}")
+                print(f"   Available Names: {', '.join(available_names.keys())}")
+                return False
         
         # Collect all competencies from selected collections
         selected_competencies = set()
@@ -294,11 +321,9 @@ class OLAFTeamSharer:
             if manifest_file.exists():
                 with open(manifest_file, 'r', encoding='utf-8') as f:
                     manifest = json.load(f)
-                    bom_skills = manifest.get('bom', {}).get('skills', [])
-                    for skill in bom_skills:
-                        skill_name = skill.get('name') or skill.get('id')
-                        if skill_name:
-                            skills.add(skill_name)
+                    # Get skills from top-level 'skills' array
+                    skill_list = manifest.get('skills', [])
+                    skills.update(skill_list)
         
         return skills
     
@@ -418,12 +443,28 @@ class OLAFTeamSharer:
                 olaf_paths.append(path)
         
         for path in olaf_paths:
-            subprocess.run(
+            result = subprocess.run(
                 ["git", "add", path],
                 cwd=self.workspace_root,
-                check=True,
-                capture_output=True
+                capture_output=True,
+                text=True
             )
+            if result.returncode != 0:
+                print(f"  ⚠️  Warning: Failed to add {path}")
+                print(f"      {result.stderr}")
+                # Try with force flag
+                result = subprocess.run(
+                    ["git", "add", "-f", path],
+                    cwd=self.workspace_root,
+                    capture_output=True,
+                    text=True
+                )
+                if result.returncode != 0:
+                    print(f"  ❌ Failed to add {path} even with -f flag: {result.stderr}")
+                    return False
+                else:
+                    print(f"  ✓ Force-added {path}")
+        
         print(f"  ✓ Staged {len(olaf_paths)} paths")
         
         # Generate commit message if not provided
@@ -554,17 +595,75 @@ This PR shares the following OLAF collections with the team:
         """Rollback changes in case of error."""
         print("\n⚠️  Rolling back changes...")
         
+        # First, get the current branch to delete it later
+        current_branch = None
+        try:
+            result = subprocess.run(
+                ["git", "branch", "--show-current"],
+                cwd=self.workspace_root,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+            current_branch = result.stdout.strip()
+        except:
+            pass
+        
+        # Return to original branch
         if self.original_branch:
             try:
-                subprocess.run(
+                print(f"  ⏳ Switching back to {self.original_branch}...")
+                result = subprocess.run(
                     ["git", "checkout", self.original_branch],
                     cwd=self.workspace_root,
-                    capture_output=True
+                    capture_output=True,
+                    text=True,
+                    check=True
                 )
-                print("  ✓ Returned to original branch")
+                
+                # Verify we're on the correct branch
+                result = subprocess.run(
+                    ["git", "branch", "--show-current"],
+                    cwd=self.workspace_root,
+                    capture_output=True,
+                    text=True,
+                    check=True
+                )
+                
+                if result.stdout.strip() == self.original_branch:
+                    print("  ✓ Returned to original branch")
+                else:
+                    print(f"  ⚠️  Warning: Expected {self.original_branch}, on {result.stdout.strip()}")
+            except Exception as e:
+                print(f"  ⚠️  Error returning to branch: {e}")
+                pass
+        
+        # Delete the share branch if it exists and is different from original
+        if current_branch and current_branch != self.original_branch:
+            try:
+                subprocess.run(
+                    ["git", "branch", "-D", current_branch],
+                    cwd=self.workspace_root,
+                    capture_output=True,
+                    check=True
+                )
+                print(f"  ✓ Deleted branch: {current_branch}")
             except:
                 pass
         
+        # Reset any uncommitted changes on original branch
+        try:
+            subprocess.run(
+                ["git", "reset", "--hard", "HEAD"],
+                cwd=self.workspace_root,
+                capture_output=True,
+                check=True
+            )
+            print("  ✓ Reset uncommitted changes")
+        except:
+            pass
+        
+        # Restore exclude file
         if self.exclude_backup_file and self.exclude_backup_file.exists():
             try:
                 self._restore_exclude_file()
