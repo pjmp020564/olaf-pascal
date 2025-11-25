@@ -1,0 +1,11 @@
+# Strands CLI Dependencies
+# AWS Bedrock SDK
+boto3>=1.34.0
+
+# YAML parsing (for docker-compose and config files)
+pyyaml>=6.0
+
+# All other dependencies are Python standard library:
+# - argparse, sys, json, os, pathlib, typing
+# - time, re, subprocess, datetime
+# - concurrent.futures, collections

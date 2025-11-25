@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Use Cases Configuration",
+  "description": "Optional file to guide use case discovery and documentation",
+  "type": "object",
+  "properties": {
+    "use_cases": {
+      "type": "array",
+      "description": "List of use cases to discover and document",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Use case title (e.g., 'User Registration')"
+          },
+          "description": {
+            "type": "string",
+            "description": "Brief description of what this use case does"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Keywords to search for in code (e.g., ['register', 'signup', 'createUser'])"
+          },
+          "expected_endpoint": {
+            "type": "string",
+            "description": "Expected API endpoint pattern (optional, e.g., '/api/users', '/register')"
+          },
+          "expected_files": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Files likely to contain this use case (optional, e.g., ['auth.controller.js', 'user.service.js'])"
+          }
+        },
+        "required": ["title"]
+      }
+    },
+    "discovery_mode": {
+      "type": "string",
+      "enum": ["guided", "auto", "hybrid"],
+      "default": "hybrid",
+      "description": "guided: only document specified use cases, auto: discover all, hybrid: discover specified + find others"
+    }
+  }
+}

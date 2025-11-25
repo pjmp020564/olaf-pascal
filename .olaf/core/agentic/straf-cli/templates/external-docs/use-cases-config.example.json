@@ -1,0 +1,36 @@
+{
+  "use_cases": [
+    {
+      "title": "Component Registration",
+      "description": "Register a new component in the system",
+      "keywords": ["component", "register", "create", "post"],
+      "expected_endpoint": "/api/components",
+      "expected_files": ["component.controller", "component.service"]
+    },
+    {
+      "title": "Package Dependency Management",
+      "description": "Manage package dependencies for components",
+      "keywords": ["package", "dependency", "update", "dependencies"],
+      "expected_endpoint": "/api/packages"
+    },
+    {
+      "title": "Component Status Workflow",
+      "description": "Change component status through workflow",
+      "keywords": ["status", "workflow", "transition", "state"],
+      "expected_endpoint": "/api/components/{id}/status"
+    },
+    {
+      "title": "Historical Audit Query",
+      "description": "Query historical changes and audit trail",
+      "keywords": ["history", "audit", "changes", "timeline"],
+      "expected_endpoint": "/api/history"
+    },
+    {
+      "title": "Component Search and Filtering",
+      "description": "Search and filter components by criteria",
+      "keywords": ["search", "filter", "query", "find"],
+      "expected_endpoint": "/api/components/search"
+    }
+  ],
+  "discovery_mode": "hybrid"
+}
