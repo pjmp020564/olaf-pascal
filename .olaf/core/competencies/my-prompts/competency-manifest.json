@@ -15,7 +15,7 @@
     "exposure": "kernel",
     "version": "1.0.0",
     "created": "2025-11-14",
-    "updated": "2025-11-14",
+    "updated": "2025-11-25",
     "author": "OLAF Framework",
     "maintenance": {
       "team": "user-managed",
@@ -24,8 +24,17 @@
     }
   },
   "bom": {
-    "skills": [],
-    "entry_points": [],
+    "skills": [
+      "create-prompt-description"
+    ],
+    "entry_points": [
+      {
+        "id": "create-prompt-description",
+        "manifest": "skills/create-prompt-description/skill-manifest.json",
+        "name": "Create Prompt Description",
+        "description": "Generate description.md documentation for existing prompts by analyzing their content and structure"
+      }
+    ],
     "docs": [
       {
         "name": "readme",

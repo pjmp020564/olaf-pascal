@@ -28,7 +28,8 @@
     "generate-design",
     "generate-implementation-plan",
     "detect-schema-drift",
-    "bootstrap-functional-spec-from-code"
+    "bootstrap-functional-spec-from-code",
+    "generate-external-docs"
   ],
   "bom": {
     "entry_points": [
@@ -51,6 +52,10 @@
       {
         "id": "bootstrap-functional-spec-from-code",
         "manifest": "skills/bootstrap-functional-spec-from-code/skill-manifest.json"
+      },
+      {
+        "id": "generate-external-docs",
+        "manifest": "skills/generate-external-docs/skill-manifest.json"
       }
     ]
   }
