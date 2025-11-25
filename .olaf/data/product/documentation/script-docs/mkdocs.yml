@@ -1,0 +1,28 @@
+site_name: scripts Documentation
+nav:
+  - Home: index.md
+  - Technical Architecture: architecture.md
+  - Control Flow Diagrams: control-flow.md
+  - Functional Use Cases: use-cases.md
+theme:
+  name: material
+  language: en
+docs_dir: content
+plugins:
+  - search
+  - mermaid2
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  repository_links:
+    vscode: "vscode://file/c:/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts"
+    github: "https://github.com/Amadeus-xDLC/genai.olaf"
