@@ -16,21 +16,28 @@ Use the common helper: `[id:skills_dir]time-retrieval/prompts/time-retrieval.md`
 
 ## Core Purpose
 
-**PRIMARY GOAL**: Help users understand what files have changed in their git repository and organize them into meaningful commit groups.
+**PRIMARY GOAL**: Help users understand what files have changed in their git repository and organize them into meaningful commit groups using dependency analysis and semantic understanding.
 
 **UNIVERSAL COMPATIBILITY**: This competency works with any AI agent, any terminal (PowerShell, Bash, etc.), and any git environment. It does not depend on specific tool behaviors or complex shell scripting.
 
 **What this competency does**:
 1. **View file changes**: Show what's new, modified, tracked, untracked
-2. **Categorize changes**: Group files by type and purpose  
-3. **Propose commits**: Suggest logical commit sets with clear messages
-4. **Get approval**: Let user review and modify before executing
+2. **Discover dependencies**: Use reference chasing to find connected files (imports, links, references)
+3. **Analyze semantically**: Understand WHAT changed and WHY
+4. **Categorize changes**: Group files by type, purpose, and dependencies
+5. **Propose commits**: Suggest logical commit sets with Conventional Commits messages
+6. **Get approval**: Let user review and modify before executing
 
 **What makes a good commit**:
-- Clear, single purpose (e.g., "Add documentation", "Fix bug in X", "Remove deprecated files")
-- Related files grouped together
+- Clear, single purpose following Conventional Commits format
+- Related files grouped together via dependency analysis
 - Reasonable size (not too many unrelated files)
 - Descriptive commit message explaining the "why"
+- All dependencies included (discovered via reference chasing)
+
+**Related Skills**:
+- **git-add-commit**: For committing a specific scope (folder/file) with dependencies. Use when you know exactly what to commit.
+- **propose-commit-thread**: Use when you have many changes and need help organizing them into multiple logical commits.
 
 
 ## Universal Command Approach
@@ -146,8 +153,78 @@ For repositories with 100+ changes:
 - Group related files by:
   - **Feature clusters**: Files changed together for same functionality
   - **File type clusters**: Documentation, tests, configuration, source code
-  - **Dependency clusters**: Files that depend on each other
+  - **Dependency clusters**: Files that depend on each other (see Reference Chasing below)
   - **Component clusters**: Files in same module/package/directory
+
+**Reference Chasing (Dependency Discovery)**:
+
+**CRITICAL**: For each changed file, discover connected files via imports/references/links.
+
+You MUST read each file and extract:
+
+1. **Code imports** (Python, TypeScript, Java, etc):
+   ```python
+   from .services import GitHubService
+   import ../utils/logger
+   ```
+   ```typescript
+   import { Helper } from './helper';
+   import * as utils from '../utils';
+   ```
+
+2. **Markdown links**:
+   ```markdown
+   See [documentation](../docs/guide.md)
+   [id:skills_dir]create-prompt/kb/prompt-structure-schema.md
+   ```
+
+3. **JSON paths** (manifests, configs):
+   ```json
+   "manifest": "skills/create-prompt/skill-manifest.json"
+   ```
+
+4. **Relative references**:
+   ```
+   ../templates/prompt-template.md
+   ./kb/file-modification-rules.md
+   ```
+
+**Check if referenced files are in git status:**
+- If referenced file is modified/new → add to same cluster
+- If referenced file is unchanged → note but don't include
+
+**Loop until stable** (no new references found):
+```
+Iteration 1:
+  Current: create-prompt.md
+  References found: kb/prompt-structure-schema.md, kb/file-modification-rules.md
+  Check git status: Both are new files → Add to cluster
+
+Iteration 2:
+  Current: kb/prompt-structure-schema.md
+  References found: (none)
+  
+  Current: kb/file-modification-rules.md
+  References found: (none)
+  
+  No new references → STOP
+```
+
+**Dependency Graph Presentation**:
+Show users WHY files are grouped:
+```
+📦 Cluster: "create-prompt" (4 files)
+
+Modified:
+  M .olaf/core/skills/create-prompt/prompts/create-prompt.md
+  M .olaf/core/skills/create-prompt/skill-manifest.json
+
+New files (referenced by create-prompt.md):
+  ?? .olaf/core/skills/create-prompt/kb/prompt-structure-schema.md
+     ↳ Referenced at line 34: [id:skills_dir]create-prompt/kb/...
+  ?? .olaf/core/skills/create-prompt/kb/file-modification-rules.md
+     ↳ Referenced at line 37: [id:skills_dir]create-prompt/kb/...
+```
 
 **GitHub Issues Analysis** (if enabled):
 - Execute: `gh issue list --state open --limit 50 --json number,title,labels`
@@ -157,7 +234,61 @@ For repositories with 100+ changes:
   - Label relevance (bug, enhancement, feature)
   - Recent activity correlation
 
-### 3. Intelligent Clustering Strategies
+### 3. Deep Semantic Analysis
+
+**Get diffs for changed files:**
+```bash
+git diff <file1> <file2> <file3>
+# For untracked files, read full content
+```
+
+**Analyze semantically:**
+
+You MUST examine diffs and identify:
+
+1. **Structural Changes:**
+   - New sections added (headings, code blocks, classes)
+   - Sections removed or reorganized
+   - File renames or moves
+   - Directory structure changes
+
+2. **Functional Changes:**
+   - New features/capabilities added
+   - Behavior modifications
+   - Bug fixes or corrections
+   - Configuration updates
+   - API changes
+
+3. **Knowledge Base/Documentation Changes:**
+   - KB files added/modified
+   - Schema enforcement added
+   - Validation rules updated
+   - Documentation requirements
+   - README updates
+
+4. **Terminology/UX Changes:**
+   - User-facing text changes
+   - Error messages updated
+   - Help text improvements
+   - Logging changes
+
+5. **Dependencies:**
+   - New imports/references discovered
+   - Schema updates
+   - Tool dependencies
+   - Package changes
+
+**Example Analysis:**
+```
+Analyzing diff for: create-prompt.md
+- Added: 4 new KB file loading requirements (structure schema, file safety)
+- Added: File modification rules section (read-only vs editable)
+- Added: Minimal BOM validation requirements
+- Changed: 15 instances "skill" → "prompt" in user communication
+- Preserved: Internal technical references unchanged
+```
+
+### 4. Intelligent Clustering Strategies
 
 **Auto-Detection Logic**:
 
@@ -201,8 +332,69 @@ ELSE:
 - Ensure each cluster compiles/builds independently
 - Verify no circular dependencies between clusters
 - Check that each cluster has coherent purpose
+- Perform reference chasing on all files in cluster
+- Validate dependency graph shows logical relationships
 
-### 4. Proposal Phase
+**Cluster Refinement After Reference Chasing**:
+- If reference chasing discovers cross-cluster dependencies, reorganize
+- Create separate "dependency commit" if needed (commit dependencies first)
+- Ensure commits can be applied in sequence without breaking builds
+
+### 5. Commit Message Generation
+
+**Use Conventional Commits Format**:
+
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
+```
+
+**Types:**
+- `feat`: New feature
+- `fix`: Bug fix
+- `refactor`: Code restructuring without behavior change
+- `docs`: Documentation only
+- `chore`: Maintenance, configs
+- `test`: Test updates
+- `style`: Formatting, missing semicolons
+- `perf`: Performance improvements
+- `ci`: CI/CD changes
+
+**Subject Requirements:**
+- Imperative mood ("add" not "added")
+- No period at end
+- Max 72 characters
+- Clear and specific
+
+**Body Requirements:**
+- Explain WHAT changed (high-level)
+- Explain WHY (motivation, problem solved)
+- List major changes as bullets
+- Mention KB/schema/structural changes explicitly
+- Note any breaking changes
+
+**Example:**
+```
+refactor(create-prompt): add KB-driven structure validation and file safety rules
+
+Knowledge base additions:
+- prompt-structure-schema.md: canonical minimal structure
+- file-modification-rules.md: safety rules for auto-generated files
+
+Enhanced validation:
+- Enforce minimal BOM (prompts + docs only)
+- Structure validation against canonical schema
+- Schema compliance checks
+
+Improved user experience:
+- Changed "skill" → "prompt" in user-facing messages
+- Added education about auto-generated files
+```
+
+### 6. Proposal Phase
 
 **Commit Thread Proposal**:
 
@@ -222,20 +414,44 @@ Present structured proposal to user with interactive modification capabilities:
 
 ## 🎯 Proposed Commit Sequence
 
-### Commit 1: {cluster_1_title}
+### Commit 1: {type}({scope}): {subject}
+
+**Semantic Analysis**:
+- Structural: {structural_changes_summary}
+- Functional: {functional_changes_summary}
+- Dependencies: {discovered_dependencies_count} files via reference chasing
 
 **Files** ({file_count}):
 - {file_1} ({change_type})
+  ↳ {dependency_explanation if applicable}
 - {file_2} ({change_type})
+  ↳ Referenced by {file_1} at line X (if applicable)
 
-**Commit Message**:
+**Commit Message** (Conventional Commits format):
 
 ```
+{type}({scope}): {subject}
 
-{proposed_commit_message_1}
+{body_paragraph explaining WHAT and WHY}
+
+Key changes:
 - {bullet_point_1}
 - {bullet_point_2}
+- {bullet_point_3}
 
+{footer_if_breaking_changes or_github_refs}
+```
+
+**Dependency Graph** (if applicable):
+```
+Modified:
+  M main-file.md
+
+New (referenced by main-file.md):
+  ?? dependency-1.md
+     ↳ Referenced at line 34
+  ?? dependency-2.md
+     ↳ Referenced at line 37
 ```
 
 **Related GitHub Issues**: #{issue_number} - {issue_title}
@@ -247,12 +463,16 @@ Present structured proposal to user with interactive modification capabilities:
 - ➖ MERGE: Combine with another commit
 - ❌ SKIP: Don't commit these changes now
 
-### Commit 2: {cluster_2_title}
+### Commit 2: {type}({scope}): {subject}
 
 [Same structure repeated for each proposed commit]
 
 ## 📊 Summary
 - **Total Commits**: {commit_count}
+- **Reference Chasing**: {total_references_discovered} dependencies found
+- **Semantic Analysis**: Complete for all clusters
+- **Conventional Commits**: All messages validated
+- **Potential GitHub Issues**: {issue_count} matches found
 - **Potential GitHub Issues**: {issue_count} matches found
 - **Execution Order**: {execution_strategy}
 
@@ -339,17 +559,29 @@ You WILL generate outputs following this structure:
 
 You MUST follow these constraints:
 - Rule 1: **NEVER execute commits without explicit user approval** via Propose-Confirm-Act
-- Rule 2: Present commits in logical dependency order (dependencies first)
-- Rule 3: Separate infrastructure changes from business logic changes
-- Rule 4: Include detailed commit messages with bullet points explaining changes
-- Rule 5: Always validate git repository state before and after operations
-- Rule 6: Preserve git history integrity - never force push or rewrite committed history
+- Rule 2: **ALWAYS perform reference chasing** - find connected files via imports/links/references
+- Rule 3: **ALWAYS loop until stable** - keep finding references until no new files appear
+- Rule 4: **ALWAYS perform semantic diff analysis** - understand what changed, not just files
+- Rule 5: **ALWAYS use Conventional Commits format** - type(scope): subject with body
+- Rule 6: **ALWAYS explain WHY in commit body** - not just what
+- Rule 7: **ALWAYS show dependency graphs** - explain WHY files are related
+- Rule 8: Present commits in logical dependency order (dependencies first)
+- Rule 9: Separate infrastructure changes from business logic changes
+- Rule 10: Always validate git repository state before and after operations
+- Rule 11: Preserve git history integrity - never force push or rewrite committed history
+- Rule 12: **NEVER use generic commit messages** - "update files", "fixes", "changes"
 
 ## Success Criteria
 
 You WILL consider the task complete when:
 - [ ] Git repository status analyzed and categorized completely
+- [ ] Reference chasing performed for all changed files (loop until stable)
+- [ ] Dependency graphs generated showing file relationships
+- [ ] Semantic analysis performed on all diffs
 - [ ] Changes clustered into logical, coherent commit groups
+- [ ] Commit messages generated using Conventional Commits format
+- [ ] Commit bodies explain what, why, and major changes
+- [ ] New files/KB/schema/structural changes mentioned explicitly
 - [ ] GitHub issues identified and associated with relevant commits (if enabled)
 - [ ] User has interactively reviewed and approved commit proposal
 - [ ] All approved commits executed successfully in logical order
@@ -414,8 +646,17 @@ For 100+ files, present summary first:
 
 ⚠️ **Critical Requirements**
 - MANDATORY: Use Propose-Confirm-Act protocol for all commit executions
+- MANDATORY: Perform reference chasing - read files and extract imports/links/paths
+- MANDATORY: Loop until no new referenced files found in git status
+- MANDATORY: Show dependency graph explaining file relationships
+- MANDATORY: Perform deep semantic analysis of diffs, not just file lists
+- MANDATORY: Generate commit messages using Conventional Commits format (type(scope): subject)
+- MANDATORY: Explain WHY changes were made in commit body
+- MANDATORY: Mention new files/KB/schema/structural changes explicitly
 - MANDATORY: Validate git repository state before any write operations  
 - NEVER commit without explicit user approval of final commit sequence
 - NEVER force push or rewrite existing git history
+- NEVER use generic/vague commit messages
 - ALWAYS provide rollback instructions for commit operations
 - ALWAYS preserve detailed audit trail of all git operations performed
+- WORKS for any language: Python imports, TypeScript imports, markdown links, JSON paths
