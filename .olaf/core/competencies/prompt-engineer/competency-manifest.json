@@ -38,7 +38,7 @@
     "skills": [
       "check-prompt-compliance",
       "condense-olaf-framework",
-      "convert-prompt",
+      "convert-prompt-to-skill",
       "create-competency-package",
       "create-prompt",
       "generate-step-by-step-tutorial",
@@ -56,8 +56,8 @@
         "manifest": "skills/condense-olaf-framework/skill-manifest.json"
       },
       {
-        "id": "convert-prompt",
-        "manifest": "skills/convert-prompt/skill-manifest.json"
+        "id": "convert-prompt-to-skill",
+        "manifest": "skills/convert-prompt-to-skill/skill-manifest.json"
       },
       {
         "id": "create-competency-package",
