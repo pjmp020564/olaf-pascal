@@ -27,7 +27,26 @@ You WILL verify all requirements:
 - Search `[id:skills_dir]` for existing skills with similar functionality
 - Verify `[id:competencies_dir]my-prompts/` exists (should be pre-installed)
 
-### 2. Template and Principles Loading
+### 2. Execution Phase
+
+**Critical Knowledge Loading:**
+<!-- <structure_schema> -->
+You MUST read canonical structure reference: `[id:skills_dir]create-prompt/kb/prompt-structure-schema.md`
+<!-- </structure_schema> -->
+
+<!-- <file_safety_rules> -->
+You MUST read file modification rules: `[id:skills_dir]create-prompt/kb/file-modification-rules.md`
+<!-- </file_safety_rules> -->
+
+<!-- <skill_schema> -->
+You MUST read and validate against: `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+<!-- </skill_schema> -->
+
+<!-- <competency_schema> -->
+You MUST read and validate against: `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
+<!-- </competency_schema> -->
+
+**Template and Principles Loading:**
 <!-- <template_analysis> -->
 You MUST read and analyze: `[id:skills_dir]create-prompt/templates/prompt-template.md`
 <!-- </template_analysis> -->
@@ -38,17 +57,27 @@ You MUST read and apply: `[id:skills_dir]create-prompt/templates/prompting-princ
 
 **CRITICAL**: The generated prompt MUST follow the exact structure defined in `prompt-template.md` and apply ALL principles from `prompting-principles.md`. No deviations allowed.
 
-You MUST apply Propose-Confirm-Act protocol for user approval before generating the skill.
+**Core Logic**: You WILL execute following protocol requirements
+- You MUST apply Propose-Confirm-Act protocol for user approval before generating the prompt
+- You WILL generate structured prompt following minimal structure from `/kb/prompt-structure-schema.md`:
+  - Internal manifest with proper metadata and minimal BOM (prompts + docs only)
+  - Main prompt file following prompt template structure
+  - Documentation structure (description.md, tutorial.md)
+  - Proper folder organization: prompts/, docs/, skill-manifest.json ONLY
+- You MUST use imperative language throughout ("You WILL", "You MUST")
+- You WILL include XML markup for complex sections
+- You MUST ensure generated prompt includes comprehensive error handling
+- You WILL validate generated prompt includes all required template sections
 
-### 3. Skill Structure Generation
-You WILL create the complete skill structure:
+### 3. Prompt Structure Generation
+You WILL create the complete prompt structure:
 
 **Directory Structure**:
 - Create: `[id:skills_dir][prompt_name]/`
 - Create: `[id:skills_dir][prompt_name]/prompts/`
 - Create: `[id:skills_dir][prompt_name]/docs/`
 - Save main prompt as: `[id:skills_dir][prompt_name]/prompts/[prompt_name].md`
-**Skill Manifest**:
+**Prompt Manifest** (skill-manifest.json):
 - Create: `[id:skills_dir][prompt_name]/skill-manifest.json`
 - MUST conform to: `[id:schemas_dir]olaf-skill-manifest.schema.json`
 - MANDATORY: Validate against schema - no schema violations allowed
@@ -62,34 +91,56 @@ You WILL create the complete skill structure:
 - Use template: `[id:skills_dir]create-prompt/templates/step-by-step-tutorial-template.md` for tutorial generation
 
 ### 4. Manifest Update Phase
-You WILL register the new skill in my-prompts competency:
+**CRITICAL FILE SAFETY**: query-competency-index.md is READ-ONLY (auto-generated)
+
+You MUST follow file modification rules from knowledge base:
+
+**Safe Operations (Direct Edit):**
+You WILL register the new prompt in my-prompts competency:
 - Read `[id:competencies_dir]my-prompts/competency-manifest.json` (pre-installed, should exist)
 - Manifest must conform to: `[id:schemas_dir]olaf-competency-manifest.schema.json`
 - Add entry to `entry_points` array:
-  - `id`: `[prompt_name]` (must match skill ID)
+  - `id`: `[prompt_name]` (must match prompt ID)
   - `manifest`: `skills/[prompt_name]/skill-manifest.json`
   - `name`: Human readable name
-  - `description`: Brief description of what the skill does
-- Add skill ID to `competencies` array
+  - `description`: Brief description of what the prompt does
+- Add prompt ID to `competencies` array
 - Update `updated` timestamp to current date
 **Note**: The my-prompts competency is marked as kernel type and included in core collection. The create_collection.py and select_collection.py scripts automatically enforce all kernel competencies into every collection, ensuring my-prompts is always indexed.
 
+**Read-Only Operations (Script Required):**
+- ❌ NEVER directly edit query-competency-index.md
+- ❌ NEVER directly edit olaf-framework-condensed.md
+- ❌ NEVER modify files with AUTO-GENERATED markers
+- ✅ OFFER to run regeneration scripts instead
+
 ### 5. Reindexing Proposal Phase
-You MUST offer to update the competency index after manifest is modified:
+**CRITICAL**: query-competency-index.md is READ-ONLY and MUST NOT be edited directly
+
+You MUST offer script execution, NOT direct file modification:
 
 **Reindexing Offer:**
 Present to user:
 ```
-✅ Prompt created and manifest updated!
+✅ Prompt created successfully!
+✅ my-prompts competency manifest updated with new prompt reference
 
-Next step: Update your competency index to make this prompt discoverable?
+Next step: Regenerate competency index to make your prompt discoverable?
 
-The competency index needs to be regenerated to include the new prompt in:
-- Query competency index
+The query-competency-index.md is auto-generated and needs regeneration.
+This will run: python scripts/select_collection.py --collection [collection]
 
-RECOMMENDED for immediate access.
+Ready to regenerate? (yes/no)
+```
 
-Ready to reindex? (yes/no)
+**User Education:**
+Explain why we use script instead of direct edit:
+```
+Note: The competency index (query-competency-index.md) is auto-generated.
+Direct edits would be lost on next regeneration.
+
+We've updated the my-prompts manifest (source of truth).
+Now we need to regenerate the index from all manifests.
 ```
 
 **Reindexing Execution:**
@@ -102,6 +153,9 @@ If user agrees:
 
 ### 6. Validation Phase
 You WILL validate the generated prompt meets all requirements:
+- **STRUCTURE VALIDATION**: Validate against minimal structure from `/kb/prompt-structure-schema.md`
+- **SCHEMA VALIDATION**: Validate skill manifest against `[id:core_olaf_dir]schemas/olaf-skill-manifest.schema.json`
+- **SCHEMA VALIDATION**: Validate my-prompts competency manifest against `[id:core_olaf_dir]schemas/olaf-competency-manifest.schema.json`
 - MANDATORY: 100% compliance with `[id:skills_dir]create-prompt/templates/prompt-template.md` structure (all sections present)
 - MANDATORY: All principles from `[id:skills_dir]create-prompt/templates/prompting-principles.md` applied
 - Uses imperative language consistently throughout
@@ -109,12 +163,14 @@ You WILL validate the generated prompt meets all requirements:
 - Contains comprehensive error handling scenarios
 - Has measurable success criteria
 - Contains proper XML markup where appropriate
-- MANDATORY: Skill manifest validates against `[id:schemas_dir]olaf-skill-manifest.schema.json` with zero errors
+- Prompt directory ONLY contains: prompts/, docs/, skill-manifest.json (no extra directories)
+- BOM ONLY includes prompts and docs sections (no templates/tools/helpers/kb)
+- All BOM paths are valid and relative to prompt root (start with `/`)
 
 ## Output Format
 You WILL generate outputs following this structure:
-- Primary deliverable: Complete skill with proper directory structure
-- Skill manifest: Schema-compliant JSON at `[id:skills_dir][prompt_name]/skill-manifest.json`
+- Primary deliverable: Complete prompt with proper directory structure
+- Prompt manifest: Schema-compliant JSON at `[id:skills_dir][prompt_name]/skill-manifest.json`
 - Validation checklist: Compliance verification against template and principles
 - File locations:
   - Prompt: `[id:skills_dir][prompt_name]/prompts/[prompt_name].md`
@@ -125,28 +181,28 @@ You WILL generate outputs following this structure:
 ## User Communication
 
 ### Progress Updates
-- Skill name validation and ID pattern check
+- Prompt name validation and ID pattern check
 - Directory structure creation status
 - Confirmation when template and principles are successfully loaded
-- Status of duplicate check results in skills directory
-- Validation results for generated skill
+- Status of duplicate check results
+- Validation results for generated prompt
 - my-prompts competency registration status
 
 ### Completion Summary
-- Generated skill presented for review via Propose-Confirm-Act
+- Generated prompt presented for review via Propose-Confirm-Act
 - Validation checklist results showing template compliance
 - Save location: `[id:skills_dir][prompt_name]/`
-- Skill manifest created and validated against schema
+- Prompt manifest created and validated against schema
 - my-prompts competency updated
-- Skill is now discoverable and ready to use
+- Prompt is now discoverable and ready to use
 
 ### Next Steps
 You WILL clearly define:
-- Skill ready for execution (pending user approval)
-- Skill location: `[id:skills_dir][prompt_name]/`
-- How to invoke: Use any of the defined aliases or skill name
-- Confirmation that skill meets all quality standards
-- Note: Skill is registered in my-prompts competency for easy discovery
+- Prompt ready for execution (pending user approval)
+- Prompt location: `[id:skills_dir][prompt_name]/`
+- How to invoke: Use any of the defined aliases or prompt name
+- Confirmation that prompt meets all quality standards
+- Note: Prompt is registered in my-prompts competency for easy discovery
 
 ## Domain-Specific Rules
 You MUST follow these constraints:
@@ -155,31 +211,31 @@ You MUST follow these constraints:
 - Rule 3: Generated prompt MUST use imperative language consistently
 - Rule 4: Generated prompt MUST include User Interaction Protocol section
 - Rule 5: Generated prompt MUST have comprehensive error handling
-- Rule 6: Skill ID MUST be kebab-case, 3-4 words matching pattern: `^[a-z]+(-[a-z]+){2,3}$`
+- Rule 6: Prompt ID MUST be kebab-case, 3-4 words matching pattern: `^[a-z]+(-[a-z]+){2,3}$`
 - Rule 7: Generated prompt MUST include measurable success criteria
-- Rule 8: Each skill gets its own directory: `[id:skills_dir][prompt_name]/`
-- Rule 9: Skill manifest MUST validate against `[id:schemas_dir]olaf-skill-manifest.schema.json` with ZERO errors
+- Rule 8: Each prompt gets its own directory: `[id:skills_dir][prompt_name]/`
+- Rule 9: Prompt manifest MUST validate against `[id:schemas_dir]olaf-skill-manifest.schema.json` with ZERO errors
 - Rule 10: my-prompts competency manifest MUST conform to `[id:schemas_dir]olaf-competency-manifest.schema.json`
 - Rule 11: Prompt file saved as: `[id:skills_dir][prompt_name]/prompts/[prompt_name].md`
 
 ## Success Criteria
 You WILL consider the task complete when:
 - [ ] All required parameters validated and obtained
-- [ ] Skill name matches kebab-case pattern (3-4 words)
-- [ ] Skill directory structure created at `[id:skills_dir][prompt_name]/`
+- [ ] Prompt name matches kebab-case pattern (3-4 words)
+- [ ] Prompt directory structure created at `[id:skills_dir][prompt_name]/`
 - [ ] Template and principles files successfully loaded and analyzed
-- [ ] Duplicate check completed in skills directory (no conflicts found)
-- [ ] Skill generated following template structure exactly
-- [ ] Skill manifest created conforming to schema
+- [ ] Duplicate check completed (no conflicts found)
+- [ ] Prompt generated following template structure exactly
+- [ ] Prompt manifest created conforming to schema
 - [ ] Validation confirms 100% template and principles compliance
 - User approval obtained via Propose-Confirm-Act protocol
-- [ ] Skill files saved successfully: prompts/, docs/, skill-manifest.json
-- [ ] Generated skill includes all critical sections (error handling, success criteria, etc.)
+- [ ] Prompt files saved successfully: prompts/, docs/, skill-manifest.json
+- [ ] Generated prompt includes all critical sections (error handling, success criteria, etc.)
 - [ ] my-prompts competency manifest updated with new entry_point
-- [ ] New aliases generated and added to skill manifest
-- [ ] Schema validation passed for both skill and competency manifests
+- [ ] New aliases generated and added to prompt manifest
+- [ ] Schema validation passed for both prompt and competency manifests
 - [ ] Reindexing offered and completed if user agreed
-- [ ] New skill is discoverable and ready for use
+- [ ] New prompt is discoverable and ready for use
 
 ## Required Actions1. Validate all required input parameters and prerequisites
 2. Execute operations following appropriate interaction protocol3. Generate outputs in specified format
@@ -188,13 +244,13 @@ You WILL consider the task complete when:
 ## Error Handling
 You WILL handle these scenarios:
 - **Missing/Unclear Requirements**: Request specific clarification with examples
-- **Invalid Skill Name Pattern**: Explain kebab-case 3-4 word requirement, provide examples
-- **Skill Directory Already Exists**: Alert user and offer to create with different name or update existing
+- **Invalid Prompt Name Pattern**: Explain kebab-case 3-4 word requirement, provide examples
+- **Prompt Already Exists**: Alert user and offer to create with different name or update existing
 - **my-prompts Competency Missing**: Alert user that installation may be corrupted - my-prompts should be pre-installed
 - **Template/Principles File Access Failed**: Check `/templates/` for required files, provide error if not found
-- **Duplicate Skill Found**: Present existing skill and ask for modification preferences
+- **Duplicate Prompt Found**: Present existing prompt and ask for modification preferences
 - **Schema Validation Failed**: Show specific validation errors and guide correction
-- **Template Compliance Validation Failed**: Regenerate skill addressing specific missing sections
+- **Template Compliance Validation Failed**: Regenerate prompt addressing specific missing sections
 - **User Rejection During Propose-Confirm-Act**: Request specific feedback and iterate
 - **File Save Failures**: Provide alternative save methods and troubleshooting steps
 - **Manifest JSON Parse Error**: Attempt backup and recovery, provide manual update guide if recovery fails
@@ -204,17 +260,17 @@ You WILL handle these scenarios:
 - **Condensed Framework Markers Missing**: Alert user that framework may be corrupted, suggest restoration
 
 ⚠️ **Critical Requirements**
-- MANDATORY: Follow Propose-Confirm-Act protocol for all skill generation
+- MANDATORY: Follow Propose-Confirm-Act protocol for all prompt generation
 - MANDATORY: Generated prompts MUST use `/templates/prompt-template.md` structure - ALL sections required
 - MANDATORY: Generated prompts MUST apply ALL principles from `/templates/prompting-principles.md`
-- MANDATORY: Skill manifest MUST validate against `[id:schemas_dir]olaf-skill-manifest.schema.json` with ZERO errors
+- MANDATORY: Prompt manifest MUST validate against `[id:schemas_dir]olaf-skill-manifest.schema.json` with ZERO errors
 - MANDATORY: my-prompts competency manifest MUST conform to `[id:schemas_dir]olaf-competency-manifest.schema.json`
-- MANDATORY: Each skill gets its own directory: `[id:skills_dir][prompt_name]/`
-- MANDATORY: Skill ID must match pattern: `^[a-z]+(-[a-z]+){2,3}$` (3-4 words in kebab-case)
+- MANDATORY: Each prompt gets its own directory: `[id:skills_dir][prompt_name]/`
+- MANDATORY: Prompt ID must match pattern: `^[a-z]+(-[a-z]+){2,3}$` (3-4 words in kebab-case)
 - MANDATORY: Prompt file location: `[id:skills_dir][prompt_name]/prompts/[prompt_name].md`
-- NEVER generate skills that don't use imperative language consistently
-- NEVER skip validation phase - all generated skills must be verified against template
-- ALWAYS ensure generated skills include comprehensive error handling
-- ALWAYS validate that generated skills include measurable success criteria
-- ALWAYS register new skills in my-prompts competency
-- NEVER save skills without explicit user approval
+- NEVER generate prompts that don't use imperative language consistently
+- NEVER skip validation phase - all generated prompts must be verified against template
+- ALWAYS ensure generated prompts include comprehensive error handling
+- ALWAYS validate that generated prompts include measurable success criteria
+- ALWAYS register new prompts in my-prompts competency
+- NEVER save prompts without explicit user approval

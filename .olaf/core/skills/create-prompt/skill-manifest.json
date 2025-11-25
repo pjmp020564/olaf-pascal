@@ -56,6 +56,20 @@
         "type": "markdown"
       }
     ],
+    "kb": [
+      {
+        "name": "prompt-structure-schema",
+        "path": "/kb/prompt-structure-schema.md",
+        "type": "reference",
+        "description": "Canonical structure for simple user prompts (minimal: prompts/, docs/, manifest only)"
+      },
+      {
+        "name": "file-modification-rules",
+        "path": "/kb/file-modification-rules.md",
+        "type": "reference",
+        "description": "Safety rules for modifying vs auto-generated files"
+      }
+    ],
     "docs": [
       {
         "name": "description",
