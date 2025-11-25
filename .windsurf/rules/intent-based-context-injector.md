@@ -5,37 +5,95 @@ description: Auto-detects development intents (git operations, code actions, cod
 
 # Intent-Based Context Injector
 
-## Auto-Detection & Loading
+**CRITICAL**: This rule applies to EVERY user request. Execute BEFORE any other processing.
 
-When user mentions specific intents, automatically load relevant practices:
+## Mandatory Intent Detection
+
+**BEFORE responding to ANY user request**, you MUST:
+
+1. **Scan the user input AND attached files** for intent patterns
+2. **Auto-load** corresponding practice files using file references
+3. **Announce** which practices were loaded
+4. **Apply** the loaded guidelines throughout your response
+
+**Detection Sources:**
+- User's message text
+- Attached prompt file names (e.g., `olaf-git-add-commit.prompt.md` → git intent)
+- Attached prompt file contents
+- User's request context
+
+## Intent Patterns & Required Practices
 
 ### Git Operations
-**Patterns**: ["git commit", "commit", "add and commit", "git add", "stage", "push", "pull", "merge", "branch"]
-**Load**: 
+**Patterns**: ["git", "commit", "add and commit", "git add", "stage", "push", "pull", "merge", "branch"]
+
+**MUST Load**: 
 - #[[file:.olaf/data/practices/git-guidelines.md]]
+
+**Announce**: 
+```
+📋 Git guidelines loaded (detected: git operations)
+```
 
 ### Code Review
 **Patterns**: ["review code", "code review", "check code", "inspect code", "coding standards"]
-**Load**:
+
+**MUST Load**:
 - #[[file:.olaf/data/practices/code-review-guidelines.md]]
 - #[[file:.olaf/data/practices/standards/universal-coding-standards.md]]
 
+**Announce**: 
+```
+📋 Code review guidelines loaded (detected: code review intent)
+```
+
 ### Code Actions
 **Patterns**: ["write code", "create function", "implement", "develop", "code", "programming", "refactor", "fix bug"]
-**Load**:
+
+**MUST Load**:
 - #[[file:.olaf/data/practices/standards/universal-coding-standards.md]]
 - #[[file:.olaf/data/practices/standards/coding-standards-template.md]]
 
+**Announce**: 
+```
+📋 Coding standards loaded (detected: code action intent)
+```
+
 ### Unit Testing
 **Patterns**: ["unit test", "write test", "test coverage", "testing", "test case", "mock", "assert"]
-**Load**:
+
+**MUST Load**:
 - #[[file:.olaf/data/practices/standards/integration-testing-standards.md]]
 - #[[file:.olaf/data/practices/standards/universal-coding-standards.md]]
 
+**Announce**: 
+```
+📋 Testing standards loaded (detected: testing intent)
+```
 
-## Intent Detection Logic
+## Execution Order
 
-1. **Scan user input** for pattern matches
-2. **Auto-load** corresponding practice files and say you loaded it
-3. **Apply guidelines** from loaded context
-4. **Inform user** which practices are active (optional)
+**STEP 1**: Scan for intent patterns (user message + attachments)
+**STEP 2**: Load ALL matching practice files
+**STEP 3**: Announce loaded practices to user
+**STEP 4**: Proceed with user request while applying guidelines
+
+## Examples
+
+**Example 1**: User says "olaf git commit the changes"
+```
+📋 Git guidelines loaded (detected: git operations)
+[proceed with commit following git-guidelines.md rules]
+```
+
+**Example 2**: Attached file `olaf-git-add-commit.prompt.md`
+```
+📋 Git guidelines loaded (detected: git-add-commit in attachment)
+[proceed following git-guidelines.md rules]
+```
+
+**Example 3**: User says "review this code for quality"
+```
+📋 Code review guidelines loaded (detected: code review intent)
+[proceed with review following code-review-guidelines.md]
+```
