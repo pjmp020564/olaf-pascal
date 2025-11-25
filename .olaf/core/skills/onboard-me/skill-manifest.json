@@ -33,36 +33,11 @@
         "description": "Main repository onboarding orchestrator"
       }
     ],
-    "tasks": [
+    "tools": [
       {
-        "name": "retrieve-timestamp",
-        "path": "/tasks/retrieve-timestamp.md",
-        "description": "Retrieve timestamp and environment information"
-      },
-      {
-        "name": "detect-repository-context",
-        "path": "/tasks/detect-repository-context.md",
-        "description": "Detect repository type and context"
-      },
-      {
-        "name": "determine-onboarding-depth",
-        "path": "/tasks/determine-onboarding-depth.md",
-        "description": "Determine appropriate analysis depth"
-      },
-      {
-        "name": "index-repository-structure",
-        "path": "/tasks/index-repository-structure.md",
-        "description": "Create repository structure index"
-      },
-      {
-        "name": "analyze-tech-stack",
-        "path": "/tasks/analyze-tech-stack.md",
-        "description": "Analyze technology stack and build system"
-      },
-      {
-        "name": "analyze-testing-setup",
-        "path": "/tasks/analyze-testing-setup.md",
-        "description": "Analyze testing framework and coverage"
+        "name": "analyze-repository",
+        "path": "/tools/analyze-repository.py",
+        "description": "Extract repository facts for AI-driven onboarding guide generation"
       }
     ]
   }

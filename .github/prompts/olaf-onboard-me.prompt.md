@@ -1,2 +1,2 @@
 
-olaf Execute the `core/skills/onboard-me/prompts/onboard-me.md` competency.
+olaf Execute the `./.olaf/core/skills/onboard-me/prompts/onboard-me.md` skill.
