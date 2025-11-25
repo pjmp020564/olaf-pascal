@@ -125,7 +125,7 @@ Process Details:
   - Process Name: {process_name}
   - Status: running
   - Log: {output_folder}/generation.log
-  - Registry: .olaf/core/work/straf-locks/doc-generation-processes.json
+  - Registry: .olaf/work/straf-locks/doc-generation-processes.json
 
 You can continue working. The process will:
   1. Analyze repository structure
@@ -148,7 +148,7 @@ To check progress, look for terminal output in VS Code terminal panel.
 Process tracking is automatically enabled. Each spawned process:
 - Receives a unique process ID (UUID)
 - Gets a descriptive name based on the root folder (e.g., `doc-gen-olaf`)
-- Is registered in: `.olaf/core/work/straf-locks/doc-generation-processes.json`
+- Is registered in: `.olaf/work/straf-locks/doc-generation-processes.json`
 - Logs detailed progress to: `{output_folder}/generation.log`
 
 **Check process status:**
@@ -274,7 +274,7 @@ User: "olaf generate external docs from c:\my\project to c:\my\docs"
 - `registry_file`: Path to process tracking JSON
 
 **Persistent**:
-- `.olaf/core/work/straf-locks/doc-generation-processes.json`: Process registry
+- `.olaf/work/straf-locks/doc-generation-processes.json`: Process registry
 - `{output_folder}/generation.log`: Process execution log
 
 ## Dependencies

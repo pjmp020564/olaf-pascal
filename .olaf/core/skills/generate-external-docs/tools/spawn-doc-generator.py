@@ -21,7 +21,7 @@ from datetime import datetime
 
 def get_process_lock_file(workspace_path):
     """Get path to process tracking file."""
-    locks_dir = os.path.join(workspace_path, '.olaf', 'core', 'work', 'straf-locks')
+    locks_dir = os.path.join(workspace_path, '.olaf', 'work', 'straf-locks')
     os.makedirs(locks_dir, exist_ok=True)
     return os.path.join(locks_dir, 'doc-generation-processes.json')
 
