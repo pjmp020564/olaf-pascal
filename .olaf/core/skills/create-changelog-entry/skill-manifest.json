@@ -16,7 +16,7 @@
       "experimental",
       "createchangelogentry"
     ],
-    "status": "experimental",
+    "status": "deprecated",
     "exposure": "export",
     "protocol": "Propose-Confirm-Act",
     "aliases": [

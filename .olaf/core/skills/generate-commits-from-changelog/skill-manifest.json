@@ -23,7 +23,7 @@
     "tags": [
       "project-manager"
     ],
-    "status": "experimental",
+    "status": "deprecated",
     "exposure": "export",
     "version": "1.0.0",
     "protocol": "Propose-Act",

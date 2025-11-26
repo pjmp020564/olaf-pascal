@@ -46,8 +46,6 @@ class OLAFReferenceValidator:
             "ads_dir": "data",
             "peoples_dir": "data/peoples",
             "projects_dir": "data/projects",
-            "changelog_register": "data/projects/changelog-register.md",
-            "changelog_register_archive": "data/projects/changelog-register-archive.md",
             "jobs": "data/projects/jobs-register.md",
             "jobs_dir": "data/projects/Jobs",
             "product_dir": "data/product",
