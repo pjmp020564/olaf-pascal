@@ -17,9 +17,9 @@ CRITICAL: Ensure the OLAF condensed framework is loaded and applied. Follow Prop
 - title_hint: 2–5 words that summarize the practice (e.g., "fast-forward-only")
 
 # Naming and storage rules
-- Output folder: `.olaf/data/practice/good-bad`
+- Output folder: `.olaf/data/practices/good-bad`
 - File id (and filename without extension): `{domain}-{language}-{title_hint}` kebab-case
-- Output path: `.olaf/data/practice/good-bad/{id}.md`
+- Output path: `.olaf/data/practices/good-bad/{id}.md`
 - Template: `templates/practice-template.md` from this skill
 - YAML preamble must include: id, name(title), shortDescription, domain, use_case, language, status, created/updated
 

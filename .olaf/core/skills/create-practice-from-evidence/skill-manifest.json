@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Generate a standardized practice document (good vs bad) from evidence such as files, commits, and user intent.",
   "pack": "practices",
-  "protocol": "Act",
+  "protocol": "Propose-Act",
   "dependencies": {
     "templates": [],
     "tools": [],
@@ -21,7 +21,7 @@
       "Collect user inputs and evidence",
       "Analyze evidence according to the user's intent",
       "Generate a practice file using the external template",
-      "Store output under .olaf/data/practice/good-bad"
+      "Store output under .olaf/data/practices/good-bad"
     ],
     "tags": [
       "practices",
@@ -34,10 +34,10 @@
     "status": "experimental",
     "exposure": "export",
     "version": "1.0.0",
-    "protocol": "Act",
+    "protocol": "Propose-Act",
     "aliases": [
-      "extract-practices",
-      "generate-practice",
+      "extract practices",
+      "generate practice",
       "create practice from evidence"
     ]
   },

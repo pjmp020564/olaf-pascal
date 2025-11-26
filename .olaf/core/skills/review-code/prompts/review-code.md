@@ -78,29 +78,34 @@ Get current timestamp using appropriate command in background terminal, then rea
    - Specific focus areas or concerns
 2. **Never assume** what needs to be reviewed
 
-### Phase 2: Standards Loading & Strategic Planning
+### Phase 2: Practice Discovery & Standards Loading
 
-#### A. MANDATORY Standards Loading (Execute FIRST)
-1. **Load Universal Standards**: ALWAYS read `[id:practices_dir]standards/universal-coding-standards.md` first
-2. **Search for team-specific standards**: Use `file_search` tool to find team-specific standards in `[id:practices_dir]standards/`
-3. **Load all applicable standards**: Read any team-specific standards found (e.g., `*-coding-standards.md`)
-4. **Load integration standards**: Read `[id:practices_dir]standards/integration-testing-standards.md` if applicable
-5. **Confirm standards loaded**: Verify you have the actual content from these files before proceeding
+#### A. Repository Practices (LOAD FIRST)
+1. Search and read applicable repo practices in `[id:practices_dir]practices/good-bad/*.md`.
+2. Filter by detected programming `language` and the file/class under review.
+3. Build a short checklist of applicable "good/bad" practices to apply first.
 
-#### B. Strategic Planning (After Standards Loading)
+#### B. Standards Loading (After Practices)
+1. **Team/Current Standards**: Search `[id:practices_dir]standards/` for team-specific standards and load those first (if any)
+2. **Universal Standards**: Read `[id:practices_dir]standards/universal-coding-standards.md`
+3. **Integration Standards**: Read `[id:practices_dir]standards/integration-testing-standards.md` if applicable
+4. **Confirm loaded set**: Ensure repo practices + team standards + universal standards are all loaded before proceeding
+
+#### C. Strategic Planning (After Practices and Standards)
 1. **Analyze the scope** of the code to be reviewed
 2. **Determine the review approach**:
    - Single file vs. multiple files
    - Specific functions vs. entire codebase
    - Focus areas (security, performance, maintainability)
-   - Standards to apply (loaded universal + team-specific + custom)
+   - Precedence to apply: Repo Practices → Team/Current Standards → Universal Standards (plus any custom provided)
 3. **Plan the review strategy** based on loaded standards, not general knowledge
 
 ### Phase 3: In-Depth Analysis (Apply Loaded Standards)
 1. **Initial Analysis**:
    - Review code structure and organization
-   - **Apply loaded universal coding standards**: Use the specific standards from `[id:practices_dir]standards/universal-coding-standards.md`
+   - **Apply loaded repo practices FIRST**: Use applicable items from `[id:practices_dir]practices/good-bad/*.md`
    - **Apply loaded team-specific standards**: Use any team standards found in `[id:practices_dir]standards/`
+   - **Apply loaded universal coding standards**: Use the specific standards from `[id:practices_dir]standards/universal-coding-standards.md`
    - **Check against loaded quality principles**: Readability, maintainability, function length, complexity
    - **Apply custom review standards** (if provided by user)
    - **Verify adherence to team conventions** (if specified)

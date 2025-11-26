@@ -30,7 +30,7 @@ Pull requests require thorough review to ensure code quality, prevent bugs, and 
 - **focus_areas**: Standards-based focus (security, workflow, quality, compliance, all)
 
 ### Standards-Based Analysis
-Uses established standards from `.olaf/data/practices/pr-review/`:
+Uses established guidance from `.olaf/data/practices/guidances/pr-review/`:
 - **PR Description Standards**: Title quality, completeness, traceability
 - **CI/CD Integration Standards**: Build status, security scans, quality gates
 - **Review Workflow Standards**: Approval requirements, conflict resolution  

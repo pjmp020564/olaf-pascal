@@ -26,8 +26,9 @@ Task 0: Retrieve timestamp and environment info
 Task 1: Validate review parameters and environment
 Task 2: Collect git diff content
 Task 3: Detect file languages
-Task 4: Analyze diff with language router
-Task 5: Generate review report
+Task 4: Load repository practices for changed files
+Task 5: Analyze diff with language router (applying practices first)
+Task 6: Generate review report
 ================================
 ```
 
@@ -58,11 +59,17 @@ task_chain:
     required: true
     depends_on: ["collect-git-diff"]
     
+  - id: "load-practices-for-diff"
+    name: "Load repository practices for changed files"
+    prompt: "tasks/load-practices-for-diff.md"
+    required: true
+    depends_on: ["detect-file-languages"]
+    
   - id: "analyze-diff-with-router"
     name: "Analyze diff with language router"
     prompt: "tasks/analyze-diff-with-router.md"
     required: true
-    depends_on: ["detect-file-languages"]
+    depends_on: ["load-practices-for-diff"]
     
   - id: "generate-review-report"
     name: "Generate review report"
