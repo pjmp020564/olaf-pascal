@@ -19,6 +19,13 @@ conditions: []
 
 ## Task Instructions
 
+### Step 0: Detect Project Root
+
+1. **Find project root**:
+   - Search upward for `.git` directory
+   - Store absolute path in `context.project_root`
+   - This ensures correct path resolution for STRAF wrapper
+
 ### Step 1: Select STRAF Prompt Based on Language
 
 1. **Determine prompt path**:
@@ -31,7 +38,30 @@ conditions: []
    - Check if file exists at `.olaf/core/agentic/straf/prompts/[prompt_name]`
    - If not found: Report error
 
-### Step 2: Prepare Context Files Array
+### Step 2: Build Full Prompt Path
+
+1. **Build absolute prompt path**:
+   - Combine: `{context.project_root}/.olaf/core/agentic/straf/prompts/{context.straf_prompt}`
+   - Store in `context.straf_prompt_full_path`
+   - Verify file exists at this path
+
+### Step 3: Build Context File with Code Content
+
+1. **Create context file path**:
+   - Path: `.olaf/work/staging/straf-context-{context.timestamp}.txt`
+   - Store in `context.straf_context_file_path`
+
+2. **Read and concatenate all code files**:
+   - For each file in `context.code_files`:
+     - Read entire file content
+     - Format: `=== File: {file_path} ===\n{content}\n\n`
+     - Append to context file
+
+3. **Write context file**:
+   - Save concatenated content to `context.straf_context_file_path`
+   - This file will be passed to STRAF wrapper
+
+### Step 4: Prepare Context Files Array (LEGACY)
 
 1. **Set context files**:
    - Assign `context.straf_context_files` = `context.code_files`
@@ -41,7 +71,7 @@ conditions: []
    - Set `context.straf_mode` = "interactive"
    - Interactive mode ensures we wait for results
 
-### Step 3: Verify File Accessibility
+### Step 5: Verify File Accessibility
 
 1. **Check each file exists**:
    - For each file in `context.code_files`:
@@ -56,7 +86,10 @@ conditions: []
 
 **State Updates**:
 - `context.straf_prompt`: Prompt file name for STRAF
-- `context.straf_context_files`: Array of file paths for STRAF
+- `context.straf_prompt_full_path`: Absolute path to prompt file
+- `context.straf_context_file_path`: Path to context file with code content
+- `context.project_root`: Absolute path to project root
+- `context.straf_context_files`: Array of file paths for STRAF (legacy)
 - `context.straf_mode`: "interactive"
 - `task_status.prepare-context`: "completed"
 
@@ -85,3 +118,5 @@ Execution Mode: Interactive (will wait for results)
 - If prompt not found: Report missing prompt error
 - If files inaccessible: Report which files are missing
 - If context too large: Request user confirmation or file reduction
+
+
