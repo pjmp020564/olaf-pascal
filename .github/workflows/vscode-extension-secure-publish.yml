@@ -165,118 +165,112 @@ jobs:
   #     base64-subjects: "${{ needs.pre-publish-security.outputs.sha256 }}:olaf-${{ needs.pre-publish-security.outputs.version }}.vsix"
   #     upload-assets: true
 
-  # Publish to VS Code Marketplace
-  # DISABLED - Not publishing to marketplace for v2 development$([Environment]::NewLine)  # publish-marketplace:
-    # name: Publish to VS Code Marketplace
-    runs-on: ubuntu-latest
-    needs: [pre-publish-security] # provenance] - marketplace publishing disabled
-    if: contains(github.event.inputs.target_registries, 'vscode-marketplace') || github.event_name == 'release'
-    
-    environment:
-      name: vscode-marketplace
-      url: https://marketplace.visualstudio.com/items?itemName=AmadeusITGroup.olaf
-    
-    permissions:
-      contents: read
-      id-token: write
-    
-    steps:
-      - name: Harden Runner
-        uses: step-security/harden-runner@v2
-        with:
-          egress-policy: audit
+  # DISABLED - Not publishing to marketplace for v2 development
+  # publish-marketplace:
+  #   name: Publish to VS Code Marketplace
+  #   runs-on: ubuntu-latest
+  #   needs: [pre-publish-security]
+  #   if: contains(github.event.inputs.target_registries, 'vscode-marketplace') || github.event_name == 'release'
+  #   
+  #   environment:
+  #     name: vscode-marketplace
+  #     url: https://marketplace.visualstudio.com/items?itemName=AmadeusITGroup.olaf
+  #   
+  #   permissions:
+  #     contents: read
+  #     id-token: write
+  #   
+  #   steps:
+  #     - name: Harden Runner
+  #       uses: step-security/harden-runner@v2
+  #       with:
+  #         egress-policy: audit
+  #
+  #     - name: Download package artifact
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: extension-package
+  #
+  #     - name: Verify package integrity
+  #       run: |
+  #         sha256sum -c checksums.txt
+  #         
+  #         if [ ! -f "olaf-${{ needs.pre-publish-security.outputs.version }}.vsix" ]; then
+  #           echo "Package file not found!"
+  #           exit 1
+  #         fi
+  #
+  #     - name: Setup Node.js
+  #       uses: actions/setup-node@v4
+  #       with:
+  #         node-version: ${{ env.NODE_VERSION }}
+  #
+  #     - name: Install VSCE
+  #       run: npm install -g @vscode/vsce
+  #
+  #     - name: Publish to VS Code Marketplace
+  #       env:
+  #         VSCE_PAT: ${{ secrets.VSCODE_MARKETPLACE_TOKEN }}
+  #       run: |
+  #         if [ -z "$VSCE_PAT" ]; then
+  #           echo "VSCODE_MARKETPLACE_TOKEN secret not configured"
+  #           exit 1
+  #         fi
+  #         
+  #         if [ "${{ needs.pre-publish-security.outputs.is_prerelease }}" = "true" ]; then
+  #           vsce publish --pre-release --packagePath olaf-${{ needs.pre-publish-security.outputs.version }}.vsix
+  #         else
+  #           vsce publish --packagePath olaf-${{ needs.pre-publish-security.outputs.version }}.vsix
+  #         fi
 
-      - name: Download package artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: extension-package
-
-      - name: Verify package integrity
-        run: |
-          # Verify checksums
-          sha256sum -c checksums.txt
-          
-          # Additional integrity checks
-          if [ ! -f "olaf-${{ needs.pre-publish-security.outputs.version }}.vsix" ]; then
-            echo "Package file not found!"
-            exit 1
-          fi
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-
-      - name: Install VSCE
-        run: npm install -g @vscode/vsce
-
-      - name: Publish to VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCODE_MARKETPLACE_TOKEN }}
-        run: |
-          # Verify token is present
-          if [ -z "$VSCE_PAT" ]; then
-            echo "VSCODE_MARKETPLACE_TOKEN secret not configured"
-            exit 1
-          fi
-          
-          # Publish with explicit version
-          if [ "${{ needs.pre-publish-security.outputs.is_prerelease }}" = "true" ]; then
-            vsce publish --pre-release --packagePath olaf-${{ needs.pre-publish-security.outputs.version }}.vsix
-          else
-            vsce publish --packagePath olaf-${{ needs.pre-publish-security.outputs.version }}.vsix
-          fi
-
-  # Publish to Open VSX Registry
-  # DISABLED - Not publishing to Open VSX for v2 development$([Environment]::NewLine)  # publish-openvsx:
-    # name: Publish to Open VSX Registry
-    runs-on: ubuntu-latest
-    needs: [pre-publish-security, ] # provenance]
-    if: contains(github.event.inputs.target_registries, 'open-vsx') || github.event_name == 'release'
-    
-    environment:
-      name: open-vsx
-      url: https://open-vsx.org/extension/AmadeusITGroup/olaf
-    
-    permissions:
-      contents: read
-      id-token: write
-    
-    steps:
-      - name: Harden Runner
-        uses: step-security/harden-runner@v2
-        with:
-          egress-policy: audit
-
-      - name: Download package artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: extension-package
-
-      - name: Verify package integrity
-        run: |
-          sha256sum -c checksums.txt
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-
-      - name: Install OVSX CLI
-        run: npm install -g ovsx
-
-      - name: Publish to Open VSX Registry
-        env:
-          OVSX_PAT: ${{ secrets.OPEN_VSX_TOKEN }}
-        run: |
-          # Verify token is present
-          if [ -z "$OVSX_PAT" ]; then
-            echo "OPEN_VSX_TOKEN secret not configured"
-            exit 1
-          fi
-          
-          # Publish to Open VSX
-          ovsx publish olaf-${{ needs.pre-publish-security.outputs.version }}.vsix -p $OVSX_PAT
+  # DISABLED - Not publishing to Open VSX for v2 development
+  # publish-openvsx:
+  #   name: Publish to Open VSX Registry
+  #   runs-on: ubuntu-latest
+  #   needs: [pre-publish-security]
+  #   if: contains(github.event.inputs.target_registries, 'open-vsx') || github.event_name == 'release'
+  #   
+  #   environment:
+  #     name: open-vsx
+  #     url: https://open-vsx.org/extension/AmadeusITGroup/olaf
+  #   
+  #   permissions:
+  #     contents: read
+  #     id-token: write
+  #   
+  #   steps:
+  #     - name: Harden Runner
+  #       uses: step-security/harden-runner@v2
+  #       with:
+  #         egress-policy: audit
+  #
+  #     - name: Download package artifact
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: extension-package
+  #
+  #     - name: Verify package integrity
+  #       run: |
+  #         sha256sum -c checksums.txt
+  #
+  #     - name: Setup Node.js
+  #       uses: actions/setup-node@v4
+  #       with:
+  #         node-version: ${{ env.NODE_VERSION }}
+  #
+  #     - name: Install OVSX CLI
+  #       run: npm install -g ovsx
+  #
+  #     - name: Publish to Open VSX Registry
+  #       env:
+  #         OVSX_PAT: ${{ secrets.OPEN_VSX_TOKEN }}
+  #       run: |
+  #         if [ -z "$OVSX_PAT" ]; then
+  #           echo "OPEN_VSX_TOKEN secret not configured"
+  #           exit 1
+  #         fi
+  #         
+  #         ovsx publish olaf-${{ needs.pre-publish-security.outputs.version }}.vsix -p $OVSX_PAT
 
   # Create installation bundles
   create-bundles:
