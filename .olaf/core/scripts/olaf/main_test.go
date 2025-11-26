@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -2153,6 +2154,11 @@ func TestCopyCompetencyWithSkillsLocal(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(competencyDir, "README.md"), []byte("# Test Competency"), 0644); err != nil {
 			t.Fatalf("failed to create competency README: %v", err)
 		}
+		// Create competency manifest
+		manifestData := `{"bom":{"entry_points":[{"manifest":"skills/skill-1/skill-manifest.json"},{"manifest":"skills/skill-2/skill-manifest.json"},{"manifest":"skills/skill-3/skill-manifest.json"}]}}`
+		if err := os.WriteFile(filepath.Join(competencyDir, "competency-manifest.json"), []byte(manifestData), 0644); err != nil {
+			t.Fatalf("failed to create competency manifest: %v", err)
+		}
 
 		// Create skills directory with multiple skills
 		for i := 1; i <= 3; i++ {
@@ -2163,26 +2169,32 @@ func TestCopyCompetencyWithSkillsLocal(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(skillDir, "README.md"), []byte(fmt.Sprintf("# Skill %d", i)), 0644); err != nil {
 				t.Fatalf("failed to create skill README: %v", err)
 			}
+			// Create skill manifest
+			skillManifest := `{"id":"skill-` + fmt.Sprintf("%d", i) + `","name":"Skill ` + fmt.Sprintf("%d", i) + `"}`
+			if err := os.WriteFile(filepath.Join(skillDir, "skill-manifest.json"), []byte(skillManifest), 0644); err != nil {
+				t.Fatalf("failed to create skill manifest: %v", err)
+			}
 		}
 
 		// Create destination base
 		destBase := filepath.Join(tmpDir, "dest")
 
 		// Copy competency
-		skillNames := []string{"skill-1", "skill-2", "skill-3"}
-		err := copyCompetencyWithSkillsLocal(srcBase, destBase, "test-competency", skillNames, false)
+		compsBase := filepath.Join(srcBase, "competencies")
+		skillsBase := filepath.Join(srcBase, "skills")
+		err := copyCompetencyWithSkillsLocal("test-competency", compsBase, skillsBase, filepath.Join(destBase, "competencies"), filepath.Join(destBase, "skills"))
 		if err != nil {
 			t.Errorf("copyCompetencyWithSkillsLocal() unexpected error = %v", err)
 			return
 		}
 
-		// Verify competency was copied
-		destCompetency := filepath.Join(destBase, "competencies", "test-competency", "README.md")
+		// Verify competency manifest was copied (function only copies manifest, not README)
+		destCompetency := filepath.Join(destBase, "competencies", "test-competency", "competency-manifest.json")
 		if _, err := os.Stat(destCompetency); os.IsNotExist(err) {
-			t.Error("competency README should be copied")
+			t.Error("competency manifest should be copied")
 		}
 
-		// Verify all skills were copied
+		// Verify all skills were copied (entire directory)
 		for i := 1; i <= 3; i++ {
 			skillPath := filepath.Join(destBase, "skills", fmt.Sprintf("skill-%d", i), "README.md")
 			if _, err := os.Stat(skillPath); os.IsNotExist(err) {
@@ -2201,19 +2213,26 @@ func TestCopyCompetencyWithSkillsLocal(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(competencyDir, "README.md"), []byte("# Simple"), 0644); err != nil {
 			t.Fatalf("failed to create competency README: %v", err)
 		}
+		// Create competency manifest with empty BOM
+		manifestData := `{"bom":{"entryPoints":[]}}`
+		if err := os.WriteFile(filepath.Join(competencyDir, "competency-manifest.json"), []byte(manifestData), 0644); err != nil {
+			t.Fatalf("failed to create competency manifest: %v", err)
+		}
 
 		destBase := filepath.Join(tmpDir, "dest2")
+		compsBase := filepath.Join(srcBase, "competencies")
+		skillsBase := filepath.Join(srcBase, "skills")
 
-		err := copyCompetencyWithSkillsLocal(srcBase, destBase, "simple-competency", []string{}, false)
+		err := copyCompetencyWithSkillsLocal("simple-competency", compsBase, skillsBase, filepath.Join(destBase, "competencies"), filepath.Join(destBase, "skills"))
 		if err != nil {
 			t.Errorf("copyCompetencyWithSkillsLocal() unexpected error = %v", err)
 			return
 		}
 
-		// Verify competency was copied
-		destCompetency := filepath.Join(destBase, "competencies", "simple-competency", "README.md")
+		// Verify competency manifest was copied
+		destCompetency := filepath.Join(destBase, "competencies", "simple-competency", "competency-manifest.json")
 		if _, err := os.Stat(destCompetency); os.IsNotExist(err) {
-			t.Error("competency README should be copied")
+			t.Error("competency manifest should be copied")
 		}
 
 		// Verify no skills directory was created
@@ -2230,8 +2249,10 @@ func TestCopyCompetencyWithSkillsLocal(t *testing.T) {
 		if err := os.MkdirAll(srcBase, 0755); err != nil {
 			t.Fatalf("failed to create src base: %v", err)
 		}
+		compsBase := filepath.Join(srcBase, "competencies")
+		skillsBase := filepath.Join(srcBase, "skills")
 
-		err := copyCompetencyWithSkillsLocal(srcBase, destBase, "nonexistent", []string{}, false)
+		err := copyCompetencyWithSkillsLocal("nonexistent", compsBase, skillsBase, filepath.Join(destBase, "competencies"), filepath.Join(destBase, "skills"))
 		if err == nil {
 			t.Error("copyCompetencyWithSkillsLocal() expected error for non-existent competency, got nil")
 		}
@@ -2249,9 +2270,11 @@ func TestCopyCompetencyWithSkillsLocal(t *testing.T) {
 		}
 
 		destBase := filepath.Join(tmpDir, "dest4")
+		compsBase := filepath.Join(srcBase, "competencies")
+		skillsBase := filepath.Join(srcBase, "skills")
 
 		// Try to copy with non-existent skill
-		err := copyCompetencyWithSkillsLocal(srcBase, destBase, "test-comp", []string{"nonexistent-skill"}, false)
+		err := copyCompetencyWithSkillsLocal("test-comp", compsBase, skillsBase, filepath.Join(destBase, "competencies"), filepath.Join(destBase, "skills"))
 		if err == nil {
 			t.Error("copyCompetencyWithSkillsLocal() expected error for non-existent skill, got nil")
 		}

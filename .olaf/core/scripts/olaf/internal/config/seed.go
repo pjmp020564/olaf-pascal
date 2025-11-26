@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -16,17 +17,18 @@ import (
 
 const (
 	OlafConfigFilename = "olaf-config.json"
-	LegacySeedFilename = "olaf-seed.json"
 )
 
 var ErrSeedPromptAborted = errors.New("user aborted seed entry")
 
 // ResolveSeed loads seed information using priority:
-// 1) local ./olaf-config.json
-// 2) global ~/.olaf-global/olaf-config.json
-// 3) legacy local ./.olaf/olaf-seed.json
-// 4) legacy global ~/.olaf-global/olaf-seed.json
-// then interactive prompt when allowed.
+// 1) .olaf/olaf-config.json (local .olaf folder)
+// 2) ~/.olaf-global/olaf-config.json (global)
+// 3) Current Git repository detection (git remote get-url origin)
+// 4) Interactive prompt (when allowed)
+// 5) Defaults (from parameters)
+//
+// Detection stops at the first valid configuration (repo/branch verified via GitHub API)
 func ResolveSeed(defaults model.Seed, token string, verbose bool, allowPrompt bool) (*model.Seed, string, error) {
 	defaults.Organization = strings.TrimSpace(defaults.Organization)
 	defaults.Repo = strings.TrimSpace(defaults.Repo)
@@ -43,15 +45,18 @@ func ResolveSeed(defaults model.Seed, token string, verbose bool, allowPrompt bo
 		return nil, "", fmt.Errorf("resolve seed: user home: %w", err)
 	}
 	globalConfig := filepath.Join(home, ".olaf-global", OlafConfigFilename)
-	globalLegacy := filepath.Join(home, ".olaf-global", LegacySeedFilename)
+	
+	// Updated priority order:
+	// 1. .olaf/olaf-config.json (local .olaf folder)
+	// 2. ~/.olaf-global/olaf-config.json (global)
+	// 3. Current Git repository detection
+	// 4. Defaults (handled later)
 	candidates := []struct {
 		Path   string
 		Source string
 	}{
-		{Path: filepath.Join(".", OlafConfigFilename), Source: "local"},
+		{Path: filepath.Join(".olaf", OlafConfigFilename), Source: "local-olaf"},
 		{Path: globalConfig, Source: "global"},
-		{Path: filepath.Join(".olaf", LegacySeedFilename), Source: "legacy-local"},
-		{Path: globalLegacy, Source: "legacy-global"},
 	}
 
 	for _, candidate := range candidates {
@@ -76,11 +81,11 @@ func ResolveSeed(defaults model.Seed, token string, verbose bool, allowPrompt bo
 		seed.Organization = strings.TrimSpace(seed.Organization)
 		seed.Repo = strings.TrimSpace(seed.Repo)
 		seed.Branch = finalBranch
-		if candidate.Source == "local" {
+		if candidate.Source == "local-olaf" {
 			if err := ensureGlobalSeed(globalConfig, *seed, false); err != nil && verbose {
 				fmt.Printf("[TRACE] seed: unable to sync global copy (%v)\n", err)
 			}
-		} else if (candidate.Source == "global" || candidate.Source == "legacy-global") && usedFallback {
+		} else if candidate.Source == "global" && usedFallback {
 			if err := ensureGlobalSeed(candidate.Path, *seed, true); err != nil && verbose {
 				fmt.Printf("[TRACE] seed: unable to update global seed (%v)\n", err)
 			}
@@ -91,8 +96,41 @@ func ResolveSeed(defaults model.Seed, token string, verbose bool, allowPrompt bo
 		return seed, candidate.Source, nil
 	}
 
+	// Try to detect current Git repository
+	if verbose {
+		fmt.Printf("[TRACE] seed: no config file found, attempting Git repository detection\n")
+	}
+	if gitSeed, err := detectCurrentGitRepo(verbose); err == nil {
+		if verbose {
+			fmt.Printf("[TRACE] seed: detected Git repo %s/%s@%s\n", gitSeed.Organization, gitSeed.Repo, gitSeed.Branch)
+		}
+		// Validate the detected repository
+		finalBranch, usedFallback, err := validateSeed(gitSeed.Organization, gitSeed.Repo, gitSeed.Branch, token)
+		if err == nil {
+			gitSeed.Branch = finalBranch
+			if verbose && usedFallback {
+				fmt.Printf("[TRACE] seed: Git repo branch fallback to %s\n", finalBranch)
+			}
+			// Save detected config for future use
+			localOlafConfig := filepath.Join(".olaf", OlafConfigFilename)
+			if err := SaveSeed(localOlafConfig, *gitSeed); err == nil {
+				if verbose {
+					fmt.Printf("[TRACE] seed: saved detected config to %s\n", localOlafConfig)
+				}
+			}
+			if err := ensureGlobalSeed(globalConfig, *gitSeed, false); err != nil && verbose {
+				fmt.Printf("[TRACE] seed: unable to sync global copy (%v)\n", err)
+			}
+			return gitSeed, "git-detected", nil
+		} else if verbose {
+			fmt.Printf("[TRACE] seed: Git repo validation failed (%v)\n", err)
+		}
+	} else if verbose {
+		fmt.Printf("[TRACE] seed: Git repo detection failed (%v)\n", err)
+	}
+
 	if !allowPrompt {
-		return nil, "", errors.New("olaf-config.json not found; run interactively or create olaf-config.json")
+		return nil, "", errors.New("olaf-config.json not found; run interactively or create .olaf/olaf-config.json")
 	}
 
 	seed, err := promptForSeed(defaults, token)
@@ -151,12 +189,14 @@ func loadSeedFile(path string) (*model.Seed, error) {
 			Organization: strings.TrimSpace(seed.Organization),
 			Repo:         strings.TrimSpace(seed.Repo),
 			Branch:       strings.TrimSpace(seed.Branch),
+			Experimental: seed.Experimental,
 		}, nil
 	}
 	// Support olaf-config.json style with registry-repo + branch
 	var cfg struct {
 		RegistryRepo string `json:"registry-repo"`
 		Branch       string `json:"branch"`
+		Experimental bool   `json:"experimental"`
 	}
 	if err := json.Unmarshal(b, &cfg); err == nil && strings.TrimSpace(cfg.RegistryRepo) != "" {
 		ref, perr := util.ParseGitHubURL(strings.TrimSpace(cfg.RegistryRepo))
@@ -165,6 +205,7 @@ func loadSeedFile(path string) (*model.Seed, error) {
 				Organization: ref.Owner,
 				Repo:         ref.Repo,
 				Branch:       strings.TrimSpace(cfg.Branch),
+				Experimental: cfg.Experimental,
 			}, nil
 		}
 	}
@@ -271,4 +312,48 @@ func validateSeed(org, repo, branch, token string) (string, bool, error) {
 		return "", false, fmt.Errorf("branch %s not found and fallback 'main' missing", target)
 	}
 	return fallback, true, nil
+}
+
+// detectCurrentGitRepo attempts to detect the current Git repository
+// by reading the origin remote URL and current branch
+func detectCurrentGitRepo(verbose bool) (*model.Seed, error) {
+	// Get git remote URL
+	cmd := exec.Command("git", "remote", "get-url", "origin")
+	urlBytes, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get git remote origin: %w", err)
+	}
+	
+	remoteURL := strings.TrimSpace(string(urlBytes))
+	if remoteURL == "" {
+		return nil, fmt.Errorf("git remote origin is empty")
+	}
+	
+	// Parse GitHub URL
+	repoRef, err := util.ParseGitHubURL(remoteURL)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse GitHub URL %s: %w", remoteURL, err)
+	}
+	
+	if repoRef.Owner == "" || repoRef.Repo == "" {
+		return nil, fmt.Errorf("invalid GitHub URL: %s", remoteURL)
+	}
+	
+	// Get current branch
+	cmd = exec.Command("git", "rev-parse", "--abbrev-ref", "HEAD")
+	branchBytes, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get current git branch: %w", err)
+	}
+	
+	branch := strings.TrimSpace(string(branchBytes))
+	if branch == "" || branch == "HEAD" {
+		branch = "main" // fallback to main for detached HEAD
+	}
+	
+	return &model.Seed{
+		Organization: repoRef.Owner,
+		Repo:         repoRef.Repo,
+		Branch:       branch,
+	}, nil
 }

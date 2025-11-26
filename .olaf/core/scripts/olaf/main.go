@@ -1214,7 +1214,8 @@ func main() {
 		}
 		
 		// Use manifest-based bundle management instead of old cache logic
-		bundleFiles, err := downloadBundlesUsingManifest(repos, ext, globalDir, ghToken, *verbose)
+		experimental := resolvedSeed != nil && resolvedSeed.Experimental
+		bundleFiles, err := downloadBundlesUsingManifest(repos, ext, globalDir, ghToken, experimental, *verbose)
 		if err != nil {
 			if *verbose {
 				fmt.Printf("[%s] [TRACE] bundle: manifest-based download failed: %v, falling back to old method\n", ts(), err)
@@ -2745,8 +2746,26 @@ func copyFile(src, dst string) error {
 	return err
 }
 
+// determineBundleType returns the bundle type based on repository and experimental setting
+// Logic:
+// - If experimental = true: return "experimental"
+// - If OSS repo (AmadeusITGroup or Amadeus-xDLC): return "oss-stable"
+// - Otherwise (enterprise): return "enterprise-stable"
+func determineBundleType(owner string, experimental bool) string {
+	if experimental {
+		return "experimental"
+	}
+	
+	// Check if OSS repository
+	if owner == "AmadeusITGroup" || owner == "Amadeus-xDLC" {
+		return "oss-stable"
+	}
+	
+	return "enterprise-stable"
+}
+
 // downloadBundlesUsingManifest implements the smart manifest-based bundle caching
-func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken string, verbose bool) ([]string, error) {
+func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken string, experimental bool, verbose bool) ([]string, error) {
 	// Load cached manifest if exists
 	cachedManifestPath := filepath.Join(globalDir, "bundle-manifest-cache.json")
 	var cachedManifests []BundleManifest
@@ -2780,7 +2799,8 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 			}
 			
 			// Try to download bundle directly
-			targetName := fmt.Sprintf("olaf.bundle-latest.%s", ext)
+			bundleType := determineBundleType(rr.Owner, experimental)
+			targetName := fmt.Sprintf("olaf-%s.%s", bundleType, ext)
 			bundlePath := path.Join(".olaf", "bundles", targetName)
 			if verbose {
 				fmt.Printf("[%s] [TRACE] bundle: try direct download %s/%s@%s path=%s\n", ts(), rr.Owner, rr.Repo, rr.Branch, bundlePath)
@@ -2817,7 +2837,8 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 		newManifests = append(newManifests, manifest)
 		
 		// Find the bundle for our extension
-		targetName := fmt.Sprintf("olaf.bundle-latest.%s", ext)
+		bundleType := determineBundleType(rr.Owner, experimental)
+		targetName := fmt.Sprintf("olaf-%s.%s", bundleType, ext)
 		for i, bundle := range manifest.Bundles {
 			if bundle.Name == targetName {
 				bundleInfo = &manifest.Bundles[i]

@@ -16,6 +16,7 @@ type Seed struct {
 	Organization string `json:"organization"`
 	Repo         string `json:"repo"`
 	Branch       string `json:"branch,omitempty"`
+	Experimental bool   `json:"experimental,omitempty"`
 }
 
 type Collection struct {
