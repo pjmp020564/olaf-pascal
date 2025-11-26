@@ -22,69 +22,160 @@ fi
 
 echo "Parsing deployment manifest..."
 
-# Function to create a bundle based on manifest configuration
+# Function to filter competencies based on exposure criteria
+filter_competencies() {
+    local temp_dir="$1"
+    local exposures="$2"  # Space-separated list like "export kernel"
+    
+    echo "Filtering competencies for exposure: $exposures"
+    
+    local collections_file="$temp_dir/.olaf/core/reference/competency-collections.json"
+    if [ ! -f "$collections_file" ]; then
+        echo "Warning: competency-collections.json not found"
+        return
+    fi
+    
+    # Build jq filter for exposure
+    local exposure_filter=""
+    for exposure in $exposures; do
+        if [ -z "$exposure_filter" ]; then
+            exposure_filter=".metadata.exposure == \"$exposure\""
+        else
+            exposure_filter="$exposure_filter or .metadata.exposure == \"$exposure\""
+        fi
+    done
+    
+    # Filter collections and save
+    local temp_collections=$(mktemp)
+    jq "[.[] | select($exposure_filter)]" "$collections_file" > "$temp_collections"
+    mv "$temp_collections" "$collections_file"
+}
+
+# Function to filter skills based on status criteria
+filter_skills() {
+    local temp_dir="$1"
+    local statuses="$2"  # Space-separated list like "proven mainstream"
+    
+    echo "Filtering skills for status: $statuses"
+    
+    # Build jq filter for status
+    local status_filter=""
+    for status in $statuses; do
+        if [ -z "$status_filter" ]; then
+            status_filter=".metadata.status == \"$status\""
+        else
+            status_filter="$status_filter or .metadata.status == \"$status\""
+        fi
+    done
+    
+    # Find and filter all skill manifest files
+    find "$temp_dir/.olaf/data/competencies" -name "skill-manifest.json" 2>/dev/null | while read -r skill_file; do
+        # Check if skill matches status filter
+        local matches=$(jq "select($status_filter) | .metadata.id" "$skill_file" 2>/dev/null)
+        
+        if [ -z "$matches" ]; then
+            # Skill doesn't match - remove its directory
+            local skill_dir=$(dirname "$skill_file")
+            echo "Removing skill: $(basename $skill_dir)"
+            rm -rf "$skill_dir"
+        fi
+    done
+}
+
+# Function to create a filtered bundle
 create_bundle() {
     local bundle_type="$1"
-    local bundle_name="$2"
     local temp_dir="temp-${bundle_type}-bundle"
-    local include_common="$3"
     
-    echo "Creating ${bundle_name} bundle..."
+    echo "Creating ${bundle_type} bundles..."
     
     # Create temporary directory
     mkdir -p "$temp_dir"
     
-    # Include common components if specified
-    if [ "$include_common" = "true" ]; then
-        echo "Including common components..."
-        
-        # Copy common directories
-        yq eval '.common.directories[]' "$MANIFEST_FILE" | while read -r dir; do
-            if [ -d "$dir" ]; then
-                echo "Copying common directory: $dir"
-                cp -r "$dir" "$temp_dir/"
-            fi
-        done
-        
-        # Copy common files
-        yq eval '.common.files[]' "$MANIFEST_FILE" | while read -r file; do
-            if [ -f "$file" ]; then
-                echo "Copying common file: $file"
-                cp "$file" "$temp_dir/"
-            fi
-        done
-    fi
+    # Copy all common components
+    echo "Copying all OLAF components..."
+    yq eval '.common.directories[]' "$MANIFEST_FILE" | while read -r dir; do
+        if [ -d "$dir" ]; then
+            echo "Copying directory: $dir"
+            cp -r "$dir" "$temp_dir/"
+        fi
+    done
     
-    # Copy environment-specific components
-    if [ "$bundle_type" != "common" ]; then
-        echo "Including environment-specific components for $bundle_type..."
-        
-        # Copy environment directories
-        yq eval ".environments.${bundle_type}.directories[]" "$MANIFEST_FILE" | while read -r dir; do
-            if [ -d "$dir" ]; then
-                echo "Copying environment directory: $dir"
-                cp -r "$dir" "$temp_dir/"
-            fi
-        done
-        
-        # Copy environment files
-        yq eval ".environments.${bundle_type}.files[]" "$MANIFEST_FILE" 2>/dev/null | while read -r file; do
-            if [ -f "$file" ]; then
-                echo "Copying environment file: $file"
-                cp "$file" "$temp_dir/"
-            fi
-        done
-    fi
+    # Get filter criteria from manifest
+    local competency_exposures=$(yq eval ".bundles.${bundle_type}.filters.competency_exposure[]" "$MANIFEST_FILE" | tr '\n' ' ')
+    local skill_statuses=$(yq eval ".bundles.${bundle_type}.filters.skill_status[]" "$MANIFEST_FILE" | tr '\n' ' ')
     
-    # Create the bundle
+    # Apply filters
+    filter_competencies "$temp_dir" "$competency_exposures"
+    filter_skills "$temp_dir" "$skill_statuses"
+    
+    # Create both zip and tar.gz bundles
+    local bundle_name_zip="olaf-${bundle_type}.zip"
+    local bundle_name_tgz="olaf-${bundle_type}.tar.gz"
+    
     cd "$temp_dir"
-    zip -r "../${bundle_name}" .
+    
+    # Create zip bundle
+    zip -r "../${bundle_name_zip}" .
+    echo "Created: ${bundle_name_zip}"
+    
+    # Create tar.gz bundle
+    tar -czf "../${bundle_name_tgz}" .
+    echo "Created: ${bundle_name_tgz}"
+    
     cd ..
     
     # Clean up
     rm -rf "$temp_dir"
+}
+
+# Function to generate distribution manifest with bundle metadata
+generate_distribution_manifest() {
+    local manifest_file="distribution-manifest.json"
+    local timestamp=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
     
-    echo "Created: ${bundle_name}"
+    echo "Generating distribution manifest: $manifest_file"
+    
+    # Start JSON structure (matching OLAF Go command format)
+    cat > "$manifest_file" << EOF
+{
+  "bundles": [
+EOF
+    
+    # Process each bundle file
+    local first=true
+    for bundle in *.zip; do
+        if [ -f "$bundle" ]; then
+            # Add comma separator for all but first entry
+            if [ "$first" = false ]; then
+                echo "," >> "$manifest_file"
+            fi
+            first=false
+            
+            # Calculate SHA256 checksum
+            local sha256=$(sha256sum "$bundle" | awk '{print $1}')
+            
+            # Write bundle entry to manifest (matching Go format: name, sha256, timestamp)
+            cat >> "$manifest_file" << EOF
+    {
+      "name": "$bundle",
+      "sha256": "$sha256",
+      "timestamp": "$timestamp"
+    }
+EOF
+        fi
+    done
+    
+    # Close JSON structure
+    cat >> "$manifest_file" << EOF
+
+  ]
+}
+EOF
+    
+    echo "Distribution manifest created: $manifest_file"
+    echo "Manifest contents:"
+    cat "$manifest_file"
 }
 
 # Check if manifest exists
@@ -93,29 +184,15 @@ if [ ! -f "$MANIFEST_FILE" ]; then
     exit 1
 fi
 
-# Read bundle settings
-INCLUDE_COMMON=$(yq eval '.bundle_settings.include_common_in_environment_bundles' "$MANIFEST_FILE")
-CREATE_COMMON=$(yq eval '.bundle_settings.create_common_bundle' "$MANIFEST_FILE")
+echo "Creating bundles based on competency/skill filtering..."
 
-echo "Bundle settings:"
-echo "  Include common in environment bundles: $INCLUDE_COMMON"
-echo "  Create separate common bundle: $CREATE_COMMON"
-
-# Create common bundle if specified
-if [ "$CREATE_COMMON" = "true" ]; then
-    COMMON_BUNDLE_NAME=$(yq eval '.bundle_settings.naming.common_bundle' "$MANIFEST_FILE" | sed "s/{version}/$VERSION_TAG/g")
-    create_bundle "common" "$COMMON_BUNDLE_NAME" "true"
-fi
-
-# Create environment-specific bundles
-yq eval '.environments | keys | .[]' "$MANIFEST_FILE" | while read -r env; do
-    if [ "$INCLUDE_COMMON" = "true" ]; then
-        BUNDLE_NAME=$(yq eval '.bundle_settings.naming.full_bundle' "$MANIFEST_FILE" | sed "s/{environment}/$env/g" | sed "s/{version}/$VERSION_TAG/g")
-    else
-        BUNDLE_NAME=$(yq eval '.bundle_settings.naming.environment_bundle' "$MANIFEST_FILE" | sed "s/{environment}/$env/g" | sed "s/{version}/$VERSION_TAG/g")
-    fi
-    
-    create_bundle "$env" "$BUNDLE_NAME" "$INCLUDE_COMMON"
+# Create each bundle type
+yq eval '.bundles | keys | .[]' "$MANIFEST_FILE" | while read -r bundle_type; do
+    create_bundle "$bundle_type"
 done
 
 echo "Bundle creation completed!"
+
+# Generate distribution manifest
+echo "Generating distribution manifest..."
+generate_distribution_manifest
