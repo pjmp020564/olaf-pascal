@@ -158,6 +158,16 @@ def handle_doc_external(args: argparse.Namespace, config: Any) -> int:
                 print("⚠️  Could not create branch (continuing anyway)")
             print("=" * 80)
         
+        # Normalize output path: enforce plural 'documentations'
+        try:
+            if hasattr(args, 'output') and isinstance(args.output, str):
+                args.output = args.output.replace(os.sep + 'product' + os.sep + 'documentation' + os.sep,
+                                                 os.sep + 'product' + os.sep + 'documentations' + os.sep)
+                # Handle possible forward slashes in provided path
+                args.output = args.output.replace('/product/documentation/', '/product/documentations/')
+        except Exception:
+            pass
+
         # Display info
         print("\n" + "=" * 80)
         print("EXTERNAL DOCUMENTATION GENERATION")

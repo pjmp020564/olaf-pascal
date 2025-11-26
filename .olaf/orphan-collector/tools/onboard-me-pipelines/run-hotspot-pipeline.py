@@ -8,7 +8,7 @@ Runs the 3-stage hotspot analysis pipeline:
   Stage 3: analyze-cyclomatic-hotspots-stage3.py (skill) – cyclomatic for filtered files
 
 All outputs are JSON written under:
-  .olaf/data/product/<repo-name>/kb/materials/
+  .olaf/data/product/<repo-name>/statistics/
 """
 
 import argparse
@@ -29,12 +29,15 @@ def ensure_output_dir(repo_path: Path, out_dir: str | None) -> Path:
     """Resolve output directory for JSON artifacts.
 
     Default (no out_dir):
-      <repo>/.olaf/data/product/kb/materials
+      <repo>/.olaf/data/product/statistics
     """
     if out_dir:
-        p = Path(out_dir)
+        # Normalize any legacy '/product/kb/' path to '/product/statistics/'
+        normalized = str(out_dir).replace("/product/kb/", "/product/statistics/")
+        normalized = normalized.replace(str(Path("product") / "kb"), str(Path("product") / "statistics"))
+        p = Path(normalized)
     else:
-        p = repo_path / ".olaf" / "data" / "product" / "kb" / "materials"
+        p = repo_path / ".olaf" / "data" / "product" / "statistics"
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -103,7 +106,7 @@ def main() -> None:
     parser.add_argument("repo_path", help="Path to Git repository to analyze")
     parser.add_argument("--months", type=int, default=12, help="Months of history to analyze (Stage 1)")
     parser.add_argument("--mi-threshold", type=float, default=65.0, help="Maintainability Index threshold (Stage 2)")
-    parser.add_argument("--out-dir", help="Custom output directory (default: .olaf/data/product/<repo>/kb/materials)")
+    parser.add_argument("--out-dir", help="Custom output directory (default: .olaf/data/product/<repo>/statistics)")
 
     args = parser.parse_args()
     repo_path = Path(args.repo_path).resolve()

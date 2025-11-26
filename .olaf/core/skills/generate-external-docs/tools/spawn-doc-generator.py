@@ -81,6 +81,10 @@ def main():
     # Resolve paths
     root_path = os.path.abspath(args.root)
     output_path = os.path.abspath(args.output)
+    # Normalize: enforce plural 'documentations' segment under product/
+    output_path = output_path.replace(os.sep + 'product' + os.sep + 'documentation' + os.sep,
+                                      os.sep + 'product' + os.sep + 'documentations' + os.sep)
+    output_path = output_path.replace('/product/documentation/', '/product/documentations/')
     workspace_path = os.path.abspath(args.workspace)
     
     # Validate root folder exists
