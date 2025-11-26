@@ -1,11 +1,13 @@
 import * as vscode from 'vscode';
 import axios, { AxiosResponse } from 'axios';
 import * as semver from 'semver';
-import { GitHubRelease, GitHubAsset, VersionInfo, BundleInfo } from '../types/github';
+import { GitHubRelease, GitHubAsset, VersionInfo, BundleInfo, BundleManifest, BundleManifestEntry } from '../types/github';
 import { Platform } from '../types/platform';
 import { Logger } from '../utils/logger';
+import { ConfigResolver } from './configResolver';
 import { exec } from 'child_process';
 import { promisify } from 'util';
+import * as crypto from 'crypto';
 
 const execAsync = promisify(exec);
 
@@ -15,9 +17,12 @@ const execAsync = promisify(exec);
 export class GitHubService {
     private static instance: GitHubService;
     private readonly logger: Logger;
+    private readonly configResolver: ConfigResolver;
     private readonly baseUrl: string;
-    private readonly owner: string;
-    private readonly repo: string;
+    private owner: string;
+    private repo: string;
+    private branch: string;
+    private configSource: string;
     private readonly token?: string;
     private readonly usePrivateRepo: boolean;
     private readonly useGitHubCli: boolean;
@@ -25,22 +30,25 @@ export class GitHubService {
 
     private constructor() {
         this.logger = Logger.getInstance();
+        this.configResolver = ConfigResolver.getInstance();
         
-        // Read configuration from VSCode settings
+        // Read VS Code settings
         const config = vscode.workspace.getConfiguration('olaf');
         this.baseUrl = config.get<string>('githubApiUrl') || 'https://api.github.com';
-        this.owner = config.get<string>('repositoryOwner') || 'AmadeusITGroup';
-        this.repo = config.get<string>('repositoryName') || 'olaf';
         this.token = config.get<string>('githubToken') || undefined;
         this.usePrivateRepo = config.get<boolean>('usePrivateRepository') || false;
         this.useGitHubCli = config.get<boolean>('useGitHubCli') || false;
         this.defaultVersion = config.get<string>('defaultVersion') || 'latest';
 
+        // Initialize with defaults (will be resolved lazily)
+        this.owner = 'AmadeusITGroup';
+        this.repo = 'olaf';
+        this.branch = 'main';
+        this.configSource = 'not-resolved';
+
         if (this.usePrivateRepo && !this.token && !this.useGitHubCli) {
             this.logger.warn('Private repository access enabled but no GitHub token provided and GitHub CLI is disabled. Please set olaf.githubToken in settings or enable olaf.useGitHubCli.');
         }
-        
-        this.logger.debug(`GitHubService initialized for ${this.owner}/${this.repo} (private: ${this.usePrivateRepo}, gh-cli: ${this.useGitHubCli}, default-version: ${this.defaultVersion})`);
     }
 
     public static getInstance(): GitHubService {
@@ -48,6 +56,49 @@ export class GitHubService {
             GitHubService.instance = new GitHubService();
         }
         return GitHubService.instance;
+    }
+
+    /**
+     * Ensure repository config is resolved before use
+     */
+    private async ensureConfigResolved(): Promise<void> {
+        if (this.configSource !== 'not-resolved') {
+            return; // Already resolved
+        }
+
+        const verbose = vscode.workspace.getConfiguration('olaf').get<boolean>('verbose') || false;
+        const seed = await this.configResolver.resolveSeed(verbose);
+        
+        this.owner = seed.organization;
+        this.repo = seed.repo;
+        this.branch = seed.branch;
+        this.configSource = seed.source;
+
+        this.logger.debug(`GitHubService config resolved: ${this.owner}/${this.repo}@${this.branch} (source: ${this.configSource}, private: ${this.usePrivateRepo}, gh-cli: ${this.useGitHubCli})`);
+    }
+
+    /**
+     * Get current repository owner
+     */
+    public async getOwner(): Promise<string> {
+        await this.ensureConfigResolved();
+        return this.owner;
+    }
+
+    /**
+     * Get current repository name
+     */
+    public async getRepo(): Promise<string> {
+        await this.ensureConfigResolved();
+        return this.repo;
+    }
+
+    /**
+     * Get current branch
+     */
+    public async getBranch(): Promise<string> {
+        await this.ensureConfigResolved();
+        return this.branch;
     }
 
     /**
@@ -180,6 +231,8 @@ export class GitHubService {
      * Validate GitHub token and repository access with enhanced error messaging
      */
     public async validateAccess(): Promise<{ valid: boolean; message: string }> {
+        await this.ensureConfigResolved();
+        
         try {
             const url = `${this.baseUrl}/repos/${this.owner}/${this.repo}`;
             const headers = await this.getAuthHeaders();
@@ -191,7 +244,7 @@ export class GitHubService {
 
             return { 
                 valid: true, 
-                message: `Successfully validated access to ${this.owner}/${this.repo}` 
+                message: `Successfully validated access to ${this.owner}/${this.repo}@${this.branch} (source: ${this.configSource})` 
             };
         } catch (error: any) {
             const status = error.response?.status;
@@ -232,6 +285,8 @@ export class GitHubService {
      * Get the latest release from GitHub
      */
     public async getLatestRelease(): Promise<GitHubRelease> {
+        await this.ensureConfigResolved();
+        
         try {
             this.logger.debug('Fetching latest release from GitHub...');
             const url = `${this.baseUrl}/repos/${this.owner}/${this.repo}/releases/latest`;
@@ -254,6 +309,8 @@ export class GitHubService {
      * Get all releases from GitHub
      */
     public async getAllReleases(limit: number = 10): Promise<GitHubRelease[]> {
+        await this.ensureConfigResolved();
+        
         try {
             this.logger.debug(`Fetching ${limit} releases from GitHub...`);
             const url = `${this.baseUrl}/repos/${this.owner}/${this.repo}/releases`;
@@ -279,6 +336,8 @@ export class GitHubService {
      * Get a specific release by tag
      */
     public async getReleaseByTag(tag: string): Promise<GitHubRelease> {
+        await this.ensureConfigResolved();
+        
         try {
             this.logger.debug(`Fetching release by tag: ${tag}`);
             const url = `${this.baseUrl}/repos/${this.owner}/${this.repo}/releases/tags/${tag}`;
@@ -461,6 +520,8 @@ export class GitHubService {
      * Check if GitHub API is accessible
      */
     public async checkConnectivity(): Promise<boolean> {
+        await this.ensureConfigResolved();
+        
         try {
             this.logger.debug('Checking GitHub API connectivity...');
             const url = `${this.baseUrl}/repos/${this.owner}/${this.repo}`;
@@ -540,6 +601,86 @@ export class GitHubService {
             this.logger.error('Failed to fetch available versions', error as Error);
             throw new Error(`Failed to fetch available versions: ${error}`);
         }
+    }
+
+    /**
+     * Download bundle manifest from repository
+     */
+    public async downloadBundleManifest(branch: string = 'main'): Promise<BundleManifest | null> {
+        await this.ensureConfigResolved();
+        
+        try {
+            this.logger.debug(`Downloading bundle manifest from ${this.owner}/${this.repo}@${branch}`);
+            const url = `https://raw.githubusercontent.com/${this.owner}/${this.repo}/${branch}/.olaf/bundles/distribution-manifest.json`;
+            const headers = await this.getAuthHeaders();
+            
+            const response = await axios.get(url, {
+                headers,
+                timeout: 10000
+            });
+
+            this.logger.debug('Bundle manifest downloaded successfully');
+            return response.data as BundleManifest;
+        } catch (error) {
+            this.logger.warn('Failed to download bundle manifest', error as Error);
+            return null;
+        }
+    }
+
+    /**
+     * Find latest bundle in manifest by pattern
+     */
+    public findBundleInManifest(manifest: BundleManifest, pattern: string): BundleManifestEntry | null {
+        const targetName = pattern;
+        const bundle = manifest.bundles.find(b => b.name === targetName);
+        
+        if (bundle) {
+            this.logger.debug(`Found bundle in manifest: ${bundle.name}`);
+            return bundle;
+        }
+        
+        this.logger.warn(`No bundle found in manifest matching pattern: ${pattern}`);
+        return null;
+    }
+
+    /**
+     * Download bundle by path from raw GitHub content
+     */
+    public async downloadBundleByPath(path: string, branch: string = 'main', onProgress?: (progress: number) => void): Promise<Buffer> {
+        await this.ensureConfigResolved();
+        
+        try {
+            this.logger.info(`Downloading bundle from path: ${path}`);
+            const url = `https://raw.githubusercontent.com/${this.owner}/${this.repo}/${branch}/${path}`;
+            const headers = await this.getAuthHeaders();
+            
+            const response = await axios.get(url, {
+                responseType: 'arraybuffer',
+                headers,
+                timeout: 300000, // 5 minutes timeout for large files
+                onDownloadProgress: (progressEvent) => {
+                    if (onProgress && progressEvent.total) {
+                        const progress = (progressEvent.loaded / progressEvent.total) * 100;
+                        onProgress(progress);
+                    }
+                }
+            });
+
+            this.logger.info(`Bundle downloaded successfully from ${path}`);
+            return Buffer.from(response.data);
+        } catch (error) {
+            this.logger.error(`Failed to download bundle from ${path}`, error as Error);
+            throw new Error(`Failed to download bundle: ${error}`);
+        }
+    }
+
+    /**
+     * Calculate SHA256 hash of a buffer
+     */
+    public calculateSHA256(buffer: Buffer): string {
+        const hash = crypto.createHash('sha256');
+        hash.update(buffer);
+        return hash.digest('hex');
     }
 
     private getPlatformPrefix(platform: Platform): string {

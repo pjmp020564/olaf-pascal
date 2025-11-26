@@ -55,3 +55,19 @@ export interface BundleInfo {
   filename: string;
   size: number;
 }
+
+/**
+ * Bundle manifest entry - matches OLAF Go command format
+ */
+export interface BundleManifestEntry {
+  name: string;
+  sha256: string;
+  timestamp: string;
+}
+
+/**
+ * Bundle manifest structure - matches OLAF Go command and GitHub Action format
+ */
+export interface BundleManifest {
+  bundles: BundleManifestEntry[];
+}
