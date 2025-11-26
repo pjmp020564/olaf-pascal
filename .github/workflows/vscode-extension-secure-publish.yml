@@ -166,10 +166,10 @@ jobs:
   #     upload-assets: true
 
   # Publish to VS Code Marketplace
-  publish-marketplace:
-    name: Publish to VS Code Marketplace
+  # DISABLED - Not publishing to marketplace for v2 development$([Environment]::NewLine)  # publish-marketplace:
+    # name: Publish to VS Code Marketplace
     runs-on: ubuntu-latest
-    needs: [pre-publish-security,] # provenance]
+    needs: [pre-publish-security] # provenance] - marketplace publishing disabled
     if: contains(github.event.inputs.target_registries, 'vscode-marketplace') || github.event_name == 'release'
     
     environment:
@@ -228,8 +228,8 @@ jobs:
           fi
 
   # Publish to Open VSX Registry
-  publish-openvsx:
-    name: Publish to Open VSX Registry
+  # DISABLED - Not publishing to Open VSX for v2 development$([Environment]::NewLine)  # publish-openvsx:
+    # name: Publish to Open VSX Registry
     runs-on: ubuntu-latest
     needs: [pre-publish-security, ] # provenance]
     if: contains(github.event.inputs.target_registries, 'open-vsx') || github.event_name == 'release'
@@ -282,8 +282,9 @@ jobs:
   create-bundles:
     name: Create Installation Bundles
     runs-on: ubuntu-latest
-    needs: [pre-publish-security, publish-marketplace, publish-openvsx]
-    if: always() && (needs.publish-marketplace.result == 'success' || needs.publish-openvsx.result == 'success')
+    needs: [pre-publish-security] # Marketplace publishing disabled
+    # Marketplace publishing disabled - always create bundles
+    # if: always() && (needs.publish-marketplace.result == 'success' || needs.publish-openvsx.result == 'success')
     
     permissions:
       contents: write
@@ -441,7 +442,7 @@ jobs:
   security-notification:
     name: Security Notification
     runs-on: ubuntu-latest
-    needs: [pre-publish-security, publish-marketplace, publish-openvsx, create-bundles]
+    needs: [pre-publish-security, create-bundles] # Marketplace disabled
     if: always()
     
     steps:
