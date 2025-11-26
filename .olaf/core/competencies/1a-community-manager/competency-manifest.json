@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "id": "1a-community-manager",
+    "name": "1A Community Manager",
+    "shortDescription": "Internal superset of Community Manager",
+    "description": "Internal community manager competency including all OSS skills; can host organization-specific workflows.",
+    "version": "1.0.0",
+    "objectives": [
+      "Enable prompt and skill sharing across teams",
+      "Support onboarding and knowledge transfer"
+    ],
+    "tags": ["community", "sharing", "collaboration", "onboarding", "knowledge-transfer", "1a"],
+    "author": "OLAF Framework Core Team",
+    "status": "mainstream",
+    "exposure": "internal",
+    "created": "2025-11-26",
+    "updated": "2025-11-26",
+    "maintenance": { "team": "1a-community-manager", "primary_maintainer": "OLAF Framework Core Team" }
+  },
+  "skills": [
+    "share-my-prompts",
+    "share-prompt-to-olaf",
+    "share-skills-with-team",
+    "onboard-me",
+    "find-expert-contact"
+  ],
+  "bom": {
+    "entry_points": [
+      { "id": "share-my-prompts", "manifest": "skills/share-my-prompts/skill-manifest.json" },
+      { "id": "share-prompt-to-olaf", "manifest": "skills/share-prompt-to-olaf/skill-manifest.json" },
+      { "id": "share-skills-with-team", "manifest": "skills/share-skills-with-team/skill-manifest.json" },
+      { "id": "onboard-me", "manifest": "skills/onboard-me/skill-manifest.json" },
+      { "id": "find-expert-contact", "manifest": "skills/find-expert-contact/skill-manifest.json" }
+    ]
+  }
+}
