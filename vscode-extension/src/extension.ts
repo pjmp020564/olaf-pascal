@@ -11,6 +11,12 @@ import { Notifications } from './ui/notifications';
 import { UpdateManager } from './services/updateManager';
 import { InstallationManager } from './services/installationManager';
 import { Logger } from './utils/logger';
+import { OlafAPI } from './types/api';
+import { getFormattedTimestamp } from './utils/timestampUtils';
+import { registerTimestampTool } from './lm-tools/timestampTool';
+import { registerTimestampMcpServer } from './mcp/timestampMcpServer';
+import { testTimestampToolCommand } from './commands/testTimestampToolCommand';
+import { InstallationScope } from './types/platform';
 
 /**
  * Main extension class that handles activation, deactivation, and command registration
@@ -37,6 +43,12 @@ export class OlafExtension {
     public async activate(): Promise<void> {
         try {
             this.logger.info('Activating OLAF extension...');
+
+            // Register LM Tools for GitHub Copilot
+            registerTimestampTool(this.context);
+            
+            // Register MCP Server for Copilot Chat access
+            registerTimestampMcpServer(this.context);
 
             // Register commands
             this.registerCommands();
@@ -206,9 +218,28 @@ export class OlafExtension {
 }
 
 // Extension activation function called by VS Code
-export async function activate(context: vscode.ExtensionContext): Promise<void> {
+export async function activate(context: vscode.ExtensionContext): Promise<OlafAPI> {
     const extension = new OlafExtension(context);
     await extension.activate();
+
+    // Return public API that other extensions can use
+    const api: OlafAPI = {
+        getTimestamp: (): string => {
+            return getFormattedTimestamp();
+        },
+
+        getVersion: (): string => {
+            return context.extension.packageJSON.version;
+        },
+
+        isInstalled: async (): Promise<boolean> => {
+            const installationManager = InstallationManager.getInstance();
+            // Check user scope by default
+            return await installationManager.isInstalled('user' as InstallationScope);
+        }
+    };
+
+    return api;
 }
 
 // Extension deactivation function called by VS Code

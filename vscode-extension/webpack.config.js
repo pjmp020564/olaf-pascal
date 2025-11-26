@@ -23,10 +23,16 @@ const config = {
     rules: [
       {
         test: /\.ts$/,
-        exclude: /node_modules/,
+        exclude: [/node_modules/, /\.test\.ts$/, /test/],
         use: [
           {
-            loader: 'ts-loader'
+            loader: 'ts-loader',
+            options: {
+              compilerOptions: {
+                skipLibCheck: true
+              },
+              onlyCompileBundledFiles: true
+            }
           }
         ]
       }

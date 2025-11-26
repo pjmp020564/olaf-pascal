@@ -1,22 +1,24 @@
 {
-  "name": "olaf",
-  "displayName": "Olaf",
+  "name": "olaf-v2",
+  "displayName": "Olaf Version2 (experimental)",
   "description": "Open Lightweight Assistant Framework - AI assistant framework for VSCode and its forks",
-  "version": "0.0.1",
-  "publisher": "AmadeusITGroup",
+  "version": "0.0.2",
+  "private": true,
+  "publisher": "ppaccaud",
   "author": {
-    "name": "Amadeus IT Group",
-    "email": "opensource@amadeus.com"
+    "name": "Pascal Paccaud",
+    "email": "pascal.paccaud@amadeux.com"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AmadeusITGroup/olaf.git"
+    "url": "https://github.com/Amadeus-xDLC/genai.olaf.git",
+    "directory": "vscode-extension"
   },
   "bugs": {
-    "url": "https://github.com/AmadeusITGroup/olaf/issues"
+    "url": "https://github.com/Amadeus-xDLC/genai.olaf/issues"
   },
-  "homepage": "https://github.com/AmadeusITGroup/olaf#readme",
+  "homepage": "https://github.com/Amadeus-xDLC/genai.olaf#readme",
   "keywords": [
     "ai",
     "assistant",
@@ -34,12 +36,34 @@
   "engines": {
     "vscode": "^1.99.3"
   },
+  "enabledApiProposals": [
+    "mcpToolDefinitions"
+  ],
   "main": "./dist/extension.js",
   "icon": "icon.png",
   "activationEvents": [
     "onStartupFinished"
   ],
   "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "olaf-timestamp",
+        "label": "OLAF Timestamp Tool"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "olaf_getTimestamp",
+        "displayName": "Get Timestamp",
+        "modelDescription": "Returns current date and time in format yyyymmdd-hhmmss-xxx where xxx is milliseconds. Example output: 20251126-143052-123. Use this when you need a formatted timestamp for file naming, logging, or timestamping operations.",
+        "tags": [
+          "timestamp",
+          "datetime",
+          "date",
+          "time"
+        ]
+      }
+    ],
     "commands": [
       {
         "command": "olaf.selectVersion",
@@ -121,7 +145,7 @@
       ]
     },
     "configuration": {
-      "title": "OLAF",
+      "title": "OLAF-Version2",
       "properties": {
         "olaf.autoCheckUpdates": {
           "type": "boolean",
@@ -150,13 +174,18 @@
         },
         "olaf.repositoryOwner": {
           "type": "string",
-          "default": "AmadeusITGroup",
+          "default": "Amadeus-xDLC",
           "description": "GitHub repository owner"
         },
         "olaf.repositoryName": {
           "type": "string",
-          "default": "olaf",
+          "default": "genai.olaf",
           "description": "GitHub repository name"
+        },
+        "olaf.repositoryBranch": {
+          "type": "string",
+          "default": "pascal-clean",
+          "description": "GitHub repository branch to use for installations"
         },
         "olaf.githubToken": {
           "type": "string",
@@ -177,6 +206,11 @@
           "type": "string",
           "default": "latest",
           "description": "Default version to install (use 'latest' for latest release or specific version like 'v1.0.0')"
+        },
+        "olaf.experimental": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable experimental bundle (includes all active development). When false, uses stable bundles (proven/mainstream skills only)"
         }
       }
     }
