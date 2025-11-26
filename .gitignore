@@ -72,10 +72,6 @@ MANIFEST
 *.7z
 *.rar
 
-# Exception: Allow bundle files in .olaf/bundles/
-!.olaf/bundles/*.tar.gz
-!.olaf/bundles/*.zip
-
 # Logs
 *.log
 logs/
@@ -108,43 +104,12 @@ Thumbs.db
 package_broken.json
 package_fixed.json
 
-# Conversation files
-olaf-data/handover-conversation*.md
-
-# Development tools
-
-# Test repositories and research scratch space
-repo-for-test/
-research/
-
-# User-specific data and repositories
-your-data/
-your-repos/
-
-# OLAF user-specific folders
-.olaf/core/competencies/my-prompts/
-.olaf/your-repos/
-.olaf/yours-datas/
-
-# Findings directory - keep structure but ignore contents
-olaf-data/findings/*
-!olaf-data/findings/.gitkeep
-
-# STRAF execution logs - ignore completely
-olaf-data/straf-execution-logs/
 
 # Kiro specs - temporary exclusion
 .kiro/specs/
 
-# Product documentation conversations - keep folder structure
-olaf-data/product/documentations/conversations/*
-!olaf-data/product/documentations/conversations/.gitkeep
 
 # Temporary development files
-*_SUMMARY.md
-*_GUIDE.md
-*_COMPLETE.md
-*_IMPLEMENTATION_*.md
 debug-*.js
 fix_*.py
 fix_*.js
@@ -170,7 +135,15 @@ post-compile-fixes-cross-platform.js
 # OLAF directory management - override global ignore
 !.olaf/
 # But exclude session-specific directories
-.olaf/carry-over/
-.olaf/stash/
 .olaf/work/*
 !.olaf/work/**/*.gitkeep
+
+# OLAF user-specific folders
+.olaf/core/competencies/my-prompts/
+.olaf/your-repos/
+.olaf/your-data/
+
+
+# Exception: Allow bundle files in .olaf/bundles/
+!.olaf/bundles/*.tar.gz
+!.olaf/bundles/*.zip
