@@ -22,10 +22,22 @@
   },
   "bom": {
     "skills": [
+      "analyze-business-requirements",
+      "analyze-spec-vs-code",
+      "bootstrap-functional-spec-from-code",
+      "generate-questionnaire",
+      "review-prd-spec",
+      "review-user-story",
       "extend-specification",
       "improve-spec"
     ],
     "entry_points": [
+      { "id": "analyze-business-requirements", "manifest": "skills/analyze-business-requirements/skill-manifest.json" },
+      { "id": "analyze-spec-vs-code", "manifest": "skills/analyze-spec-vs-code/skill-manifest.json" },
+      { "id": "bootstrap-functional-spec-from-code", "manifest": "skills/bootstrap-functional-spec-from-code/skill-manifest.json" },
+      { "id": "generate-questionnaire", "manifest": "skills/generate-questionnaire/skill-manifest.json" },
+      { "id": "review-prd-spec", "manifest": "skills/review-prd-spec/skill-manifest.json" },
+      { "id": "review-user-story", "manifest": "skills/review-user-story/skill-manifest.json" },
       { "id": "extend-specification", "manifest": "skills/extend-specification/skill-manifest.json" },
       { "id": "improve-spec", "manifest": "skills/improve-spec/skill-manifest.json" }
     ]

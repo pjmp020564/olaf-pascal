@@ -30,7 +30,9 @@
     "generate-design",
     "generate-implementation-plan",
     "generate-external-docs",
-    "transform-raw-spec"
+    "transform-raw-spec",
+    "bootstrap-functional-spec-from-code",
+    "onboard-me"
   ],
   "bom": {
     "entry_points": [
@@ -65,6 +67,14 @@
       {
         "id": "transform-raw-spec",
         "manifest": "skills/transform-raw-spec/skill-manifest.json"
+      },
+      {
+        "id": "bootstrap-functional-spec-from-code",
+        "manifest": "skills/bootstrap-functional-spec-from-code/skill-manifest.json"
+      },
+      {
+        "id": "onboard-me",
+        "manifest": "skills/onboard-me/skill-manifest.json"
       }
     ]
   }
