@@ -22,7 +22,6 @@
   "skills": [
     "carry-on-session",
     "carry-over-session",
-    "prepare-conversation-handover",
     "stash-restart-session",
     "stash-work-session",
     "delete-stash",
@@ -32,7 +31,6 @@
     "entry_points": [
       { "id": "carry-on-session", "manifest": "skills/carry-on-session/skill-manifest.json" },
       { "id": "carry-over-session", "manifest": "skills/carry-over-session/skill-manifest.json" },
-      { "id": "prepare-conversation-handover", "manifest": "skills/prepare-conversation-handover/skill-manifest.json" },
       { "id": "stash-restart-session", "manifest": "skills/stash-restart-session/skill-manifest.json" },
       { "id": "stash-work-session", "manifest": "skills/stash-work-session/skill-manifest.json" },
       { "id": "delete-stash", "manifest": "skills/delete-stash/skill-manifest.json" },

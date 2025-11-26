@@ -36,7 +36,6 @@
       "generate-professional-release-notes",
       "generate-tasklist",
       "measure-ai-impact",
-      "prepare-conversation-handover",
       "review-progress",
       "store-conversation-record",
       "work-on-job"
@@ -50,7 +49,6 @@
       { "id": "generate-professional-release-notes", "manifest": "skills/generate-professional-release-notes/skill-manifest.json" },
       { "id": "generate-tasklist", "manifest": "skills/generate-tasklist/skill-manifest.json" },
       { "id": "measure-ai-impact", "manifest": "skills/measure-ai-impact/skill-manifest.json" },
-      { "id": "prepare-conversation-handover", "manifest": "skills/prepare-conversation-handover/skill-manifest.json" },
       { "id": "review-progress", "manifest": "skills/review-progress/skill-manifest.json" },
       { "id": "store-conversation-record", "manifest": "skills/store-conversation-record/skill-manifest.json" },
       { "id": "work-on-job", "manifest": "skills/work-on-job/skill-manifest.json" }
