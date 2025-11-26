@@ -30,17 +30,11 @@
   "bom": {
     "skills": [
       "generate-post-from-plan",
-      "create-presentation-plan",
-      "create-presentation-and-posts-workflow",
-      "generate-pptx-from-plan",
-      "generate-professional-release-notes"
+      "create-presentation-plan"
     ],
     "entry_points": [
       { "id": "generate-post-from-plan", "manifest": "skills/generate-post-from-plan/skill-manifest.json" },
-      { "id": "create-presentation-plan", "manifest": "skills/create-presentation-plan/skill-manifest.json" },
-      { "id": "create-presentation-and-posts-workflow", "manifest": "skills/create-presentation-and-posts-workflow/skill-manifest.json" },
-      { "id": "generate-pptx-from-plan", "manifest": "skills/generate-pptx-from-plan/skill-manifest.json" },
-      { "id": "generate-professional-release-notes", "manifest": "skills/generate-professional-release-notes/skill-manifest.json" }
+      { "id": "create-presentation-plan", "manifest": "skills/create-presentation-plan/skill-manifest.json" }
     ]
   }
 }
