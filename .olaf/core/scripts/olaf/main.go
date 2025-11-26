@@ -448,6 +448,9 @@ func main() {
 		case "bundle":
 			handleBundle(os.Args[2:])
 			return
+		case "bundle-v2":
+			handleBundleV2(os.Args[2:])
+			return
 		case "seed":
 			handleSeed(os.Args[2:])
 			return
@@ -2399,6 +2402,384 @@ func generateBundleManifestWithRepoInfo(zipPath, tgzPath, bundlesDir string, ver
 	}
 	
 	return nil
+}
+
+// handleBundleV2 creates 4 filtered bundles based on competency exposure and skill status
+func handleBundleV2(args []string) {
+	fs := flag.NewFlagSet("bundle-v2", flag.ExitOnError)
+	outDir := fs.String("out", "", "Output directory for bundles (defaults to <repo-root>/.olaf/bundles)")
+	verbose := fs.Bool("verbose", false, "Verbose output for bundle process")
+	help := fs.Bool("help", false, "Show help for bundle-v2")
+	fs.Usage = func() {
+		fmt.Fprintf(os.Stderr, "Usage: olaf bundle-v2 [--out <dir>]\n")
+		fmt.Fprintf(os.Stderr, "Creates 4 bundle types with competency/skill filtering:\n")
+		fmt.Fprintf(os.Stderr, "  - olaf-oss-stable: export+kernel competencies, proven+mainstream skills\n")
+		fmt.Fprintf(os.Stderr, "  - olaf-oss-next: export+kernel competencies, all active skills\n")
+		fmt.Fprintf(os.Stderr, "  - olaf-enterprise-stable: all competencies, proven+mainstream skills\n")
+		fmt.Fprintf(os.Stderr, "  - olaf-experimental: all competencies and skills\n")
+		fs.PrintDefaults()
+	}
+	_ = fs.Parse(args)
+	if *help {
+		fs.Usage()
+		return
+	}
+
+	// Resolve repository root
+	repoRoot := "."
+	if p, ok := util.FindFileUpwards(".git", 12); ok {
+		repoRoot = filepath.Dir(p)
+		_ = os.Chdir(repoRoot)
+	}
+	if *verbose {
+		fmt.Printf("[%s] [TRACE] bundle-v2: repoRoot=%s\n", ts(), repoRoot)
+	}
+
+	// Define bundle types with their filter criteria
+	type BundleType struct {
+		Name               string
+		ExposureFilter     []string
+		StatusFilter       []string
+	}
+	bundleTypes := []BundleType{
+		{
+			Name:           "oss-stable",
+			ExposureFilter: []string{"export", "kernel"},
+			StatusFilter:   []string{"proven", "mainstream"},
+		},
+		{
+			Name:           "oss-next",
+			ExposureFilter: []string{"export", "kernel"},
+			StatusFilter:   []string{"experimental", "proven", "mainstream"},
+		},
+		{
+			Name:           "enterprise-stable",
+			ExposureFilter: []string{"export", "internal", "kernel"},
+			StatusFilter:   []string{"proven", "mainstream"},
+		},
+		{
+			Name:           "experimental",
+			ExposureFilter: []string{"export", "internal", "kernel"},
+			StatusFilter:   []string{"experimental", "proven", "mainstream"},
+		},
+	}
+
+	// Determine output directory
+	if *outDir == "" {
+		*outDir = filepath.Join(repoRoot, ".olaf", "bundles")
+	}
+	if err := os.MkdirAll(*outDir, 0755); err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to create output directory: %v\n", err)
+		os.Exit(1)
+	}
+
+	// Create each bundle type
+	allBundles := []string{}
+	for _, bt := range bundleTypes {
+		if *verbose {
+			fmt.Printf("[%s] [TRACE] bundle-v2: creating %s bundle\n", ts(), bt.Name)
+		}
+		
+		bundlePaths, err := createFilteredBundle(repoRoot, bt.Name, bt.ExposureFilter, bt.StatusFilter, *outDir, *verbose)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to create %s bundle: %v\n", bt.Name, err)
+			continue
+		}
+		allBundles = append(allBundles, bundlePaths...)
+		
+		fmt.Printf("generated: %s\n", bundlePaths[0])
+		fmt.Printf("generated: %s\n", bundlePaths[1])
+	}
+
+	// Generate distribution manifest
+	manifestPath := filepath.Join(*outDir, "distribution-manifest.json")
+	if err := generateDistributionManifest(allBundles, manifestPath, *verbose); err != nil {
+		fmt.Fprintf(os.Stderr, "Failed to generate manifest: %v\n", err)
+	} else {
+		fmt.Printf("manifest generated successfully: %s\n", manifestPath)
+	}
+}
+
+// createFilteredBundle creates a single bundle type with exposure and status filtering
+func createFilteredBundle(repoRoot, bundleName string, exposureFilter, statusFilter []string, outDir string, verbose bool) ([]string, error) {
+	compsBase := filepath.Join(repoRoot, ".olaf", "core", "competencies")
+	skillsBase := filepath.Join(repoRoot, ".olaf", "core", "skills")
+	refBase := filepath.Join(repoRoot, ".olaf", "core", "reference")
+	
+	// Create staging directory
+	staging, err := os.MkdirTemp("", "olaf-bundle-v2-")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(staging)
+
+	// Helper to check if value is in slice
+	contains := func(slice []string, val string) bool {
+		for _, v := range slice {
+			if v == val {
+				return true
+			}
+		}
+		return false
+	}
+
+	// Filter competencies by exposure
+	filteredCompetencies := make(map[string]struct{})
+	if entries, err := os.ReadDir(compsBase); err == nil {
+		for _, e := range entries {
+			if !e.IsDir() {
+				continue
+			}
+			manifestPath := filepath.Join(compsBase, e.Name(), "competency-manifest.json")
+			if b, err := os.ReadFile(manifestPath); err == nil {
+				var manifest struct {
+					Metadata struct {
+						Exposure string `json:"exposure"`
+					} `json:"metadata"`
+				}
+				if json.Unmarshal(b, &manifest) == nil {
+					exposure := manifest.Metadata.Exposure
+					if exposure == "" {
+						exposure = "export" // default
+					}
+					if contains(exposureFilter, exposure) {
+						filteredCompetencies[e.Name()] = struct{}{}
+					}
+				}
+			}
+		}
+	}
+
+	// Filter skills by status
+	filteredSkills := make(map[string]struct{})
+	if entries, err := os.ReadDir(skillsBase); err == nil {
+		for _, e := range entries {
+			if !e.IsDir() {
+				continue
+			}
+			manifestPath := filepath.Join(skillsBase, e.Name(), "skill-manifest.json")
+			if b, err := os.ReadFile(manifestPath); err == nil {
+				var manifest struct {
+					Metadata struct {
+						Status string `json:"status"`
+					} `json:"metadata"`
+				}
+				if json.Unmarshal(b, &manifest) == nil {
+					status := manifest.Metadata.Status
+					if status == "" {
+						status = "experimental" // default
+					}
+					if contains(statusFilter, status) {
+						filteredSkills[e.Name()] = struct{}{}
+					}
+				}
+			}
+		}
+	}
+
+	if verbose {
+		fmt.Printf("[%s] [TRACE] bundle-v2 %s: filtered %d competencies, %d skills\n", 
+			ts(), bundleName, len(filteredCompetencies), len(filteredSkills))
+	}
+
+	// Copy filtered content to staging
+	stagingOlaf := filepath.Join(staging, ".olaf")
+	os.MkdirAll(filepath.Join(stagingOlaf, "core", "competencies"), 0755)
+	os.MkdirAll(filepath.Join(stagingOlaf, "core", "skills"), 0755)
+	os.MkdirAll(filepath.Join(stagingOlaf, "core", "reference"), 0755)
+	os.MkdirAll(filepath.Join(stagingOlaf, "data"), 0755)
+	os.MkdirAll(filepath.Join(stagingOlaf, "docs"), 0755)
+
+	// Copy filtered competencies
+	for compID := range filteredCompetencies {
+		srcPath := filepath.Join(compsBase, compID)
+		dstPath := filepath.Join(stagingOlaf, "core", "competencies", compID)
+		if err := copyDir(srcPath, dstPath); err != nil {
+			if verbose {
+				fmt.Printf("[%s] [TRACE] bundle-v2: failed to copy competency %s: %v\n", ts(), compID, err)
+			}
+		}
+	}
+
+	// Copy filtered skills
+	for skillID := range filteredSkills {
+		srcPath := filepath.Join(skillsBase, skillID)
+		dstPath := filepath.Join(stagingOlaf, "core", "skills", skillID)
+		if err := copyDir(srcPath, dstPath); err != nil {
+			if verbose {
+				fmt.Printf("[%s] [TRACE] bundle-v2: failed to copy skill %s: %v\n", ts(), skillID, err)
+			}
+		}
+	}
+
+	// Copy reference files
+	copyDir(refBase, filepath.Join(stagingOlaf, "core", "reference"))
+	
+	// Copy data and docs
+	copyDir(filepath.Join(repoRoot, ".olaf", "data"), filepath.Join(stagingOlaf, "data"))
+	copyDir(filepath.Join(repoRoot, ".olaf", "docs"), filepath.Join(stagingOlaf, "docs"))
+
+	// Copy root files
+	for _, file := range []string{"README.md", "LICENSE", "STARTER-GUIDE.md", "deployment-manifest.yml"} {
+		srcPath := filepath.Join(repoRoot, file)
+		dstPath := filepath.Join(staging, file)
+		if _, err := os.Stat(srcPath); err == nil {
+			copyFile(srcPath, dstPath)
+		}
+	}
+
+	// Create ZIP and tar.gz
+	zipName := fmt.Sprintf("olaf-%s.zip", bundleName)
+	tgzName := fmt.Sprintf("olaf-%s.tar.gz", bundleName)
+	zipPath := filepath.Join(outDir, zipName)
+	tgzPath := filepath.Join(outDir, tgzName)
+
+	// Create ZIP
+	if err := createZipArchive(staging, zipPath); err != nil {
+		return nil, fmt.Errorf("failed to create zip: %w", err)
+	}
+
+	// Create tar.gz
+	if err := createTarGzArchive(staging, tgzPath); err != nil {
+		return nil, fmt.Errorf("failed to create tar.gz: %w", err)
+	}
+
+	return []string{zipPath, tgzPath}, nil
+}
+
+// createZipArchive creates a ZIP file from the source directory
+func createZipArchive(sourceDir, zipPath string) error {
+	zipFile, err := os.Create(zipPath)
+	if err != nil {
+		return err
+	}
+	defer zipFile.Close()
+
+	archive := zip.NewWriter(zipFile)
+	defer archive.Close()
+
+	return filepath.Walk(sourceDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		if info.IsDir() {
+			return nil
+		}
+
+		relPath, err := filepath.Rel(sourceDir, path)
+		if err != nil {
+			return err
+		}
+
+		writer, err := archive.Create(filepath.ToSlash(relPath))
+		if err != nil {
+			return err
+		}
+
+		file, err := os.Open(path)
+		if err != nil {
+			return err
+		}
+		defer file.Close()
+
+		_, err = io.Copy(writer, file)
+		return err
+	})
+}
+
+// createTarGzArchive creates a tar.gz file from the source directory
+func createTarGzArchive(sourceDir, tgzPath string) error {
+	tgzFile, err := os.Create(tgzPath)
+	if err != nil {
+		return err
+	}
+	defer tgzFile.Close()
+
+	gzWriter := gzip.NewWriter(tgzFile)
+	defer gzWriter.Close()
+
+	tarWriter := tar.NewWriter(gzWriter)
+	defer tarWriter.Close()
+
+	return filepath.Walk(sourceDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		header, err := tar.FileInfoHeader(info, "")
+		if err != nil {
+			return err
+		}
+
+		relPath, err := filepath.Rel(sourceDir, path)
+		if err != nil {
+			return err
+		}
+		header.Name = filepath.ToSlash(relPath)
+
+		if err := tarWriter.WriteHeader(header); err != nil {
+			return err
+		}
+
+		if !info.IsDir() {
+			file, err := os.Open(path)
+			if err != nil {
+				return err
+			}
+			defer file.Close()
+
+			_, err = io.Copy(tarWriter, file)
+			return err
+		}
+
+		return nil
+	})
+}
+
+// generateDistributionManifest creates distribution-manifest.json with SHA256 checksums
+func generateDistributionManifest(bundlePaths []string, manifestPath string, verbose bool) error {
+	type BundleEntry struct {
+		Name      string `json:"name"`
+		SHA256    string `json:"sha256"`
+		Timestamp string `json:"timestamp"`
+	}
+
+	type Manifest struct {
+		Bundles []BundleEntry `json:"bundles"`
+	}
+
+	manifest := Manifest{
+		Bundles: make([]BundleEntry, 0, len(bundlePaths)),
+	}
+
+	timestamp := time.Now().UTC().Format(time.RFC3339)
+
+	for _, bundlePath := range bundlePaths {
+		// Calculate SHA256
+		file, err := os.Open(bundlePath)
+		if err != nil {
+			continue
+		}
+		hasher := sha256.New()
+		if _, err := io.Copy(hasher, file); err != nil {
+			file.Close()
+			continue
+		}
+		file.Close()
+
+		manifest.Bundles = append(manifest.Bundles, BundleEntry{
+			Name:      filepath.Base(bundlePath),
+			SHA256:    fmt.Sprintf("%x", hasher.Sum(nil)),
+			Timestamp: timestamp,
+		})
+	}
+
+	data, err := json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile(manifestPath, data, 0644)
 }
 
 // RepoInfo holds information about discovered repositories
