@@ -27,12 +27,14 @@ export class ValidateAccessCommand {
                 title: 'OLAF: Validating Repository Access',
                 cancellable: false
             }, async (progress) => {
-                progress.report({ increment: 20, message: 'Checking repository configuration...' });
+                progress.report({ increment: 20, message: 'Resolving repository configuration...' });
 
-                // Get current configuration
+                // Get resolved configuration (will use priority: .olaf/olaf-config.json > global > git > settings > defaults)
+                const owner = await this.githubService.getOwner();
+                const repo = await this.githubService.getRepo();
+                const branch = await this.githubService.getBranch();
+                
                 const config = vscode.workspace.getConfiguration('olaf');
-                const owner = config.get<string>('repositoryOwner') || 'AmadeusITGroup';
-                const repo = config.get<string>('repositoryName') || 'olaf';
                 const usePrivateRepo = config.get<boolean>('usePrivateRepository') || false;
                 const hasToken = !!config.get<string>('githubToken');
 
@@ -52,6 +54,7 @@ export class ValidateAccessCommand {
                 await this.showValidationResults({
                     owner,
                     repo,
+                    branch,
                     usePrivateRepo,
                     hasToken,
                     accessValid: result.valid,
@@ -72,6 +75,7 @@ export class ValidateAccessCommand {
     private async showValidationResults(results: {
         owner: string;
         repo: string;
+        branch: string;
         usePrivateRepo: boolean;
         hasToken: boolean;
         accessValid: boolean;
@@ -81,7 +85,7 @@ export class ValidateAccessCommand {
         const statusItems: string[] = [];
         
         // Repository configuration
-        statusItems.push(`**Repository**: ${results.owner}/${results.repo}`);
+        statusItems.push(`**Repository**: ${results.owner}/${results.repo}@${results.branch}`);
         statusItems.push(`**Private Repository Mode**: ${results.usePrivateRepo ? 'Enabled' : 'Disabled'}`);
         statusItems.push(`**Authentication Token**: ${results.hasToken ? 'Configured' : 'Not set'}`);
         statusItems.push('');
