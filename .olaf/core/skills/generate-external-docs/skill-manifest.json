@@ -14,8 +14,8 @@
     ],
     "tags": ["documentation", "mkdocs", "external-docs", "spawn", "async", "strands"],
     "author": "OLAF Framework",
-    "status": "mainstream",
-    "exposure": "export",
+    "status": "experimental",
+    "exposure": "internal",
     "protocol": "Act",
     "aliases": [
       "generate external docs",

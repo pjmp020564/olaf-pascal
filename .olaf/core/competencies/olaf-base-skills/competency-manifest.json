@@ -37,6 +37,7 @@
       "add-product-changelog-entry",
       "bootstrap-functional-spec-from-code",
       "carry-over-session",
+      "challenge-me",
       "condense-olaf-framework",
       "convert-prompt",
       "create-changelog-entry",
@@ -78,6 +79,10 @@
       {
         "id": "carry-over-session",
         "manifest": "skills/carry-over-session/skill-manifest.json"
+      },
+      {
+        "id": "challenge-me",
+        "manifest": "skills/challenge-me/skill-manifest.json"
       },
       {
         "id": "condense-olaf-framework",

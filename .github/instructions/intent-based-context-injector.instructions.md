@@ -28,7 +28,7 @@ applyTo: "**"
 **Patterns**: ["git", "commit", "add and commit", "git add", "stage", "push", "pull", "merge", "branch"]
 
 **MUST Load**: 
-- `.olaf/data/practices/git-guidelines.md`
+- `.olaf/data/practices/guidances/git/git-guidelines.md`
 
 **Announce**: 
 ```
@@ -39,7 +39,7 @@ applyTo: "**"
 **Patterns**: ["review code", "code review", "check code", "inspect code", "coding standards"]
 
 **MUST Load**:
-- `.olaf/data/practices/code-review-guidelines.md`
+- `.olaf/data/practices/guidances/review/code-review-guidelines.md`
 - `.olaf/data/practices/standards/universal-coding-standards.md`
 
 **Announce**: 

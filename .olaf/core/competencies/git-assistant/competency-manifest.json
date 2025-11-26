@@ -32,15 +32,11 @@
   },
   "bom": {
     "skills": [
-      "create-feature-for-pr",
       "propose-commit-thread",
-      "merge-branch-with-safety",
       "git-add-commit"
     ],
     "entry_points": [
-      { "id": "create-feature-for-pr", "manifest": "skills/create-feature-for-pr/skill-manifest.json" },
       { "id": "propose-commit-thread", "manifest": "skills/propose-commit-thread/skill-manifest.json" },
-      { "id": "merge-branch-with-safety", "manifest": "skills/merge-branch-with-safety/skill-manifest.json" },
       { "id": "git-add-commit", "manifest": "skills/git-add-commit/skill-manifest.json" }
     ]
   }

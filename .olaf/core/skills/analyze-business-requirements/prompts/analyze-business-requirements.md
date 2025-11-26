@@ -50,8 +50,8 @@ You WILL execute these operations as needed:
 
 **File Operations** (when required):
 - Read/Write file: `[requirements_document]` - Parse document structure and content
-- Read/Write file: `[id:practices_dir]expressing-business-needs-to-developers.md` - Apply analysis frameworks
-- Read/Write file: `[id:practices_dir]reviewing-business-requirements-for-dev-and-test.md` - Reference quality criteria
+- Read/Write file: `[id:practices_dir]guidances/requirements/expressing-business-needs-to-developers.md` - Apply analysis frameworks
+- Read/Write file: `[id:practices_dir]guidances/requirements/reviewing-business-requirements-for-dev-and-test.md` - Reference quality criteria
 - Read/Write file: `[id:skills_dir]analyze-business-requirements/templates/requirements-analysis-report-template.md` - Structure output format
 - Write file: `[id:staging_dir]business-requirements-analysis-YYYYMMDD-NNN.md` - Save analysis report
 

@@ -26,8 +26,13 @@ jobs:
       - name: Get release information
         id: release
         run: |
-          echo "tag_name=${{ github.event.release.tag_name }}" >> $GITHUB_OUTPUT
-          echo "release_id=${{ github.event.release.id }}" >> $GITHUB_OUTPUT
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag_name=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+            echo "release_id=" >> $GITHUB_OUTPUT
+          else
+            echo "tag_name=${{ github.event.release.tag_name }}" >> $GITHUB_OUTPUT
+            echo "release_id=${{ github.event.release.id }}" >> $GITHUB_OUTPUT
+          fi
 
       - name: Get previous release tag
         id: previous_release
@@ -173,8 +178,9 @@ jobs:
           } > updated_notes.md
 
       - name: Update release with enhanced notes and upload assets
+        if: github.event_name == 'release'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # Update release notes
           gh release edit ${{ steps.release.outputs.tag_name }} --notes-file updated_notes.md

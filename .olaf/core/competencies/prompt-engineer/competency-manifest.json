@@ -36,32 +36,15 @@
   },
   "bom": {
     "skills": [
-      "check-prompt-compliance",
-      "condense-olaf-framework",
       "convert-prompt-to-skill",
-      "create-competency-package",
       "create-prompt",
       "generate-step-by-step-tutorial",
-      "generate-workflow",
-      "import-prompts-to-competency",
       "select-competency-collection"
     ],
     "entry_points": [
       {
-        "id": "check-prompt-compliance",
-        "manifest": "skills/check-prompt-compliance/skill-manifest.json"
-      },
-      {
-        "id": "condense-olaf-framework",
-        "manifest": "skills/condense-olaf-framework/skill-manifest.json"
-      },
-      {
         "id": "convert-prompt-to-skill",
         "manifest": "skills/convert-prompt-to-skill/skill-manifest.json"
-      },
-      {
-        "id": "create-competency-package",
-        "manifest": "skills/create-competency-package/skill-manifest.json"
       },
       {
         "id": "create-prompt",
@@ -70,14 +53,6 @@
       {
         "id": "generate-step-by-step-tutorial",
         "manifest": "skills/generate-step-by-step-tutorial/skill-manifest.json"
-      },
-      {
-        "id": "generate-workflow",
-        "manifest": "skills/generate-workflow/skill-manifest.json"
-      },
-      {
-        "id": "import-prompts-to-competency",
-        "manifest": "skills/import-prompts-to-competency/skill-manifest.json"
       },
       {
         "id": "select-competency-collection",

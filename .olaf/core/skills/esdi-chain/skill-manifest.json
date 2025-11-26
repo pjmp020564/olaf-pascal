@@ -14,7 +14,7 @@
     ],
     "tags": ["meta-skill", "workflow", "development-lifecycle", "esdi", "chain"],
     "author": "OLAF Framework Core Team",
-    "status": "mainstream",
+    "status": "experimental",
     "exposure": "export",
     "protocol": "Propose-Confirm-Act",
     "aliases": ["esdi", "exploration specification design implementation"],

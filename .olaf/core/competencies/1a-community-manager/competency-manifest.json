@@ -21,7 +21,6 @@
     "share-my-prompts",
     "share-prompt-to-olaf",
     "share-skills-with-team",
-    "onboard-me",
     "find-expert-contact"
   ],
   "bom": {
@@ -29,7 +28,6 @@
       { "id": "share-my-prompts", "manifest": "skills/share-my-prompts/skill-manifest.json" },
       { "id": "share-prompt-to-olaf", "manifest": "skills/share-prompt-to-olaf/skill-manifest.json" },
       { "id": "share-skills-with-team", "manifest": "skills/share-skills-with-team/skill-manifest.json" },
-      { "id": "onboard-me", "manifest": "skills/onboard-me/skill-manifest.json" },
       { "id": "find-expert-contact", "manifest": "skills/find-expert-contact/skill-manifest.json" }
     ]
   }

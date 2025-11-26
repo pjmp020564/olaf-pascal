@@ -17,7 +17,7 @@
       "bootstrap",
       "esdi"
     ],
-    "status": "mainstream",
+    "status": "experimental",
     "exposure": "export",
     "protocol": "Propose-Act",
     "aliases": [
