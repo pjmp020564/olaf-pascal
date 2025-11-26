@@ -24,7 +24,8 @@
   "skills": [
     "assess-code-quality-principles",
     "bootstrap-functional-spec-from-code",
-    "onboard-me"
+    "onboard-me",
+    "create-practice-from-evidence"
   ],
   "bom": {
     "entry_points": [
@@ -39,6 +40,10 @@
       {
         "id": "onboard-me",
         "manifest": "skills/onboard-me/skill-manifest.json"
+      },
+      {
+        "id": "create-practice-from-evidence",
+        "manifest": "skills/create-practice-from-evidence/skill-manifest.json"
       }
     ]
   }
