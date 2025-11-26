@@ -35,9 +35,7 @@
       "check-todos-in-code",
       "assess-code-quality-principles",
       "detect-test-directives",
-      "review-diff",
-      "run-redocumentation",
-      "generate-jsdoc"
+      "review-diff"
     ],
     "entry_points": [
       { "id": "review-code", "manifest": "skills/review-code/skill-manifest.json" },
@@ -53,9 +51,7 @@
       { "id": "check-todos-in-code", "manifest": "skills/check-todos-in-code/skill-manifest.json" },
       { "id": "assess-code-quality-principles", "manifest": "skills/assess-code-quality-principles/skill-manifest.json" },
       { "id": "detect-test-directives", "manifest": "skills/detect-test-directives/skill-manifest.json" },
-      { "id": "review-diff", "manifest": "skills/review-diff/skill-manifest.json" },
-      { "id": "run-redocumentation", "manifest": "skills/run-redocumentation/skill-manifest.json" },
-      { "id": "generate-jsdoc", "manifest": "skills/generate-jsdoc/skill-manifest.json" }
+      { "id": "review-diff", "manifest": "skills/review-diff/skill-manifest.json" }
     ]
   }
 }
