@@ -55,8 +55,6 @@ To ensure a balance between safety and efficiency, our interaction model is gove
 - context_dir=[data_dir]context/, context_default=[context_dir]context-default.md
 - context_current=[context_dir]context-current.md
 - peoples_dir=[data_dir]peoples/, projects_dir=[data_dir]projects/
-- changelog_register=[projects_dir]changelog-register.md
-- changelog_register_archive=[projects_dir]changelog-register-archive.md
 - jobs_register=[projects_dir]jobs-register.md
 - product_dir=[data_dir]product/
 - functional_dir=[product_dir]functional/, technical_dir=[product_dir]technical/

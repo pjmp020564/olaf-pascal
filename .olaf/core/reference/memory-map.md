@@ -49,8 +49,6 @@ changes: "Updated memory map to match current .olaf structure: corrected data pa
   - **Context Current** [id:context_current] = `[id:context_dir]context-current.md`
 - **Peoples** [id:peoples_dir] = `[id:data_dir]peoples/`
 - **Projects** [id:projects_dir] = `[id:data_dir]projects/`
-  - **Changelog Register** [id:changelog_register] = `[id:projects_dir]changelog-register.md` 
-  - **Changelog Archive** [id:changelog_register_archive] = `[id:projects_dir]changelog-register-archive.md` 
   - **Jobs Register** [id:jobs_register] = `[id:projects_dir]jobs-register.md` 
 - **Product** [id:product_dir] = `[id:data_dir]product/`
   - **Functional Directory** [id:functional_dir] = `[id:product_dir]functional/`
