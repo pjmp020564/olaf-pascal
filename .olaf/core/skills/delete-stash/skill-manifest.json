@@ -17,7 +17,7 @@
                                   "cleanup"
                               ],
                      "author":  "OLAF Framework",
-                     "status":  "experimental",
+                     "status":  "deprecated",
                      "exposure":  "internal",
                      "protocol":  "Act",
                      "aliases":  [

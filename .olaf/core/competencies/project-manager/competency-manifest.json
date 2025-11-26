@@ -12,9 +12,9 @@
     "tags": ["project-manager", "project-tracking", "task-management", "coordination", "planning"],
     "author": "OLAF Framework",
     "status": "experimental",
-    "exposure": "internal",
+    "exposure": "export",
     "created": "2025-10-21",
-    "updated": "2025-11-19",
+    "updated": "2025-11-26",
     "maintenance": {
       "team": "project-manager",
       "primary_maintainer": "OLAF Framework Core Team",
@@ -33,11 +33,9 @@
       "create-decision-record",
       "create-job",
       "create-person-record",
-      "generate-professional-release-notes",
+      "find-expert-contact",
       "generate-tasklist",
-      "measure-ai-impact",
       "review-progress",
-      "store-conversation-record",
       "work-on-job"
     ],
     "entry_points": [
@@ -46,11 +44,9 @@
       { "id": "create-decision-record", "manifest": "skills/create-decision-record/skill-manifest.json" },
       { "id": "create-job", "manifest": "skills/create-job/skill-manifest.json" },
       { "id": "create-person-record", "manifest": "skills/create-person-record/skill-manifest.json" },
-      { "id": "generate-professional-release-notes", "manifest": "skills/generate-professional-release-notes/skill-manifest.json" },
+      { "id": "find-expert-contact", "manifest": "skills/find-expert-contact/skill-manifest.json" },
       { "id": "generate-tasklist", "manifest": "skills/generate-tasklist/skill-manifest.json" },
-      { "id": "measure-ai-impact", "manifest": "skills/measure-ai-impact/skill-manifest.json" },
       { "id": "review-progress", "manifest": "skills/review-progress/skill-manifest.json" },
-      { "id": "store-conversation-record", "manifest": "skills/store-conversation-record/skill-manifest.json" },
       { "id": "work-on-job", "manifest": "skills/work-on-job/skill-manifest.json" }
     ]
   }

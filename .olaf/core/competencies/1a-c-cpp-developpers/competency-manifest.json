@@ -22,11 +22,11 @@
       "primary_maintainer": "OLAF Framework Core Team"
     }
   },
-  "skills": [
-    "create-otf-variable",
-    "get-bms-expertise"
-  ],
   "bom": {
+    "skills": [
+      "create-otf-variable",
+      "get-bms-expertise"
+    ],
     "entry_points": [
       {
         "id": "create-otf-variable",

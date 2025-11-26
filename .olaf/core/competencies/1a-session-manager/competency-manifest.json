@@ -19,21 +19,15 @@
     "updated": "2025-11-26",
     "maintenance": { "team": "1a-session-manager", "primary_maintainer": "OLAF Framework Core Team" }
   },
-  "skills": [
-    "carry-on-session",
-    "carry-over-session",
-    "stash-restart-session",
-    "stash-work-session",
-    "delete-stash",
-    "switch-context"
-  ],
   "bom": {
+    "skills": [
+      "carry-on-session",
+      "carry-over-session",
+      "switch-context"
+    ],
     "entry_points": [
       { "id": "carry-on-session", "manifest": "skills/carry-on-session/skill-manifest.json" },
       { "id": "carry-over-session", "manifest": "skills/carry-over-session/skill-manifest.json" },
-      { "id": "stash-restart-session", "manifest": "skills/stash-restart-session/skill-manifest.json" },
-      { "id": "stash-work-session", "manifest": "skills/stash-work-session/skill-manifest.json" },
-      { "id": "delete-stash", "manifest": "skills/delete-stash/skill-manifest.json" },
       { "id": "switch-context", "manifest": "skills/switch-context/skill-manifest.json" }
     ]
   }

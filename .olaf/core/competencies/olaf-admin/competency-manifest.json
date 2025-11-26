@@ -23,28 +23,28 @@
       "primary_maintainer": "OLAF Framework Core Team"
     }
   },
-  "skills": [
-    "condense-olaf-framework",
-    "create-competency-package",
-    "create-skill",
-    "manage-competencies",
-    "merge-competency-pack-to-main",
-    "migrate-competency-to-skill",
-    "should-i-use-ai",
-    "validate-all-competency-packs",
-    "validate-olaf-artifacts",
-    "verify-competency-compliance",
-    "assist-me-as-prompt-engineer",
-    "convert-skill-to-chain",
-    "evaluate-prompt-for-adoption",
-    "generate-ai-agent-instructions",
-    "generate-validation-report",
-    "straf-skill-runner",
-    "test-create-skill",
-    "test-straf",
-    "validate-prompt-value"
-  ],
   "bom": {
+    "skills": [
+      "condense-olaf-framework",
+      "create-competency-package",
+      "create-skill",
+      "manage-competencies",
+      "merge-competency-pack-to-main",
+      "migrate-competency-to-skill",
+      "should-i-use-ai",
+      "validate-all-competency-packs",
+      "validate-olaf-artifacts",
+      "verify-competency-compliance",
+      "assist-me-as-prompt-engineer",
+      "convert-skill-to-chain",
+      "evaluate-prompt-for-adoption",
+      "generate-ai-agent-instructions",
+      "generate-validation-report",
+      "straf-skill-runner",
+      "test-create-skill",
+      "test-straf",
+      "validate-prompt-value"
+    ],
     "entry_points": [
       {
         "id": "condense-olaf-framework",

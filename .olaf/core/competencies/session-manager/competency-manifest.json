@@ -23,12 +23,12 @@
       "primary_maintainer": "OLAF Framework Core Team"
     }
   },
-  "skills": [
-    "carry-on-session",
-    "carry-over-session",
-    "switch-context"
-  ],
   "bom": {
+    "skills": [
+      "carry-on-session",
+      "carry-over-session",
+      "switch-context"
+    ],
     "entry_points": [
       {
         "id": "carry-on-session",

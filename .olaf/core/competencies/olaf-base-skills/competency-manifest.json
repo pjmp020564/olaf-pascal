@@ -38,7 +38,7 @@
       "carry-on-session",
       "carry-over-session",
       "challenge-me",
-      "convert-prompt",
+      "convert-prompt-to-skill",
       "create-decision-record",
       "create-job",
       "create-person-record",
@@ -73,8 +73,8 @@
         "manifest": "skills/challenge-me/skill-manifest.json"
       },
       {
-        "id": "convert-prompt",
-        "manifest": "skills/convert-prompt/skill-manifest.json"
+        "id": "convert-prompt-to-skill",
+        "manifest": "skills/convert-prompt-to-skill/skill-manifest.json"
       },
       {
         "id": "create-decision-record",

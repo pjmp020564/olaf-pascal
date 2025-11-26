@@ -22,20 +22,20 @@
       "primary_maintainer": "OLAF Framework Core Team"
     }
   },
-  "skills": [
-    "analyze-contributor-risk",
-    "analyze-function-complexity",
-    "assess-code-quality-principles",
-    "esdi-chain",
-    "generate-design",
-    "generate-implementation-plan",
-    "generate-external-docs",
-    "transform-raw-spec",
-    "bootstrap-functional-spec-from-code",
-    "onboard-me",
-    "create-practice-from-evidence"
-  ],
   "bom": {
+    "skills": [
+      "analyze-contributor-risk",
+      "analyze-function-complexity",
+      "assess-code-quality-principles",
+      "esdi-chain",
+      "generate-design",
+      "generate-implementation-plan",
+      "generate-external-docs",
+      "transform-raw-spec",
+      "bootstrap-functional-spec-from-code",
+      "onboard-me",
+      "create-practice-from-evidence"
+    ],
     "entry_points": [
       {
         "id": "analyze-contributor-risk",

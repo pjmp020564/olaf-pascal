@@ -35,7 +35,8 @@
       "check-todos-in-code",
       "assess-code-quality-principles",
       "review-diff",
-      "create-practice-from-evidence"
+      "create-practice-from-evidence",
+      "find-expert-contact"
     ],
     "entry_points": [
       { "id": "review-code", "manifest": "skills/review-code/skill-manifest.json" },
@@ -45,7 +46,8 @@
       { "id": "check-todos-in-code", "manifest": "skills/check-todos-in-code/skill-manifest.json" },
       { "id": "assess-code-quality-principles", "manifest": "skills/assess-code-quality-principles/skill-manifest.json" },
       { "id": "review-diff", "manifest": "skills/review-diff/skill-manifest.json" },
-      { "id": "create-practice-from-evidence", "manifest": "skills/create-practice-from-evidence/skill-manifest.json" }
+      { "id": "create-practice-from-evidence", "manifest": "skills/create-practice-from-evidence/skill-manifest.json" },
+      { "id": "find-expert-contact", "manifest": "skills/find-expert-contact/skill-manifest.json" }
     ]
   }
 }

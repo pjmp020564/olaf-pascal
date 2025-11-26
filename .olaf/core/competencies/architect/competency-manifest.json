@@ -21,13 +21,13 @@
       "primary_maintainer": "OLAF Framework Core Team"
     }
   },
-  "skills": [
-    "assess-code-quality-principles",
-    "bootstrap-functional-spec-from-code",
-    "onboard-me",
-    "create-practice-from-evidence"
-  ],
   "bom": {
+    "skills": [
+      "assess-code-quality-principles",
+      "bootstrap-functional-spec-from-code",
+      "onboard-me",
+      "create-practice-from-evidence"
+    ],
     "entry_points": [
       {
         "id": "assess-code-quality-principles",
