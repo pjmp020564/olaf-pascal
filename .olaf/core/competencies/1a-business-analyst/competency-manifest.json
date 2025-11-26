@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "id": "1a-business-analyst",
+    "name": "1A Business Analyst",
+    "shortDescription": "Amadeus-specific business analyst workflows (extend/improve specifications)",
+    "description": "Internal business analyst competency for Amadeus with focus on extending and improving specifications using organization-specific practices.",
+    "version": "1.0.0",
+    "objectives": [
+      "Enable internal workflows to extend specifications",
+      "Provide focused improvements to existing specs"
+    ],
+    "tags": ["business-analyst", "specification", "internal", "1a"],
+    "author": "OLAF Framework Core Team",
+    "status": "experimental",
+    "exposure": "internal",
+    "created": "2025-11-26",
+    "updated": "2025-11-26",
+    "maintenance": {
+      "team": "1a-business-analyst",
+      "primary_maintainer": "OLAF Framework Core Team"
+    }
+  },
+  "bom": {
+    "skills": [
+      "extend-specification",
+      "improve-spec"
+    ],
+    "entry_points": [
+      { "id": "extend-specification", "manifest": "skills/extend-specification/skill-manifest.json" },
+      { "id": "improve-spec", "manifest": "skills/improve-spec/skill-manifest.json" }
+    ]
+  }
+}
