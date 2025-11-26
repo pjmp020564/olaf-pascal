@@ -104,28 +104,28 @@ The skill generates reports with this structure:
 ### Python Files (.py)
 
 The skill automatically applies Python-specific standards from the central practices:
-- **Source**: `.olaf/data/practices/code-reviews/review-standard-python.md`
+- **Source**: `.olaf/data/practices/guidances/review/code-reviews/review-guidelines-python.md`
 - **Standards**: Type hints validation, PEP compliance checking, import organization
 - **Tools**: Docstring requirements, memory management patterns
 
 ### C++ Files (.cpp, .h, .hpp)
 
 For C++ files, it applies standards from:
-- **Source**: `.olaf/data/practices/code-reviews/review-standard-cplusplus.md`  
+- **Source**: `.olaf/data/practices/guidances/review/code-reviews/review-guidelines-cplusplus.md`  
 - **Standards**: Memory safety checks, modern C++ standards, smart pointer usage
 - **Tools**: Thread safety validation, performance considerations
 
 ### Java Files (.java)
 
 For Java files, it applies enterprise-grade standards:
-- **Source**: `.olaf/data/practices/code-reviews/review-standard-java.md`
+- **Source**: `.olaf/data/practices/guidances/review/code-reviews/review-guidelines-java.md`
 - **Standards**: Modern Java features, Spring framework patterns, exception handling
 - **Tools**: JVM performance, security practices, testing patterns
 
 ### Go Files (.go)
 
 For Go files, it applies Go-specific idioms and practices:
-- **Source**: `.olaf/data/practices/code-reviews/review-standard-go.md`
+- **Source**: `.olaf/data/practices/guidances/review/code-reviews/review-guidelines-go.md`
 - **Standards**: Go idioms, error handling, concurrency patterns
 - **Tools**: Goroutine management, channel usage, memory efficiency
 

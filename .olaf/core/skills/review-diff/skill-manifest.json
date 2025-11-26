@@ -64,25 +64,25 @@
     "references": [
       {
         "name": "python-review-standards",
-        "path": "[id:practices_dir]code-reviews/review-standard-python.md",
+        "path": "[id:practices_dir]guidances/review/code-reviews/review-guidelines-python.md",
         "type": "external",
         "description": "Python-specific code review standards and practices (shared)"
       },
       {
         "name": "cplusplus-review-standards", 
-        "path": "[id:practices_dir]code-reviews/review-standard-cplusplus.md",
+        "path": "[id:practices_dir]guidances/review/code-reviews/review-guidelines-cplusplus.md",
         "type": "external",
         "description": "C++ specific code review standards and practices (shared)"
       },
       {
         "name": "java-review-standards",
-        "path": "[id:practices_dir]code-reviews/review-standard-java.md", 
+        "path": "[id:practices_dir]guidances/review/code-reviews/review-guidelines-java.md", 
         "type": "external",
         "description": "Java-specific code review standards and practices (shared)"
       },
       {
         "name": "go-review-standards",
-        "path": "[id:practices_dir]code-reviews/review-standard-go.md",
+        "path": "[id:practices_dir]guidances/review/code-reviews/review-guidelines-go.md",
         "type": "external", 
         "description": "Go-specific code review standards and practices (shared)"
       }

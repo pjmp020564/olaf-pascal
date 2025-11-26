@@ -14,11 +14,11 @@ conditions: []
 - `context.language_categories`: List of detected languages
 **Required Files**: 
 - `helpers/review-diff-router.md`: Router helper for language-specific analysis
-- Language-specific standards:
-  - `[id:practices_dir]code-reviews/review-standard-python.md`
-  - `[id:practices_dir]code-reviews/review-standard-cplusplus.md`
-  - `[id:practices_dir]code-reviews/review-standard-java.md`
-  - `[id:practices_dir]code-reviews/review-standard-go.md`
+- Language-specific guidelines:
+  - `[id:practices_dir]guidances/code-reviews/review-guidelines-python.md`
+  - `[id:practices_dir]guidances/code-reviews/review-guidelines-cplusplus.md`
+  - `[id:practices_dir]guidances/code-reviews/review-guidelines-java.md`
+  - `[id:practices_dir]guidances/code-reviews/review-guidelines-go.md`
 **Required Tools**: None
 
 ## Task Instructions
@@ -35,22 +35,22 @@ conditions: []
    For each language category in `context.files_by_language`:
    
    **Python files**:
-   - Load: `[id:practices_dir]code-reviews/review-standard-python.md`
+   - Load: `[id:practices_dir]guidances/code-reviews/review-guidelines-python.md`
    - Apply Python-specific quality checks
    - Check: PEP 8, typing, docstrings, imports
    
    **C++ files**:
-   - Load: `[id:practices_dir]code-reviews/review-standard-cplusplus.md`
+   - Load: `[id:practices_dir]guidances/code-reviews/review-guidelines-cplusplus.md`
    - Apply C++ standards
    - Check: RAII, const correctness, memory management
    
    **Java files**:
-   - Load: `[id:practices_dir]code-reviews/review-standard-java.md`
+   - Load: `[id:practices_dir]guidances/code-reviews/review-guidelines-java.md`
    - Apply Java conventions
    - Check: Naming, encapsulation, exception handling
    
    **Go files**:
-   - Load: `[id:practices_dir]code-reviews/review-standard-go.md`
+   - Load: `[id:practices_dir]guidances/code-reviews/review-guidelines-go.md`
    - Apply Go standards
    - Check: gofmt, error handling, interfaces
    
