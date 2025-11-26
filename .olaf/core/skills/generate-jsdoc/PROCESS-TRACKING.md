@@ -9,7 +9,7 @@ When you invoke `generate-jsdoc`, a background process is spawned that runs inde
 ## Process Registry Location
 
 ```
-.olaf/core/work/straf-locks/jsdoc-generation-processes.json
+.olaf/work/straf-locks/jsdoc-generation-processes.json
 ```
 
 This file is created automatically in your workspace and contains information about all spawned JSDoc generation processes.

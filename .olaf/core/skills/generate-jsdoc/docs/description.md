@@ -13,7 +13,7 @@ The `generate-jsdoc` skill generates comprehensive inline JSDoc comments for Jav
 - **Spawn Mode**: Runs in background, allowing you to continue working
 - **Git Safety**: Creates git branch automatically (default) to protect against unwanted changes
 - **Two Modes**: In-place modification or copy-to-folder
-- **Process Tracking**: Monitor progress via `.olaf/core/work/straf-locks/jsdoc-generation-processes.json`
+- **Process Tracking**: Monitor progress via `.olaf/work/straf-locks/jsdoc-generation-processes.json`
 - **Resume Support**: Can resume interrupted operations
 
 ## Safety Features
@@ -103,7 +103,7 @@ tail -f .jsdoc-generation.log
 ```
 
 ### Process Registry
-Location: `.olaf/core/work/straf-locks/jsdoc-generation-processes.json`
+Location: `.olaf/work/straf-locks/jsdoc-generation-processes.json`
 
 Contains:
 - Process ID and name

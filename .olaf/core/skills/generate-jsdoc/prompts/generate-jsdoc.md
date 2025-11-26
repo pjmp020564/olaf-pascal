@@ -148,7 +148,7 @@ Process Details:
   - Process Name: {process_name}
   - Status: running
   - Log: {log_file}
-  - Registry: .olaf/core/work/straf-locks/jsdoc-generation-processes.json
+  - Registry: .olaf/work/straf-locks/jsdoc-generation-processes.json
 
 {if output_mode === "in-place"}
 ⚠️  SOURCE FILES WILL BE MODIFIED
@@ -189,7 +189,7 @@ Estimated time:
 Process tracking is automatically enabled. Each spawned process:
 - Receives a unique process ID (UUID)
 - Gets a descriptive name based on the repo folder (e.g., `jsdoc-gen-my-project`)
-- Is registered in: `.olaf/core/work/straf-locks/jsdoc-generation-processes.json`
+- Is registered in: `.olaf/work/straf-locks/jsdoc-generation-processes.json`
 - Logs detailed progress to: `{log_file}`
 
 **Check process status:**
@@ -355,7 +355,7 @@ User: "olaf generate jsdoc --no-branch"
 - `registry_file`: Path to process tracking JSON
 
 **Persistent**:
-- `.olaf/core/work/straf-locks/jsdoc-generation-processes.json`: Process registry
+- `.olaf/work/straf-locks/jsdoc-generation-processes.json`: Process registry
 - `{log_file}`: Process execution log
 
 ## Dependencies
