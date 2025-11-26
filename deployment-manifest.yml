@@ -3,86 +3,103 @@
 
 # Common components included in all installation bundles
 common:
-  # Core framework folders
+  # Core framework folders (new structure under .olaf/)
   directories:
-    - "olaf-core/"
-    - "olaf-data/"
-    - "docs/"
-  
-  # Root level files
-  # files:
-  #   - "README.md"
-  #   - "LICENSE"
-  
+    - ".olaf/core/"
+    - ".olaf/data/"
+    - ".olaf/docs/"
+    - ".olaf/tools/"
+
   # Patterns for files to include (glob patterns)
   include_patterns:
     - "*.md"
-    - "docs/**/*"
-    - "olaf-core/**/*"
-    - "olaf-data/**/*"
-  
+    - ".olaf/core/**/*"
+    - ".olaf/data/**/*"
+    - ".olaf/docs/**/*"
+    - ".olaf/tools/**/*"
+
   # Patterns for files to exclude from common bundle
   exclude_patterns:
     - ".git/**/*"
     - ".github/workflows/**/*"
     - ".github/actions/**/*"
     - ".windsurf/**/*"
+    - ".olaf/bundles/**/*"
+    - ".olaf/installs/**/*"
+    - ".olaf/work/**/*"
+    - ".olaf/your-data/**/*"
+    - ".olaf/your-repos/**/*"
+    - ".olaf/orphan-collector/**/*"
     - "node_modules/**/*"
     - "vscode-extension/**/*"
     - "*.log"
     - "*.tmp"
     - ".DS_Store"
 
-# Environment-specific components
-environments:
-  vscode:
-    name: "GitHub Copilot Bundle"
-    description: "Installation bundle for GitHub Copilot environment"
-    directories:
-      - ".github/"
-    files: []
-    include_patterns:
-      - ".github/**/*"
-    exclude_patterns:
-      - ".github/workflows/**/*"
-      - ".github/actions/**/*"
-    bundle_structure:
-      preserve_paths: true
-      root_folder: ""
+# Bundle types based on competency/skill filtering
+bundles:
+  oss-stable:
+    name: "OSS Stable Bundle"
+    description: "Production-ready public + kernel content (proven/mainstream skills only)"
+    filters:
+      competency_exposure:
+        - "export"
+        - "kernel"
+      skill_status:
+        - "proven"
+        - "mainstream"
 
-  windsurf:
-    name: "Windsurf Bundle"
-    description: "Installation bundle for Windsurf IDE environment"
-    directories:
-      - ".windsurf/"
-    files: []
-    include_patterns:
-      - ".windsurf/**/*"
-    exclude_patterns: []
-    bundle_structure:
-      preserve_paths: true
-      root_folder: ""
+  oss-next:
+    name: "OSS Next Bundle"
+    description: "All public + kernel content (all active development, no deprecated)"
+    filters:
+      competency_exposure:
+        - "export"
+        - "kernel"
+      skill_status:
+        - "experimental"
+        - "proven"
+        - "mainstream"
+
+  enterprise-stable:
+    name: "Enterprise Stable Bundle"
+    description: "All visibility levels with production-ready skills"
+    filters:
+      competency_exposure:
+        - "export"
+        - "internal"
+        - "kernel"
+      skill_status:
+        - "proven"
+        - "mainstream"
+
+  experimental:
+    name: "Experimental Bundle"
+    description: "Complete access to all active development"
+    filters:
+      competency_exposure:
+        - "export"
+        - "internal"
+        - "kernel"
+      skill_status:
+        - "experimental"
+        - "proven"
+        - "mainstream"
 
 # Bundle generation settings
 bundle_settings:
-  # Whether to include common components in each environment bundle
-  include_common_in_environment_bundles: true
-  
-  # Whether to create a separate common bundle
-  create_common_bundle: true
-  
   # Compression format
   compression: "zip"
-  
+
   # Bundle naming convention
   naming:
-    common_bundle: "common-{version}.zip"
-    environment_bundle: "{environment}-{version}.zip"
-    full_bundle: "{environment}-installation-bundle-{version}.zip"
+    # Bundle pattern for distribution (used in distribution-manifest.json)
+    bundle_pattern: "olaf-{bundle_type}.zip"
+    # Alternative for tar.gz (Linux/Mac)
+    bundle_pattern_tgz: "olaf-{bundle_type}.tar.gz"
 
 # Metadata
 metadata:
   manifest_version: "1.0"
   olaf_version_compatibility: ">=1.0.0"
-  last_updated: "2025-09-20"
-  description: "OLAF deployment manifest for automated bundle generation"
+  last_updated: "2025-11-26"
