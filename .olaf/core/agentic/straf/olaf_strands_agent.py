@@ -20,6 +20,14 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+
+# Import unified execution tracker
+try:
+    from common.execution_tracker import ExecutionTracker
+except ImportError:
+    # Fallback if common module not in path
+    sys.path.insert(0, str(Path(__file__).parent.parent / "common"))
+    from execution_tracker import ExecutionTracker
 from typing import Dict, Any, Optional
 import logging
 
@@ -572,8 +580,9 @@ class OLAFStrandsAgent:
                 os.environ['AWS_DEFAULT_REGION'] = self.config.aws_config['region']
                 
                 # Configure boto with longer timeouts for large file processing
+                # Increased to 25 minutes to handle long-running agent tasks like report generation
                 boto_config = Config(
-                    read_timeout=300,  # 5 minutes for reading large files
+                    read_timeout=1500,  # 25 minutes for long-running tasks
                     connect_timeout=60,
                     retries={'max_attempts': 3, 'mode': 'adaptive'}
                 )
@@ -621,8 +630,11 @@ class OLAFStrandsAgent:
             # Create a logging callback handler to capture what's being asked
             def logging_callback_handler(*args, **kwargs) -> str:
                 """Human-friendly callback handler showing tool usage with arguments"""
-                # Immediate progress feedback  
-                print("•", end="", flush=True)  # Always show activity
+                # Immediate progress feedback (avoid Unicode chars for spawned processes)
+                try:
+                    print(".", end="", flush=True)  # Simple dot instead of bullet for Windows compatibility
+                except OSError:
+                    pass  # Silently ignore console errors in spawned processes
                 
                 # Handle different callback signatures gracefully
                 message = args[0] if args else kwargs.get('message', 'Unknown confirmation request')
@@ -1116,17 +1128,29 @@ Execute directly using available tools."""
             self.logger.info(f"Executing prompt with Strands agent: {prompt_identifier}")
             
             # Create conversation log file for complete transparency
-            conversation_log = self.config.paths['straf_logs_dir'] / f"conversation-{getattr(self, 'timestamp', datetime.now().strftime('%Y%m%d-%H%M%S-%f')[:-3])}.md"
+            try:
+                conversation_log = self.config.paths['straf_logs_dir'] / f"conversation-{getattr(self, 'timestamp', datetime.now().strftime('%Y%m%d-%H%M%S-%f')[:-3])}.md"
+            except Exception as file_err:
+                self.logger.error(f"Failed to create conversation log path: {file_err}")
+                import traceback
+                self.logger.error(f"Traceback:\n{traceback.format_exc()}")
+                raise
             
             # Log the complete prompt being sent to the model
-            with open(conversation_log, 'w', encoding='utf-8') as f:
-                f.write(f"# STRAF Conversation Log\n\n")
-                f.write(f"**Timestamp:** {start_time.isoformat()}\n")
-                f.write(f"**Model:** {self.model_name}\n")
-                f.write(f"**Service:** {self.service_provider}\n")
-                f.write(f"**Prompt ID:** {prompt_identifier}\n\n")
-                f.write(f"## Full Prompt Sent to Model\n\n")
-                f.write(f"```\n{full_prompt}\n```\n\n")
+            try:
+                with open(conversation_log, 'w', encoding='utf-8') as f:
+                    f.write(f"# STRAF Conversation Log\n\n")
+                    f.write(f"**Timestamp:** {start_time.isoformat()}\n")
+                    f.write(f"**Model:** {self.model_name}\n")
+                    f.write(f"**Service:** {self.service_provider}\n")
+                    f.write(f"**Prompt ID:** {prompt_identifier}\n\n")
+                    f.write(f"## Full Prompt Sent to Model\n\n")
+                    f.write(f"```\n{full_prompt}\n```\n\n")
+            except Exception as write_err:
+                self.logger.error(f"Failed to write conversation log: {write_err}")
+                import traceback
+                self.logger.error(f"Traceback:\n{traceback.format_exc()}")
+                raise
             
             # Log model interaction details (hide sensitive info from user)
             self.logger.info("SENDING TO MODEL:")
@@ -1136,8 +1160,12 @@ Execute directly using available tools."""
             self.logger.info(f"   Max output tokens: {self.config.aws_config.get('max_tokens')}")
             
             # Show progress to user (avoid Unicode emojis for Windows compatibility)
-            print(f"Processing with {self.model_name}...")
-            print("Progress: ", end="", flush=True)
+            try:
+                print(f"Processing with {self.model_name}...")
+                print("Progress: ", end="", flush=True)
+            except Exception as console_err:
+                # Console output failed (common in spawned processes without console)
+                self.logger.warning(f"Console output failed (expected in spawned mode): {console_err}")
             
             try:
                 # Execute with Strands agent with simple error handling
@@ -1160,7 +1188,10 @@ Execute directly using available tools."""
                     except Exception as e:
                         error_msg = str(e)
                         retry_count += 1
+                        # Log full traceback for debugging
+                        import traceback
                         self.logger.error(f"Agent execution failed (attempt {retry_count}/{max_retries}): {error_msg}")
+                        self.logger.error(f"Full traceback:\n{traceback.format_exc()}")
                         
                         # Check for specific unrecoverable errors
                         if 'context' in error_msg.lower() and 'overflow' in error_msg.lower():
@@ -1404,6 +1435,9 @@ def main():
     
     args = parser.parse_args()
     
+    # Initialize tracker early (before try block so we can track failures)
+    tracker = None
+    
     try:
         show_banner()
         
@@ -1432,6 +1466,25 @@ def main():
         if args.timestamp:
             timestamp = _normalize_timestamp(args.timestamp)
         
+        # Determine execution type based on how we were invoked
+        # If timestamp was provided, we're likely spawned from direct_executor.py
+        # If no timestamp, we're being called directly
+        execution_type = "spawned" if args.timestamp else "direct"
+        
+        # Create execution tracker with lock file
+        prompt_name = Path(args.prompt).stem if args.prompt else "unknown"
+        tracker = ExecutionTracker(
+            execution_type=execution_type,
+            skill_or_command=prompt_name,
+            parameters={
+                "prompt": args.prompt,
+                "context": args.context,
+                "service_provider": args.service_provider,
+                "model_name": args.model_name
+            },
+            timestamp=timestamp
+        )
+        
         # Override context limits if provided via command line
         if args.max_tokens:
             os.environ['MAX_TOKENS'] = str(args.max_tokens)
@@ -1445,11 +1498,14 @@ def main():
         # Find project root
         project_root = Path(args.project_root).resolve()
         
-        # Look for olaf-core directory
-        if not (project_root / "olaf-core").exists():
+        # Look for .olaf directory (primary), olaf-core (legacy), or .olaf/core (alternative)
+        if not ((project_root / ".olaf").exists() or (project_root / "olaf-core").exists()):
             # Try parent directories
             for parent in project_root.parents:
-                if (parent / "olaf-core").exists():
+                if (parent / ".olaf").exists():
+                    project_root = parent
+                    break
+                elif (parent / "olaf-core").exists():
                     project_root = parent
                     break
                 elif (parent / "olaf" / "olaf-core").exists():
@@ -1503,6 +1559,10 @@ def main():
         
         # Save results
         output_files = save_results(results, args.output_location, timestamp, logger)
+        
+        # Mark execution as complete
+        if tracker:
+            tracker.mark_complete(results_file=output_files.get('results'))
         
         # Print comprehensive summary
         print(f"\n\033[92m=== STRAF Execution Summary ===\033[0m")
@@ -1598,6 +1658,10 @@ def main():
         logger.info(f"OLAF Strands Agent execution completed - {len(output_files)} infrastructure files, {len(demo_files)} outcome files")
         
     except Exception as e:
+        # Mark execution as failed
+        if tracker:
+            tracker.mark_failed(str(e))
+        
         print(f"Error during execution: {e}")
         if 'logger' in locals():
             logger.error(f"Execution failed: {e}")
@@ -1608,6 +1672,7 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         print("\n\n[INTERRUPTED] Execution stopped by user")
+        # Note: tracker.mark_failed() already called in main()'s except block
         sys.exit(130)  # Standard exit code for Ctrl+C
     except Exception as e:
         print(f"\n\n[FATAL ERROR] Unexpected crash: {e}")
