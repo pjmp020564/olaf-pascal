@@ -2,13 +2,15 @@
 """
 Strands CLI - A command-line interface demonstrating AWS Strands patterns
 
-This CLI showcases seven different AWS Strands patterns:
+This CLI showcases eight different AWS Strands patterns:
 1. 'analyze' - Multi-step workflow with subagents
 2. 'collaborate' - Multi-agent coordination with cross-agent communication
 3. 'multi-persona' - Multi-persona analysis of multi-repository solutions
 4. 'team-design' - Conversational multi-agent design with peer-to-peer dialogue
 5. 'jsdoc-gen' - Comprehensive JSDoc inline documentation generation
 6. 'doc-external' - External documentation (MkDocs) generation
+7. 'researcher' - Agent-driven research workflows
+8. 'refactor' - Iterative code maintainability improvement
 
 Requirements: 4.1, 4.2
 """
@@ -33,6 +35,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from strands_errors import ConfigurationError
 from strands_logging import setup_logging
 
+# Import workspace utilities
+from utils.workspace import get_workspace_work_dir
+
 logger = setup_logging()
 
 
@@ -43,7 +48,7 @@ class CLIConfig:
         'aws_profile': 'bedrock',
         'bedrock_region': 'us-east-1',
         'default_model': 'us.anthropic.claude-sonnet-4-5-20250929-v1:0',  # Claude Sonnet 4.5 inference profile
-        'memory_dir': '.strands_memory',
+        'memory_dir': None,  # Will be set dynamically using workspace utility
         'max_iterations': 10,
         'temperature': 0.7,
         'log_level': 'INFO'
@@ -64,6 +69,10 @@ class CLIConfig:
         # Try to load from default location
         elif os.path.exists('strands_cli_config.json'):
             self._load_from_file('strands_cli_config.json')
+        
+        # Set memory_dir using workspace utility if not configured
+        if self.config['memory_dir'] is None:
+            self.config['memory_dir'] = str(get_workspace_work_dir('staging/straf/memory'))
         
         # Ensure memory directory exists
         os.makedirs(self.config['memory_dir'], exist_ok=True)
@@ -435,6 +444,34 @@ For more information, see the README.md file.
             metavar='FILE'
         )
         
+        # 'refactor' command - Iterative code maintainability improvement
+        refactor_parser = subparsers.add_parser(
+            'refactor',
+            help='Iteratively improve code maintainability',
+            description='Parallel analysis + iterative test-driven refactoring with SRP enforcement'
+        )
+        refactor_parser.add_argument(
+            '--file',
+            type=str,
+            required=True,
+            help='Code file to refactor',
+            metavar='FILE'
+        )
+        refactor_parser.add_argument(
+            '--max-cycles',
+            type=int,
+            default=5,
+            help='Maximum refactoring cycles (default: 5)',
+            metavar='N'
+        )
+        refactor_parser.add_argument(
+            '--output-dir',
+            type=str,
+            default=None,
+            help='Output directory for refactor work (default: .olaf/work/refactor)',
+            metavar='DIR'
+        )
+        
         return parser
     
     def _load_config(self, args: argparse.Namespace) -> CLIConfig:
@@ -498,6 +535,9 @@ For more information, see the README.md file.
             elif args.command == 'researcher':
                 from commands.researcher_handler import handle_researcher
                 return handle_researcher(args, self.config)
+            elif args.command == 'refactor':
+                from commands.refactor_handler import handle_refactor
+                return handle_refactor(args, self.config)
             else:
                 logger.error(f"Unknown command: {args.command}")
                 return 1
