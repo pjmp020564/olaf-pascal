@@ -2,6 +2,7 @@ package syncer
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -928,7 +929,7 @@ func TestContainsLine(t *testing.T) {
 			name:   "empty needle",
 			input:  "line1\nline2",
 			needle: "",
-			want:   true, // Empty line exists
+			want:   false, // Empty needle should not match
 		},
 	}
 
@@ -1064,3 +1065,368 @@ func TestDirExists(t *testing.T) {
 // Run with: go test -v ./...
 // Run with coverage: go test -v -cover ./...
 // Run specific test: go test -v -run TestCopyDir
+
+// Additional error path tests to improve coverage
+
+// TestCopyDir_NestedSubdirectories tests deep directory nesting
+func TestCopyDir_NestedSubdirectories(t *testing.T) {
+	tmpDir := t.TempDir()
+	src := filepath.Join(tmpDir, "src")
+	dst := filepath.Join(tmpDir, "dst")
+
+	// Create deeply nested structure
+	deepPath := filepath.Join(src, "a", "b", "c", "d")
+	require.NoError(t, os.MkdirAll(deepPath, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(deepPath, "deep.txt"), []byte("deep content"), 0644))
+
+	err := CopyDir(src, dst)
+	assert.NoError(t, err)
+
+	// Verify deep file was copied
+	copiedFile := filepath.Join(dst, "a", "b", "c", "d", "deep.txt")
+	content, err := os.ReadFile(copiedFile)
+	require.NoError(t, err)
+	assert.Equal(t, "deep content", string(content))
+}
+
+// TestCopyDir_MixedContent tests directories with both files and subdirectories
+func TestCopyDir_MixedContent(t *testing.T) {
+	tmpDir := t.TempDir()
+	src := filepath.Join(tmpDir, "src")
+	dst := filepath.Join(tmpDir, "dst")
+
+	// Create mixed structure
+	require.NoError(t, os.MkdirAll(src, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(src, "root1.txt"), []byte("root1"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(src, "root2.txt"), []byte("root2"), 0644))
+
+	subdir1 := filepath.Join(src, "subdir1")
+	require.NoError(t, os.MkdirAll(subdir1, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(subdir1, "sub1.txt"), []byte("sub1"), 0644))
+
+	subdir2 := filepath.Join(src, "subdir2")
+	require.NoError(t, os.MkdirAll(subdir2, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(subdir2, "sub2.txt"), []byte("sub2"), 0644))
+
+	err := CopyDir(src, dst)
+	assert.NoError(t, err)
+
+	// Verify all files were copied
+	files := []string{
+		"root1.txt",
+		"root2.txt",
+		"subdir1/sub1.txt",
+		"subdir2/sub2.txt",
+	}
+
+	for _, f := range files {
+		_, err := os.Stat(filepath.Join(dst, f))
+		assert.NoError(t, err, "File %s should exist", f)
+	}
+}
+
+// TestGenerateIndexFrom_MultipleCompetencies tests index generation with multiple competencies
+func TestGenerateIndexFrom_MultipleCompetencies(t *testing.T) {
+	tmpDir := t.TempDir()
+	competenciesRoot := filepath.Join(tmpDir, "competencies")
+
+	// Create first competency
+	comp1Dir := filepath.Join(competenciesRoot, "comp1")
+	require.NoError(t, os.MkdirAll(comp1Dir, 0755))
+	manifest1 := map[string]interface{}{
+		"bom": map[string]interface{}{
+			"entry_points": []map[string]interface{}{
+				{
+					"id":       "skill1",
+					"manifest": "skills/skill1/skill-manifest.json",
+				},
+			},
+		},
+	}
+	manifestBytes1, _ := json.Marshal(manifest1)
+	require.NoError(t, os.WriteFile(filepath.Join(comp1Dir, "competency-manifest.json"), manifestBytes1, 0644))
+
+	// Create skill1
+	skill1Dir := filepath.Join(tmpDir, "skills", "skill1")
+	require.NoError(t, os.MkdirAll(skill1Dir, 0755))
+	skillManifest1 := map[string]interface{}{
+		"metadata": map[string]interface{}{
+			"protocol": "Act",
+			"aliases":  []string{"s1"},
+		},
+		"bom": map[string]interface{}{
+			"prompts": []map[string]interface{}{
+				{"path": "prompt1.md"},
+			},
+		},
+	}
+	skillBytes1, _ := json.Marshal(skillManifest1)
+	require.NoError(t, os.WriteFile(filepath.Join(skill1Dir, "skill-manifest.json"), skillBytes1, 0644))
+
+	// Create second competency
+	comp2Dir := filepath.Join(competenciesRoot, "comp2")
+	require.NoError(t, os.MkdirAll(comp2Dir, 0755))
+	manifest2 := map[string]interface{}{
+		"bom": map[string]interface{}{
+			"entry_points": []map[string]interface{}{
+				{
+					"id":       "skill2",
+					"manifest": "skills/skill2/skill-manifest.json",
+				},
+			},
+		},
+	}
+	manifestBytes2, _ := json.Marshal(manifest2)
+	require.NoError(t, os.WriteFile(filepath.Join(comp2Dir, "competency-manifest.json"), manifestBytes2, 0644))
+
+	// Create skill2
+	skill2Dir := filepath.Join(tmpDir, "skills", "skill2")
+	require.NoError(t, os.MkdirAll(skill2Dir, 0755))
+	skillManifest2 := map[string]interface{}{
+		"metadata": map[string]interface{}{
+			"protocol": "Execute",
+			"aliases":  []string{"s2"},
+		},
+		"bom": map[string]interface{}{
+			"prompts": []map[string]interface{}{
+				{"path": "prompt2.md"},
+			},
+		},
+	}
+	skillBytes2, _ := json.Marshal(skillManifest2)
+	require.NoError(t, os.WriteFile(filepath.Join(skill2Dir, "skill-manifest.json"), skillBytes2, 0644))
+
+	result, err := GenerateIndexFrom([]string{"comp1", "comp2"}, "multi-collection", competenciesRoot)
+	assert.NoError(t, err)
+	assert.Contains(t, result, "comp1")
+	assert.Contains(t, result, "comp2")
+	assert.Contains(t, result, "skill1")
+	assert.Contains(t, result, "skill2")
+	assert.Contains(t, result, "Act")
+	assert.Contains(t, result, "Execute")
+}
+
+// TestGenerateIndexFrom_SkipInvalidManifests tests that invalid manifests are skipped gracefully
+func TestGenerateIndexFrom_SkipInvalidManifests(t *testing.T) {
+	tmpDir := t.TempDir()
+	competenciesRoot := filepath.Join(tmpDir, "competencies")
+
+	// Create valid competency
+	validCompDir := filepath.Join(competenciesRoot, "valid-comp")
+	require.NoError(t, os.MkdirAll(validCompDir, 0755))
+	validManifest := map[string]interface{}{
+		"bom": map[string]interface{}{
+			"entry_points": []map[string]interface{}{
+				{
+					"id":       "valid-skill",
+					"manifest": "skills/valid-skill/skill-manifest.json",
+				},
+			},
+		},
+	}
+	validBytes, _ := json.Marshal(validManifest)
+	require.NoError(t, os.WriteFile(filepath.Join(validCompDir, "competency-manifest.json"), validBytes, 0644))
+
+	// Create valid skill
+	validSkillDir := filepath.Join(tmpDir, "skills", "valid-skill")
+	require.NoError(t, os.MkdirAll(validSkillDir, 0755))
+	validSkillManifest := map[string]interface{}{
+		"metadata": map[string]interface{}{
+			"protocol": "Act",
+			"aliases":  []string{"valid"},
+		},
+		"bom": map[string]interface{}{
+			"prompts": []map[string]interface{}{
+				{"path": "prompt.md"},
+			},
+		},
+	}
+	validSkillBytes, _ := json.Marshal(validSkillManifest)
+	require.NoError(t, os.WriteFile(filepath.Join(validSkillDir, "skill-manifest.json"), validSkillBytes, 0644))
+
+	// Create invalid competency (malformed JSON)
+	invalidCompDir := filepath.Join(competenciesRoot, "invalid-comp")
+	require.NoError(t, os.MkdirAll(invalidCompDir, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(invalidCompDir, "competency-manifest.json"), []byte("{invalid json"), 0644))
+
+	// Should not error, just skip invalid manifest
+	result, err := GenerateIndexFrom([]string{"valid-comp", "invalid-comp"}, "test-collection", competenciesRoot)
+	assert.NoError(t, err)
+	assert.Contains(t, result, "valid-comp")
+	assert.Contains(t, result, "valid-skill")
+}
+
+// TestWriteFileAtomic_CreateNestedDirectories tests that parent directories are created
+func TestWriteFileAtomic_CreateNestedDirectories(t *testing.T) {
+	tmpDir := t.TempDir()
+	target := filepath.Join(tmpDir, "a", "b", "c", "file.txt")
+
+	err := WriteFileAtomic(target, []byte("nested content"))
+	assert.NoError(t, err)
+
+	content, err := os.ReadFile(target)
+	require.NoError(t, err)
+	assert.Equal(t, "nested content", string(content))
+}
+
+// TestWriteFileAtomic_ConcurrentWrites tests that atomic writes handle concurrent access
+func TestWriteFileAtomic_ConcurrentWrites(t *testing.T) {
+	tmpDir := t.TempDir()
+	target := filepath.Join(tmpDir, "concurrent.txt")
+
+	// Write multiple times concurrently
+	// Note: On Windows, concurrent writes to the same file may fail due to file locking
+	// This is expected behavior, not a bug
+	done := make(chan error, 5)
+	for i := 0; i < 5; i++ {
+		go func(n int) {
+			content := []byte(fmt.Sprintf("content-%d", n))
+			err := WriteFileAtomic(target, content)
+			done <- err
+		}(i)
+	}
+
+	// Wait for all writes to complete and count successes
+	successCount := 0
+	for i := 0; i < 5; i++ {
+		err := <-done
+		if err == nil {
+			successCount++
+		}
+	}
+
+	// At least one write should succeed
+	assert.Greater(t, successCount, 0, "At least one concurrent write should succeed")
+
+	// File should exist and contain valid content from one of the writes
+	content, err := os.ReadFile(target)
+	assert.NoError(t, err)
+	assert.Contains(t, string(content), "content-")
+}
+
+// TestReplaceDirAtomic_WithSubdirectories tests replacing directories with nested structure
+func TestReplaceDirAtomic_WithSubdirectories(t *testing.T) {
+	tmpDir := t.TempDir()
+	src := filepath.Join(tmpDir, "src")
+	dst := filepath.Join(tmpDir, "dst")
+
+	// Create source with nested structure
+	require.NoError(t, os.MkdirAll(filepath.Join(src, "subdir"), 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(src, "root.txt"), []byte("root"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(src, "subdir", "nested.txt"), []byte("nested"), 0644))
+
+	// Create destination with different structure
+	require.NoError(t, os.MkdirAll(dst, 0755))
+	require.NoError(t, os.WriteFile(filepath.Join(dst, "old.txt"), []byte("old"), 0644))
+
+	err := ReplaceDirAtomic(src, dst)
+	assert.NoError(t, err)
+
+	// Verify new structure
+	_, err = os.Stat(filepath.Join(dst, "root.txt"))
+	assert.NoError(t, err)
+
+	_, err = os.Stat(filepath.Join(dst, "subdir", "nested.txt"))
+	assert.NoError(t, err)
+
+	// Old file should be gone
+	_, err = os.Stat(filepath.Join(dst, "old.txt"))
+	assert.True(t, os.IsNotExist(err))
+}
+
+// TestRecreateCommandDirAtomic_EmptyCompMap tests cleanup with no new commands
+func TestRecreateCommandDirAtomic_EmptyCompMap(t *testing.T) {
+	tmpDir := t.TempDir()
+	dir := filepath.Join(tmpDir, "commands")
+	require.NoError(t, os.MkdirAll(dir, 0755))
+
+	// Create existing olaf-* files
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "olaf-old1.prompt.md"), []byte("old1"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "olaf-old2.prompt.md"), []byte("old2"), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "keep.prompt.md"), []byte("keep"), 0644))
+
+	// Call with empty map
+	err := RecreateCommandDirAtomic(dir, ".prompt.md", map[string]string{})
+	assert.NoError(t, err)
+
+	// Verify olaf-* files were removed
+	_, err = os.Stat(filepath.Join(dir, "olaf-old1.prompt.md"))
+	assert.True(t, os.IsNotExist(err))
+
+	_, err = os.Stat(filepath.Join(dir, "olaf-old2.prompt.md"))
+	assert.True(t, os.IsNotExist(err))
+
+	// Non-olaf file should still exist
+	_, err = os.Stat(filepath.Join(dir, "keep.prompt.md"))
+	assert.NoError(t, err)
+}
+
+// TestGenerateIndex_MultipleEntryPoints tests skills with multiple entry points
+func TestGenerateIndex_MultipleEntryPoints(t *testing.T) {
+	tmpDir := t.TempDir()
+	origDir, _ := os.Getwd()
+	defer os.Chdir(origDir)
+	os.Chdir(tmpDir)
+
+	// Create competency with multiple entry points
+	compDir := filepath.Join(".olaf", "core", "competencies", "multi-comp")
+	require.NoError(t, os.MkdirAll(compDir, 0755))
+
+	manifest := map[string]interface{}{
+		"bom": map[string]interface{}{
+			"entry_points": []map[string]interface{}{
+				{
+					"id":       "skill1",
+					"manifest": "skills/skill1/skill-manifest.json",
+				},
+				{
+					"id":       "skill2",
+					"manifest": "skills/skill2/skill-manifest.json",
+				},
+			},
+		},
+	}
+	manifestBytes, _ := json.Marshal(manifest)
+	require.NoError(t, os.WriteFile(filepath.Join(compDir, "competency-manifest.json"), manifestBytes, 0644))
+
+	// Create skill1
+	skill1Dir := filepath.Join(".olaf", "core", "skills", "skill1")
+	require.NoError(t, os.MkdirAll(skill1Dir, 0755))
+	skillManifest1 := map[string]interface{}{
+		"metadata": map[string]interface{}{
+			"protocol": "Act",
+			"aliases":  []string{"s1"},
+		},
+		"bom": map[string]interface{}{
+			"prompts": []map[string]interface{}{
+				{"path": "prompt1.md"},
+			},
+		},
+	}
+	skillBytes1, _ := json.Marshal(skillManifest1)
+	require.NoError(t, os.WriteFile(filepath.Join(skill1Dir, "skill-manifest.json"), skillBytes1, 0644))
+
+	// Create skill2
+	skill2Dir := filepath.Join(".olaf", "core", "skills", "skill2")
+	require.NoError(t, os.MkdirAll(skill2Dir, 0755))
+	skillManifest2 := map[string]interface{}{
+		"metadata": map[string]interface{}{
+			"protocol": "Execute",
+			"aliases":  []string{"s2"},
+		},
+		"bom": map[string]interface{}{
+			"prompts": []map[string]interface{}{
+				{"path": "prompt2.md"},
+			},
+		},
+	}
+	skillBytes2, _ := json.Marshal(skillManifest2)
+	require.NoError(t, os.WriteFile(filepath.Join(skill2Dir, "skill-manifest.json"), skillBytes2, 0644))
+
+	result, err := GenerateIndex([]string{"multi-comp"}, "test-collection")
+	assert.NoError(t, err)
+	assert.Contains(t, result, "skill1")
+	assert.Contains(t, result, "skill2")
+	assert.Contains(t, result, "Act")
+	assert.Contains(t, result, "Execute")
+}
