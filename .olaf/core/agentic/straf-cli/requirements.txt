@@ -5,7 +5,12 @@ boto3>=1.34.0
 # YAML parsing (for docker-compose and config files)
 pyyaml>=6.0
 
+# Web fetching and parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
 # All other dependencies are Python standard library:
 # - argparse, sys, json, os, pathlib, typing
 # - time, re, subprocess, datetime
 # - concurrent.futures, collections
+# - urllib.parse, logging, dataclasses

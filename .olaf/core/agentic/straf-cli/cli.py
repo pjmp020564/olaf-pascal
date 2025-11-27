@@ -20,8 +20,15 @@ import os
 from pathlib import Path
 from typing import Dict, Any, Optional
 
+# Import unified execution tracker
+try:
+    sys.path.insert(0, str(Path(__file__).parent.parent / "common"))
+    from execution_tracker import ExecutionTracker
+except ImportError as e:
+    print(f"Warning: Could not import ExecutionTracker: {e}", file=sys.stderr)
+    ExecutionTracker = None
+
 # Import error handling utilities
-import sys
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from strands_errors import ConfigurationError
 from strands_logging import setup_logging
@@ -350,6 +357,84 @@ For more information, see the README.md file.
             help='Replace all existing documentation files (default: skip existing files)'
         )
         
+        # 'web-research' command - Autonomous web research with Strands agents
+        web_research_parser = subparsers.add_parser(
+            'web-research',
+            help='Conduct autonomous web research on a topic',
+            description='Web research using Strands agents with content fetching and analysis'
+        )
+        web_research_parser.add_argument(
+            '--subject',
+            type=str,
+            required=True,
+            help='Research subject/topic',
+            metavar='TEXT'
+        )
+        web_research_parser.add_argument(
+            '--urls',
+            type=str,
+            action='append',
+            required=True,
+            help='URLs to research (can specify multiple times)',
+            metavar='URL'
+        )
+        web_research_parser.add_argument(
+            '--output',
+            type=str,
+            default='web_research_report.md',
+            help='Output file for research report (default: web_research_report.md)',
+            metavar='FILE'
+        )
+        web_research_parser.add_argument(
+            '--max-links',
+            type=int,
+            default=5,
+            help='Maximum related links to extract per page (default: 5)',
+            metavar='N'
+        )
+        
+        # 'researcher' command - Real agent-driven research workflows
+        researcher_parser = subparsers.add_parser(
+            'researcher',
+            help='Agent-driven research with quick or deep modes',
+            description='Execute research workflows: --quick for fast summarization, --deep for comprehensive analysis'
+        )
+        researcher_parser.add_argument(
+            '--topic',
+            type=str,
+            required=True,
+            help='Research topic or question',
+            metavar='TEXT'
+        )
+        researcher_parser.add_argument(
+            '--quick',
+            action='store_true',
+            help='Quick mode: understand demand → search URLs → fetch → summarize'
+        )
+        researcher_parser.add_argument(
+            '--deep',
+            action='store_true',
+            help='Deep mode: understand → plan → parallelize chapters → polish → publish (default)'
+        )
+        researcher_parser.add_argument(
+            '--scope',
+            type=str,
+            help='Research scope boundaries',
+            metavar='TEXT'
+        )
+        researcher_parser.add_argument(
+            '--outcomes',
+            type=str,
+            help='Expected deliverables and target audience',
+            metavar='TEXT'
+        )
+        researcher_parser.add_argument(
+            '--output',
+            type=str,
+            help='Output file for research results (optional)',
+            metavar='FILE'
+        )
+        
         return parser
     
     def _load_config(self, args: argparse.Namespace) -> CLIConfig:
@@ -407,6 +492,12 @@ For more information, see the README.md file.
             elif args.command == 'doc-external':
                 from commands.doc_external_handler import handle_doc_external
                 return handle_doc_external(args, self.config)
+            elif args.command == 'web-research':
+                from commands.web_research_handler import handle_web_research
+                return handle_web_research(args, self.config)
+            elif args.command == 'researcher':
+                from commands.researcher_handler import handle_researcher
+                return handle_researcher(args, self.config)
             else:
                 logger.error(f"Unknown command: {args.command}")
                 return 1
@@ -429,9 +520,23 @@ For more information, see the README.md file.
         Returns:
             Exit code (0 for success, non-zero for error)
         """
+        tracker = None
+        
         try:
             # Parse arguments
             args = self.parser.parse_args(argv)
+            
+            # Create execution tracker
+            if ExecutionTracker:
+                try:
+                    tracker = ExecutionTracker(
+                        execution_type="straf-cli",
+                        skill_or_command=args.command,
+                        parameters=vars(args)
+                    )
+                    logger.info(f"Execution tracking enabled: {tracker.lock_file}")
+                except Exception as e:
+                    logger.warning(f"Could not create tracker: {e}")
             
             # Load configuration
             self.config = self._load_config(args)
@@ -445,15 +550,30 @@ For more information, see the README.md file.
             logger.debug(f"Arguments: {args}")
             
             # Route to command handler
-            return self._route_command(args)
+            exit_code = self._route_command(args)
+            
+            # Mark execution as complete or failed
+            if tracker:
+                if exit_code == 0:
+                    tracker.mark_complete()
+                else:
+                    tracker.mark_failed(f"Exit code: {exit_code}")
+            
+            return exit_code
             
         except ConfigurationError as e:
+            if tracker:
+                tracker.mark_failed(f"Configuration error: {e}")
             logger.error(f"Configuration error: {e}")
             return 1
         except KeyboardInterrupt:
+            if tracker:
+                tracker.mark_failed("Cancelled by user")
             logger.info("\nOperation cancelled by user")
             return 130
         except Exception as e:
+            if tracker:
+                tracker.mark_failed(str(e))
             logger.error(f"Unexpected error: {e}", exc_info=True)
             return 1
 

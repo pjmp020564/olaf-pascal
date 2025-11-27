@@ -18,13 +18,21 @@ from threading import Lock
 class TokenTracker:
     """Thread-safe token usage tracker"""
     
-    # Pricing per 1M tokens (in USD)
+    # Pricing per 1M tokens (in USD) - Updated November 2025
     PRICING = {
         'us.anthropic.claude-sonnet-4-20250514-v1:0': {
             'input': 3.00,
             'output': 15.00
         },
+        'us.anthropic.claude-sonnet-4-5-20250929-v1:0': {
+            'input': 3.00,
+            'output': 15.00
+        },
         'anthropic.claude-sonnet-4-20250514-v1:0': {
+            'input': 3.00,
+            'output': 15.00
+        },
+        'anthropic.claude-sonnet-4-5-20250929-v1:0': {
             'input': 3.00,
             'output': 15.00
         },
@@ -142,6 +150,33 @@ class TokenTracker:
             f"Total Tokens:   {summary['total_tokens']:,}",
             f"Estimated Cost: ${summary['estimated_cost_usd']:.4f} USD",
             "=" * 80
+        ]
+        
+        return "\n".join(lines)
+    
+    def format_concise_summary(self) -> str:
+        """
+        Format concise usage summary for report footer
+        
+        Returns:
+            Concise formatted summary
+        """
+        summary = self.get_summary()
+        
+        # Extract model name (short version)
+        model_short = summary['model'].split('.')[-1] if summary['model'] else 'unknown'
+        
+        lines = [
+            "---",
+            "",
+            "## API Usage",
+            "",
+            f"**Service:** AWS Bedrock  ",
+            f"**Model:** {summary['model']}  ",
+            f"**Tokens:** {summary['input_tokens']:,} in / {summary['output_tokens']:,} out ({summary['total_tokens']:,} total)  ",
+            f"**Cost:** ${summary['estimated_cost_usd']:.4f} USD  ",
+            "",
+            "_Pricing: $3.00 per 1M input tokens, $15.00 per 1M output tokens_"
         ]
         
         return "\n".join(lines)
