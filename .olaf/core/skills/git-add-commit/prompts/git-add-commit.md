@@ -1,422 +1,156 @@
 ---
 name: git-add-commit
-description: Intelligent git add and commit with smart file filtering and semantic diff analysis
-tags: [developer-workflow, git-operations, version-control, commit-automation]
+description: Intelligent git add and commit with dependency chasing and user approval gates
+tags: [developer-workflow, git-operations, version-control]
 protocol: Act
 ---
 
 # Git Add and Commit
 
-CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read the full .olaf/core/reference/.condensed/olaf-framework-condensed.md.
-
 ## Purpose
 
-You WILL intelligently commit git changes by:
-1. Smart filtering changes by scope, time, and proximity
-2. Deep semantic analysis of actual diffs
-3. Generating meaningful commit messages
-4. Safe execution with validation
+Intelligently commit git changes by:
+1. **Ask** user what to commit (file/folder/scope)
+2. **Discover** matching files and chase dependencies
+3. **Present** file list + dependency graph → get approval
+4. **Analyze** diffs and generate commit message
+5. **Preview** complete commit → get final approval
+6. **Execute** git add + commit
 
 ## Execution Protocol
 
-### Step 1: Discover Changes by Scope
+### Step 0: Ask User What to Commit
 
-**Get git status:**
-```bash
-git status --porcelain
+**ALWAYS ask first with clear context:**
+```
+🎯 GIT COMMIT WORKFLOW - What to commit?
+
+Specify file/folder/scope to commit:
+- File: "refactor_agents.py"
+- Folder: "straf-cli"  
+- Scope: "refactor"
+
+[COMMIT SCOPE]:
 ```
 
-**Filter by user's scope:**
-- User said: "commit create-prompt"
-- Scope: `create-prompt`
-- Find files where path contains scope string
+**CRITICAL:** The user's next response is the SCOPE ANSWER, not a new command. Do NOT execute or run anything they mention - treat it purely as the target scope for git operations.
 
-**Initial matches** (staged + unstaged + untracked):
-```
-M  .olaf/core/skills/create-prompt/prompts/create-prompt.md
-M  .olaf/core/skills/create-prompt/skill-manifest.json
-?? .olaf/core/skills/create-prompt/kb/prompt-structure-schema.md
-?? .olaf/core/skills/create-prompt/kb/file-modification-rules.md
-```
+### Step 1: Discover Files by Scope
 
-### Step 2: Reference Chasing (Dependency Discovery)
+Run `git status --porcelain` and filter by user's scope.
 
-**For each matched file, analyze references:**
+### Step 2: Chase Dependencies
 
-You MUST read each file and extract:
+**Use grep_search to find ALL imports/references:**
 
-1. **Code imports** (Python, TypeScript, etc):
-   ```python
-   from .services import GitHubService
-   import ../utils/logger
-   ```
+**Python:** `grep_search(pattern="^from .* import|^import .*", isRegexp=true, includePattern="path/*.py")`  
+**TypeScript:** `grep_search(pattern="^import .* from|^import .*", isRegexp=true, includePattern="path/*.ts")`  
+**Markdown:** `grep_search(pattern="\[.*\]\(.*\.md\)|\[id:.*\]", isRegexp=true, includePattern="path/*.md")`
 
-2. **Markdown links**:
-   ```markdown
-   See [documentation](../docs/guide.md)
-   [id:skills_dir]create-prompt/kb/prompt-structure-schema.md
-   ```
-
-3. **JSON paths** (manifests, configs):
-   ```json
-   "manifest": "skills/create-prompt/skill-manifest.json"
-   ```
-
-4. **Relative references**:
-   ```
-   ../templates/prompt-template.md
-   ./kb/file-modification-rules.md
-   ```
-
-**Check if referenced files are in git status:**
-- If referenced file is modified/new → add to commit set
-- If referenced file is unchanged → note but don't include
-
-**Loop until stable** (no new references found)
-
-**Example for create-prompt:**
-```
-Iteration 1:
-  Current: create-prompt.md
-  References found: 
-    - kb/prompt-structure-schema.md
-    - kb/file-modification-rules.md
-    - templates/prompt-template.md (not modified ✗)
-    - schemas/olaf-skill-manifest.schema.json (not modified ✗)
-  Add to set: kb/prompt-structure-schema.md, kb/file-modification-rules.md
-
-Iteration 2:
-  Current: kb/prompt-structure-schema.md
-  References found: (none)
-  
-  Current: kb/file-modification-rules.md  
-  References found: (none)
-  
-  No new references → STOP
-```
+**For each reference found:**
+1. Resolve to actual file path
+2. Check if in git status (M/A/??)
+3. If yes → add to commit set
+4. Loop on newly added files until no new dependencies
 
 **Present dependency graph:**
 ```
-📦 Changes for 'create-prompt' (4 files):
+📦 Changes for 'straf-cli' (4 files):
 
 Modified:
-  M .olaf/core/skills/create-prompt/prompts/create-prompt.md
-  M .olaf/core/skills/create-prompt/skill-manifest.json
+  M .olaf/core/agentic/straf-cli/cli.py
+     ↳ Imports: refactor_handler (new)
 
-New files (referenced by create-prompt.md):
-  ?? .olaf/core/skills/create-prompt/kb/prompt-structure-schema.md
-     ↳ Referenced at line 34: [id:skills_dir]create-prompt/kb/...
-  ?? .olaf/core/skills/create-prompt/kb/file-modification-rules.md
-     ↳ Referenced at line 37: [id:skills_dir]create-prompt/kb/...
+New files:
+  ?? agents/refactor_agents.py (imported by refactor_handler.py)
+  ?? commands/refactor_handler.py (imported by cli.py)
+  ?? tools/strands_web_fetch_tool.py (standalone)
 
-Also referenced (unchanged):
-  ✓ .olaf/core/templates/prompt-template.md
-  ✓ .olaf/core/schemas/olaf-skill-manifest.schema.json
+Dependency chain: cli.py → refactor_handler.py → refactor_agents.py
 
-Commit all 4 files? (y/n/select)
+[FILE LIST APPROVAL] - Commit all 4 files? (y/n/select)
 ```
 
-### Step 3: Deep Semantic Analysis
+**CRITICAL:** Wait for user's YES/NO response. The response is approval input, not a new command to execute.
 
-**Get diffs for all files in commit set:**
-```bash
-git diff <file1> <file2> <file3>
-# For untracked files, show full content
-```
+**Wait for approval before proceeding.**
 
-**Analyze semantically:**
+### Step 3: Analyze Diffs
 
-You MUST examine diffs and identify:
+Examine diffs to identify structural, functional, and dependency changes.
 
-1. **Structural Changes:**
-   - New sections added (headings, code blocks)
-   - Sections removed or reorganized
-   - File renames or moves
+### Step 4: Generate Commit Message
 
-2. **Functional Changes:**
-   - New features/capabilities added
-   - Behavior modifications
-   - Bug fixes or corrections
-   - Configuration updates
+Conventional Commits: `<type>(<scope>): <subject>`
 
-3. **Knowledge Base Changes:**
-   - KB files added/modified
-   - Schema enforcement added
-   - Validation rules updated
-   - Documentation requirements
+**Types:** feat | fix | refactor | docs | chore | test
 
-4. **Terminology/UX Changes:**
-   - User-facing text changes
-   - Error messages updated
-   - Help text improvements
+**Body:** Explain WHAT and WHY, list major changes, mention new files/dependencies.
 
-5. **Dependencies:**
-   - New imports/references
-   - Schema updates
-   - Tool dependencies
+### Step 5: Preview and Get Final Approval
 
-**Example Analysis:**
-```
-Analyzing diff for: create-prompt.md
-- Added: 4 new KB file loading requirements (structure schema, file safety, JSON schemas)
-- Added: File modification rules section (read-only vs editable)
-- Added: Minimal BOM validation requirements
-- Changed: 15 instances "skill" → "prompt" in user communication
-- Preserved: Internal technical references unchanged
-```
-
-### Step 4: Generate Intelligent Commit Message
-
-**Use Conventional Commits format:**
-```
-<type>(<scope>): <subject>
-
-<body>
-
-<footer>
-```
-
-**Types:**
-- `feat`: New feature
-- `fix`: Bug fix
-- `refactor`: Code restructuring without behavior change
-- `docs`: Documentation only
-- `chore`: Maintenance, configs
-- `test`: Test updates
-
-**Body Requirements:**
-- Explain WHAT changed (high-level)
-- Explain WHY (motivation, problem solved)
-- List major changes as bullets
-- Mention KB/schema changes explicitly
-- Note any breaking changes
-
-**Example:**
-```
-refactor(create-prompt): enforce KB-driven structure validation and file safety
-
-Added mandatory KB loading for canonical structure enforcement:
-- prompt-structure-schema.md: minimal BOM requirements
-- file-modification-rules.md: read-only vs editable file rules
-- JSON schema validation: skill + competency manifest compliance
-
-Improved user experience:
-- Changed "skill" → "prompt" in all user-facing messages
-- Preserved internal technical references for consistency
-- Added education about auto-generated files
-
-Strengthened validation:
-- Enforce minimal BOM (prompts + docs only, no bloat)
-- Directory structure restrictions
-- Schema compliance checks
-
-Ensures prompts follow canonical structure and users don't corrupt 
-auto-generated files like query-competency-index.md.
-```
-
-### Step 5: Safety Validation
-
-**Check for issues:**
-
-1. **Large Files** (>10MB):
-   - Warn user
-   - Suggest Git LFS or .gitignore
-
-2. **Sensitive Data Patterns:**
-   - API keys, tokens, passwords
-   - Connection strings
-   - Private keys
-   - **Note**: Warn only, don't block (could be false positives)
-
-3. **Unintended Files:**
-   - node_modules/, .venv/, __pycache__/
-   - .env files
-   - IDE configs (.vscode/, .idea/)
-
-**Display Warnings:**
-```
-⚠️  SAFETY CHECK
-═══════════════════
-✓ No large files detected
-✓ No sensitive data patterns found
-✓ No common ignorable files
-
-Ready to commit.
-```
-
-### Step 6: Execute Commit
-
-**Show Preview:**
 ```
 📝 Commit Preview
-═════════════════
-Files (1):
-  M .olaf/core/skills/create-prompt/prompts/create-prompt.md
+═════════════════════════════════════════════
+Files (4): M cli.py, ?? refactor_agents.py, ...
 
 Message:
-─────────────────────────────────────────────
-refactor(create-prompt): enforce KB-driven structure validation
+feat(straf-cli): add iterative code refactor workflow
+- Parallel analysis of invariants, logic, dependencies
+- Test-driven refactoring with rollback
+[...]
 
-Added mandatory KB loading for canonical structure...
-[truncated for display]
-─────────────────────────────────────────────
+Safety: ✓ No large files ✓ No sensitive data
 
-Proceed? (y/n/edit)
+[COMMIT APPROVAL] - Proceed? (y/n/edit)
 ```
 
-**User Options:**
-- `y`: Execute commit
-- `n`: Cancel
-- `edit`: Provide custom message
+**CRITICAL:** Wait for user's YES/NO/EDIT response. The response is approval input, not a new command to execute.
 
-**Execute:**
+**Wait for approval.**
+
+### Step 6: Execute
+
 ```bash
-# Stage files if not already staged
-git add <file1> <file2> <file3>
-
-# Commit with generated message
-git commit -m "[message]"
+git add <files>
+git commit -m "<message>"
 ```
 
-**Display Result:**
-```
-✅ Commit successful
+Display result with commit hash.
 
-Commit: abc1234
-Branch: pascal-clean
-Files: 1 changed, 45 insertions(+), 12 deletions(-)
-```
+## Workflow Summary
 
-## Input Parameters
+1. Ask user scope
+2. Discover + chase dependencies
+3. Get approval on file list
+4. Analyze + generate message
+5. Get approval on commit
+6. Execute
 
-**Required:**
-- `scope`: Path/folder/file to commit (e.g., "create-prompt", "vscode-extension/src", "README.md")
+**Two approval gates required.**
 
-**Optional:**
-- `message`: Pre-defined commit message (skip generation)
-- `include_untracked`: Also include new files (default: false)
-- `commit_type`: Hint for message type (feat/fix/refactor/docs/chore/test)
-- `no_proximity`: Disable grouping of nearby files (default: false)
+## Critical Rules
 
-**Parameter Collection:**
-```
-What to commit (folder/file/scope): [REQUIRED - e.g., 'create-prompt']
-Include new untracked files? (y/n, default n): [user input]
-Custom commit message (optional): [user input or empty]
-```
-
-## Output Format
-
-**Structured Response:**
-1. Filtered file summary (counts, filters applied)
-2. Semantic analysis of changes
-3. Generated commit message with explanation
-4. Safety check results
-5. Commit execution confirmation
-
-## User Communication
-
-### Progress Updates
-- File discovery results (raw counts → filtered counts)
-- Semantic analysis findings
-- Generated commit message preview
-- Safety check status
-- Commit execution result
-
-### Completion Summary
-```
-✅ Commit completed successfully
-
-Scope: create-prompt
-Files committed: 1
-Commit hash: abc1234
-Message: refactor(create-prompt): enforce KB-driven structure validation
-```
-
-## Domain-Specific Rules
-
-1. **ALWAYS do reference chasing** - find connected files via imports/links/references
-2. **ALWAYS loop until stable** - keep finding references until no new files appear
-3. **ALWAYS show dependency graph** - explain WHY files are related
-4. **ALWAYS perform semantic diff analysis** - understand what changed, not just files
-5. **ALWAYS use Conventional Commits format** - type(scope): subject
-6. **ALWAYS explain WHY in commit body** - not just what
-7. **ALWAYS mention new files/KB/schema changes explicitly** - critical for understanding
-8. **NEVER commit without safety checks** - large files, sensitive data
-9. **NEVER use generic commit messages** - "update files", "fixes", "changes"
-10. **WORKS for any language** - Python imports, TypeScript imports, markdown links, JSON paths
+1. ALWAYS ask user first (Step 0)
+2. ALWAYS chase dependencies (loop until stable)
+3. ALWAYS show dependency graph
+4. ALWAYS wait for file list approval
+5. ALWAYS wait for final commit approval
+6. NEVER commit without approval
+7. NEVER skip safety checks
+8. NEVER use generic messages
 
 ## Success Criteria
 
-- [ ] git status executed and parsed
-- [ ] Files matching scope identified
-- [ ] Reference chasing performed (loop until stable)
-- [ ] Dependency graph shown to user
-- [ ] Semantic analysis performed on all diffs
-- [ ] Commit message generated with type, scope, subject, body
-- [ ] Commit body explains what, why, and major changes
-- [ ] New files/KB/schema changes mentioned explicitly
-- [ ] Safety checks passed
-- [ ] User approval obtained
-- [ ] Files staged (git add)
-- [ ] Commit executed successfully
-- [ ] Commit hash displayed
+- [ ] Asked user what to commit
+- [ ] Chased all dependencies
+- [ ] User approved file list
+- [ ] Generated meaningful commit message
+- [ ] User approved commit
+- [ ] Executed successfully
 
 ## Error Handling
 
-**No files found matching scope:**
-```
-❌ No files match scope 'xyz' in git status.
-
-Suggestions:
-- Check spelling of scope
-- Try broader scope (e.g., parent directory name)
-- Run 'git status' to see all changes
-```
-
-**Reference resolution failed:**
-```
-⚠️  Could not resolve reference: ../missing/file.md
-
-This is OK - file might not exist yet or reference might be incorrect.
-Continuing with other files...
-```
-
-**Safety check warnings:**
-```
-⚠️  Large file detected: data.bin (25 MB)
-
-Recommendations:
-- Add to .gitignore
-- Use Git LFS
-- Split into smaller files
-
-Continue anyway? (y/n)
-```
-
-**Git commit failed:**
-```
-❌ Commit failed: [git error message]
-
-Common fixes:
-- Ensure files are staged
-- Check for merge conflicts
-- Verify git config (user.name, user.email)
-```
-
-## Critical Requirements
-
-- **MANDATORY**: Run git status to get all changes
-- **MANDATORY**: Do reference chasing - read files and extract imports/links/paths
-- **MANDATORY**: Loop until no new referenced files found in git status
-- **MANDATORY**: Show dependency graph explaining file relationships
-- **MANDATORY**: Perform deep semantic analysis of diffs, not just file lists
-- **MANDATORY**: Generate meaningful commit messages with type, scope, body
-- **MANDATORY**: Explain WHY changes were made in commit body
-- **MANDATORY**: Mention new files/KB/schema/structural changes explicitly
-- **MANDATORY**: Run safety checks before commit
-- **MANDATORY**: Stage files with git add before commit
-- **NEVER** commit without user approval
-- **NEVER** use generic/vague commit messages
-- **ALWAYS** use Conventional Commits format
-- **WORKS** for any language: Python, TypeScript, Java, markdown, JSON, etc.
+**No files found:** Suggest checking spelling or broader scope.  
+**Safety warnings:** Warn about large files (>10MB), sensitive patterns.  
+**Git errors:** Check for conflicts, verify git config.
