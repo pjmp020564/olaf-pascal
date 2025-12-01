@@ -1,0 +1,30 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Auto-generated files (can be regenerated)
+PROJECT_STRUCTURE.md
+CODE_MAP.md
+STRUCTURAL_FILES.md
+code_map.json
+
+# Output directories
+analysis/
