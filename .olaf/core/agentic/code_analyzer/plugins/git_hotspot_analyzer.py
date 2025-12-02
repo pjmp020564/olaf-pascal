@@ -14,6 +14,7 @@ from pathlib import Path
 import subprocess
 from datetime import datetime, timedelta
 import json
+import sys
 
 from plugin_system import Plugin, PluginResult, register_plugin
 
@@ -50,14 +51,25 @@ class GitHotspotAnalyzer(Plugin):
             if file_extensions is None:
                 file_extensions = [".go", ".py", ".js", ".ts", ".java"]
             
-            # Calculate date range
-            since_date = datetime.now() - timedelta(days=months_back * 30)
-            since_str = since_date.strftime("%Y-%m-%d")
-            
-            # Get git log for file modifications
-            hotspots = self._analyze_git_history(
-                repo_path, branch, since_str, file_extensions
+            # First, prefer the unified olaf-hotspotizer script
+            hotspots = self._analyze_with_hotspotizer(
+                repo_path, months_back, file_extensions
             )
+
+            # If hotspotizer did not return anything, fall back to git history
+            if not hotspots:
+                # Calculate date range
+                since_date = datetime.now() - timedelta(days=months_back * 30)
+                since_str = since_date.strftime("%Y-%m-%d")
+
+                # Get git log for file modifications
+                hotspots = self._analyze_git_history(
+                    repo_path, branch, since_str, file_extensions
+                )
+            else:
+                # When using hotspotizer, synthesize since_str for reporting
+                since_date = datetime.now() - timedelta(days=months_back * 30)
+                since_str = since_date.strftime("%Y-%m-%d")
             
             # Filter by modification count
             hotspots = [h for h in hotspots if h['modifications'] >= min_modifications]
@@ -117,6 +129,72 @@ class GitHotspotAnalyzer(Plugin):
                 data={},
                 errors=[f"Analysis failed: {str(e)}"]
             )
+
+    def _analyze_with_hotspotizer(
+        self, repo_path: str, months_back: int, file_extensions: List[str]
+    ) -> List[Dict[str, Any]]:
+        """Try to use .olaf/core/scripts/olaf-hotspotizer.py to get hotspots.
+
+        Returns a list of dicts with at least 'file' and 'modifications' keys.
+        If anything fails, returns an empty list so callers can fall back.
+        """
+
+        try:
+            cmd = [
+                sys.executable,
+                ".olaf/core/scripts/olaf-hotspotizer.py",
+                "--repo-path",
+                repo_path,
+                "--months-back",
+                str(months_back),
+                "--top",
+                "200",
+                "--output-json",
+                ".olaf/work/analysis/hotspots.json",
+            ]
+            subprocess.run(
+                cmd,
+                cwd=repo_path,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            hotspots_path = Path(repo_path) / ".olaf" / "work" / "analysis" / "hotspots.json"
+            if not hotspots_path.is_file():
+                return []
+
+            try:
+                data = json.loads(hotspots_path.read_text(encoding="utf-8"))
+            except Exception:
+                return []
+
+            # Normalize items list from either list or {files: [...]} shape
+            if isinstance(data, list):
+                source_items = data
+            elif isinstance(data, dict) and "files" in data:
+                source_items = data["files"]
+            else:
+                source_items = []
+
+            allowed_exts = set(file_extensions or [])
+            hotspots: List[Dict[str, Any]] = []
+            for item in source_items:
+                file_path = item.get("file") or item.get("file_path")
+                if not file_path:
+                    continue
+                if allowed_exts and Path(file_path).suffix not in allowed_exts:
+                    continue
+                mods = int(item.get("modifications", 0))
+                hotspots.append(
+                    {
+                        "file": file_path,
+                        "modifications": mods,
+                    }
+                )
+
+            return hotspots
+        except Exception:
+            return []
     
     def _analyze_git_history(self, repo_path: str, branch: str, since_date: str,
                             file_extensions: List[str]) -> List[Dict]:

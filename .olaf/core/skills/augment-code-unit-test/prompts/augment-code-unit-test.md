@@ -73,8 +73,9 @@ You WILL execute these operations in order:
 - Update state file after each iteration
 
 **Complexity Analysis** (first iteration or when needed):
-- Execute command: `python tools/hotspot_analyzer.py --repo-path "[core_dir]" --output "[staging_dir]/unit-test-improvements/hotspot-analysis/complexity-hotspots.md"`
-- Parse complexity rankings and identify next module to process
+- Execute command: `python .olaf/core/scripts/olaf-hotspotizer.py --repo-path "[core_dir]" --months-back 6 --top 50 --output-json "[staging_dir]/unit-test-improvements/hotspot-analysis/hotspots.json"`
+- Parse the JSON hotspots list (risk_score, modifications, loc, conditional
+  density) and identify the next module to process
 
 **Module Processing** (iterative):
 - Select next most complex unprocessed module from rankings

@@ -57,35 +57,92 @@ class RiskAnalyzer:
         print("STEP 1: Analyzing Repository Hotspots")
         print("="*60)
         
-        # Use existing hotspot analyzer if available
+        # Preferred: use the unified olaf-hotspotizer script first
+        try:
+            cmd = [
+                sys.executable,
+                ".olaf/core/scripts/olaf-hotspotizer.py",
+                "--repo-path",
+                str(self.repo_path),
+                "--months-back",
+                "6",
+                "--top",
+                "50",
+                "--output-json",
+                ".olaf/work/analysis/hotspots.json",
+            ]
+            subprocess.run(
+                cmd,
+                cwd=self.repo_path,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            hotspots_path = self.repo_path / ".olaf" / "work" / "analysis" / "hotspots.json"
+            if hotspots_path.is_file():
+                try:
+                    data = json.loads(hotspots_path.read_text(encoding="utf-8"))
+                except Exception:
+                    data = []
+
+                hotspots: List[Dict] = []
+                if isinstance(data, list):
+                    source_items = data
+                elif isinstance(data, dict) and "files" in data:
+                    source_items = data["files"]
+                else:
+                    source_items = []
+
+                for item in source_items:
+                    file_path = item.get("file") or item.get("file_path")
+                    if not file_path:
+                        continue
+                    risk = float(item.get("risk_score", 0.0))
+                    hotspots.append(
+                        {
+                            "file": file_path,
+                            "modifications": int(item.get("modifications", 0)),
+                            "complexity_score": risk,
+                            "conditional_density": float(item.get("conditional_density", 0.0)),
+                            "risk_score": int(risk),
+                        }
+                    )
+
+                if hotspots:
+                    print(f"✓ Found {len(hotspots)} hotspots using olaf-hotspotizer")
+                    return hotspots
+        except Exception as e:
+            print(f"⚠ olaf-hotspotizer failed: {e}, falling back to legacy analyzers")
+
+        # Legacy: use existing hotspot analyzer if available
         if HOTSPOT_ANALYZER_AVAILABLE:
             try:
                 analyzer = HotspotAnalyzer(
                     repo_path=str(self.repo_path),
-                    months_to_analyze=6  # Last 6 months
+                    months_to_analyze=6,  # Last 6 months
                 )
-                
+
                 hotspot_results = analyzer.analyze_hotspots()
-                
+
                 # Convert to our format
                 hotspots = [
                     {
-                        'file': hotspot.file_path,
-                        'modifications': hotspot.change_frequency,
-                        'complexity_score': hotspot.complexity_score,
-                        'conditional_density': hotspot.conditional_density,
-                        'risk_score': int(hotspot.complexity_score)
+                        "file": hotspot.file_path,
+                        "modifications": hotspot.change_frequency,
+                        "complexity_score": hotspot.complexity_score,
+                        "conditional_density": hotspot.conditional_density,
+                        "risk_score": int(hotspot.complexity_score),
                     }
                     for hotspot in hotspot_results
                 ]
-                
+
                 print(f"✓ Found {len(hotspots)} hotspots using complexity analysis")
                 return hotspots
-                
+
             except Exception as e:
                 print(f"⚠ Hotspot analyzer failed: {e}, falling back to git analysis")
-        
-        # Fallback: Simple git-based analysis
+
+        # Final fallback: Simple git-based analysis
         code_extensions = {'.py', '.java', '.js', '.ts', '.cpp', '.c', '.cs', '.go'}
         
         try:
