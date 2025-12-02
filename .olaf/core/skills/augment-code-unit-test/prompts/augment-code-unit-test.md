@@ -6,6 +6,12 @@ tags: [iterative, unit-testing, code-analysis, complexity, coverage]
 
 CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read the full .olaf/core/reference/.condensed/olaf-framework-condensed.md.
 
+⚠️ **MANDATORY WORKTREE REQUIREMENT**
+- You MUST run this skill inside a **dedicated Git worktree for the scope**, not in your main worktree.
+- Recommended pattern: create a worktree named like `<scope>-augment-unit-test` from your primary repo, for example:
+  - `git worktree add ../.olaf-core-scripts-olaf-augment-unit-test`
+- All code and test changes produced by this skill MUST stay in that dedicated worktree. You can delete the worktree when the augmentation work is complete.
+
 You MUST also load and apply the **Universal Coding Standards** in
 Evolution/Refactoring Mode:
 - Read `[id:practices_dir]standards/universal-coding-standards.md`.
