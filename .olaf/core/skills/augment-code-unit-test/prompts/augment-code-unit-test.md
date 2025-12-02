@@ -27,12 +27,43 @@ You MUST request these parameters if not provided by the user:
   test-improvement scope (**REQUIRED**). Examples:
   - `internal/syncer`
   - `internal/syncer/syncer.go`
-- **test_command**: string  Optional explicit test command for the scope. If omitted, you
+- **test_command**: string  Optional explicit test command for the scope. If omitted, you
   MUST infer a reasonable default based on the language/framework and repository
   conventions (for Go, prefer `go test ./...` or `go test ./<scope-dir>`).
 
 Framework-provided parameters (available from OLAF condensed framework):
-- **staging_dir**: string  Base directory for workflow state and reports.
+- **staging_dir**: string  Base directory for workflow state and reports.
+
+## Session Discovery and Selection (User-Friendly UX)
+
+You MUST provide a user-friendly way to reuse or restart existing unit-test augmentation sessions:
+
+- When the user has **not** provided `scope_path` (or explicitly asks to browse existing sessions), you MUST:
+  - Scan `[staging_dir]/unittest/` recursively for all `tasklist.md` files.
+  - For each `tasklist.md`, read the header and checklist to determine:
+    - `Scope` (from the header `Scope: <scope_path>` line).
+    - `Status`:
+      - `in-progress` if at least one checklist item remains unchecked (`- [ ]`).
+      - `completed` if all checklist items are checked (`- [x]`).
+    - `Last-run` (from the header `Last-run: <timestamp>` line, if present).
+  - Present a summarized list to the user, grouping entries as:
+    - **In-progress sessions**: show `scope_path` and `Last-run`.
+    - **Completed sessions**.
+  - Ask the user which action they prefer:
+    - Resume an **in-progress** session.
+    - Restart a **completed** session.
+    - Start a **new** session for a new `scope_path`.
+- When the user selects an existing session from this list:
+  - Set `scope_path` to the corresponding scope.
+  - Load its `tasklist.md` and continue using the rules in **Tasklist Creation vs. Loading** and **Tasklist Phase**.
+- When the user selects **new session**:
+  - Ask for `scope_path` (relative to `core_dir`) and optional `test_command`.
+  - Derive `tasklist_path` and create a fresh tasklist as described below.
+
+- When the user **has already provided** `scope_path`:
+  - Skip the global session list by default (to minimize friction).
+  - Go directly to the tasklist for that `scope_path`, applying the **Tasklist Creation vs. Loading** rules.
+  - You MAY still summarize whether this is a new, in-progress, or completed session for clarity.
 
 ## User Interaction Protocol
 You MUST follow the established interaction protocol strictly:
@@ -54,20 +85,41 @@ This workflow is **scope-driven** and **tests-pass-first**:
 
 2. **Tasklist Location**
    - Derive a deterministic tasklist path from the scope:
-     - `tasklist_dir = [staging_dir]/unit-testing/<scope_path-as-directories>/`
+     - `tasklist_dir = [staging_dir]/unittest/<scope_path-as-directories>/`
        where `scope_path` components become subdirectories.
-       - Example: `scope_path = internal/syncer` 
-         `tasklist_dir = [staging_dir]/unit-testing/internal/syncer/`
+       - Example: `scope_path = internal/syncer` 
+         `tasklist_dir = [staging_dir]/unittest/internal/syncer/`
    - The **tasklist file** is:
      - `tasklist_path = tasklist_dir + "tasklist.md"`
 
 3. **Tasklist Creation vs. Loading**
    - If `tasklist_path` **exists**:
-     - Read it and determine the **next unchecked task** (first line starting
-       with `- [ ]`).
+     - Read it and parse the header section (title and `Session:` block) if present.
+     - Derive the checklist state:
+       - If at least one `- [ ]` remains, treat the session as **in-progress**.
+       - If no unchecked tasks remain, treat the session as **completed**.
+     - Update the `Last-run` timestamp in the header using the current time
+       (see **Time Retrieval**).
+     - Keep the `Status` field consistent with the checklist state:
+       - `Status: in-progress` when any `- [ ]` remains.
+       - `Status: completed` when all checklist items are `- [x]`.
+     - For **in-progress** sessions:
+       - Inform the user that a session already exists for this `scope_path`.
+       - Ask whether to:
+         - **Resume** from the next unchecked task (first line starting with
+           `- [ ]`), or
+         - **Restart** by appending a new checklist section or resetting the
+           checklist while preserving previous content.
+     - For **completed** sessions:
+       - Ask whether to:
+         - **Restart** the session for this scope (for example by appending a
+           new checklist section), or
+         - Leave it completed and stop for this invocation.
    - If `tasklist_path` **does not exist**:
-     - Create a new Markdown tasklist with a default, tickable structure (see
-       "Tasklist Format" below).
+     - Create a new Markdown tasklist with the default, tickable structure (see
+       "Tasklist Format" below), including the `Session` metadata block.
+     - Initialize `Status: in-progress` and set `Last-run` to the current
+       timestamp.
      - Treat the first top-level task as the active one.
 
 4. **Tests-Pass-First Gate**
@@ -82,7 +134,12 @@ The tasklist at `tasklist_path` is a human- and machine-readable Markdown file
 with a tickable checklist. A recommended initial structure is:
 
 ```markdown
-# Unit test improvement  <scope_path>
+# Unit test improvement – <scope_path>
+
+Session:
+- Status: in-progress
+- Scope: <scope_path>
+- Last-run: <timestamp>
 
 - [ ] Ensure tests pass for scope `<scope_path>`
   - [ ] Run tests for the scope
@@ -101,6 +158,19 @@ Rules:
 - You MUST use the standard Markdown checklist syntax `- [ ]` and `- [x]`.
 - When completing a task, toggle exactly one `- [ ]` to `- [x]` and persist the
   change.
+- You MUST keep the `Session` metadata (`Status`, `Scope`, `Last-run`) consistent
+  with the checklist state and the most recent invocation as described in
+  **Tasklist Creation vs. Loading**.
+ - For **directory scopes**, when creating or enriching a tasklist you MUST:
+   - Enumerate all immediate modules/packages under `scope_path` (for example,
+     `main` and subdirectories under `internal/`).
+   - Detect whether each module has at least one `*_test.<ext>` file.
+   - Add or update checklist sub-items under "Identify missing or weak tests" to
+     reflect module-level test presence and obvious gaps (for example,
+     "`internal/syncer`: review existing tests and identify missing error-path
+     coverage").
+   - NEVER silently treat the scope as fully covered without recording, at
+     minimum, whether each module has tests.
 
 ## Process
 
@@ -235,8 +305,14 @@ You WILL provide these updates to the user:
 - Current scope (`scope_path`) and active task.
 - Whether tests currently pass for the scope.
 - Summary of tests added or fixed in the most recent step.
+- A brief coverage snapshot when possible, for example:
+  - Number of modules/packages in the scope and how many have `*_test` files.
+  - If the test command or repository setup provides coverage data (such as
+    `go test -cover` or a recent `coverage.out` file), summarize the available
+    overall or per-package coverage numbers without running extra tools beyond
+    the agreed test command unless explicitly authorized by the user.
 - Path to the tasklist file:
-  - `[staging_dir]/unit-testing/<scope_path>/tasklist.md`
+  - `[staging_dir]/unittest/<scope_path>/tasklist.md`
 
 ### Iteration Authorization
 
@@ -277,7 +353,7 @@ You MUST follow these constraints:
   the scope pass or you have clearly identified and proposed fixes for
   failures.
 - **Tasklist as Source of Truth:** The Markdown tasklist in
-  `[staging_dir]/unit-testing/<scope_path>/tasklist.md` is the single source of
+  `[staging_dir]/unittest/<scope_path>/tasklist.md` is the single source of
   truth for workflow progress in that scope.
 - **Test Quality:** Focus on meaningful tests; do not add trivial or
   redundant tests.
@@ -323,6 +399,6 @@ You WILL handle these scenarios:
   code.
 - NEVER add new tests before confirming the current tests for the scope are
   passing or have an agreed fix plan.
-- ALWAYS use the tasklist in `[staging_dir]/unit-testing/<scope_path>/` as the
+- ALWAYS use the tasklist in `[staging_dir]/unittest/<scope_path>/` as the
   progress reference for the scope.
 
