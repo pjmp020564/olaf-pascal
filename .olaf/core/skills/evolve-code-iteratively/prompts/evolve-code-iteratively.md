@@ -23,12 +23,27 @@ Get current timestamp using appropriate command in background terminal, then rea
 - **iterations**: number - (Optional) Maximum number of iterations (default: 3, max: 5)
 - **test_cases**: string - (Optional) Test cases to validate changes
 
+You MUST apply the **Evolution/Refactoring Mode** from the universal coding
+standards as the default:
+- Read `[id:practices_dir]standards/universal-coding-standards.md` and treat
+  public APIs and observable behavior as **frozen** unless the user explicitly
+  requests API changes.
+- Focus changes on internal structure (private helpers, data flows, wiring),
+  enforcing SRP, DI for external dependencies, and reasonable function
+  size/complexity.
+- Prefer small, incremental refactors validated by tests over large rewrites.
+
 ## Process
 1. **Initial Assessment**:
    - Analyze code structure and patterns
    - Establish baseline metrics (count lines, functions, complexity indicators where measurable)
    - Identify optimization opportunities with estimated impact
+   - Identify public APIs and externally observable behavior that must remain
+     stable in this evolution.
    - Document current state and technical debt
+   - If tests around the affected behavior are missing, propose or add
+     **characterization tests** to lock in current behavior before deep
+     refactors.
 2. **Iterative Improvement**:
    - For each iteration (up to max iterations):
      1. Critique current code against goals

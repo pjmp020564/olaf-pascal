@@ -24,6 +24,18 @@ Use this common helper only when saving a file or creating a folder that embeds 
 You MUST strictly apply olaf-framework-validation.
 - Unix/Linux/macOS (date only): `date +"%Y%m%d"`
 
+In addition, you MUST load and apply the **Universal Coding Standards**:
+- Read `[id:practices_dir]standards/universal-coding-standards.md`.
+- Treat the **Evolution/Refactoring Mode** as default:
+  - Preserve existing public APIs and observable behavior unless the user
+    explicitly approves API changes.
+  - Focus improvements on internal structure (SRP, DI for externals,
+    function size/complexity, naming, error handling, tests).
+- When the user explicitly asks to redesign or introduce **new modules or
+  public interfaces**, also apply the **Creation/New Code Mode**
+  (small design first, clear module boundaries, file size discipline,
+  coherent public APIs, tests alongside new behavior).
+
 ## Input Parameters
 
 You MUST request these parameters if not provided by the user:
@@ -168,17 +180,28 @@ You WILL validate the transformation:
 
 <!-- </iterative_cycle> -->
 
-### 6. Report Generation Phase (if generate_report = true)
+### 6. Report & Action Plan Phase (if generate_report = true)
 
 <!-- <report_generation> -->
 
-**Actionable Report Creation**: You WILL create a comprehensive report:
+**Actionable Report Creation**: You WILL create a comprehensive report and
+curative action plan:
 1. **Load Template**: Read `templates/developer/code-smells-review-report-template.md.md`
 2. **Generate Report**: Fill template with analysis staging and recommendations
 3. **Include Testing Results**: Document all test outcomes and cycles performed
 4. **Analyst Field**: Set as "Clean Code Expert (fix-code-smells prompt)"
-5. **Save Report**: Create file as `[id:staging_dir]reports/[project_name]-code-smells-review-[YYYYMMDD-HHMM].md`
-6. **Confirm Location**: Provide user with exact file path for future reference
+5. **Derive entity_name** (for directory naming):
+   - Prefer the provided `project_name` if it is meaningful.
+   - If the review clearly targets a single file or module path, use its
+     basename (without extension) as entity_name.
+6. **Save Report**: Create file as
+   `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/review.md`.
+7. **Create Curative Action Plan**: Use the same analysis to define a
+   step-by-step fix plan for humans and LLMs.
+8. **Save Action Plan**: Create file as
+   `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/action-plan.md`.
+9. **Confirm Location**: Provide user with exact file paths for future
+   reference.
 
 <!-- </report_generation> -->
 
@@ -223,8 +246,11 @@ You WILL generate outputs following this structure:
 - **Option B**: [Brief description with pros/cons]
 
 ### Actionable Report (if requested)
-- **Report Location**: `[id:staging_dir]reports/[project_name]-code-smells-review-[YYYYMMDD-HHMM].md`
-- **Report Contents**: Comprehensive analysis with implementation plan, metrics, and success criteria
+- **Report & Action Plan Location**:
+  - Review: `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/review.md`
+  - Action plan: `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/action-plan.md`
+- **Contents**: Comprehensive analysis with implementation plan, metrics,
+  success criteria, and the mandatory workflow/build/test tasks above
 
 ## User Communication
 

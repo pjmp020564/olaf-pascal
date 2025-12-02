@@ -1,58 +1,154 @@
 # Universal Coding Standards
 
-## Code Quality Principles
+These standards define how code should be written and evolved in all OLAF projects.
+They are designed to be **operational for LLM-driven work** and apply by default
+unless overridden by language- or team-specific standards.
 
-### Readability & Maintainability
-- **Clear naming**: Use descriptive names for variables, functions, and classes
-- **Consistent indentation**: Follow language-specific conventions (2/4 spaces, tabs)
-- **Function length**: Keep functions under 20-30 lines when possible
-- **Cyclomatic complexity**: Aim for complexity < 10 per function
-- **Magic numbers**: Replace with named constants
-- **Comments**: Explain WHY, not WHAT the code does
+## 1. Core Principles (Always Apply)
 
-### Security Standards
-- **Input validation**: Validate all external inputs
-- **Authentication**: Implement proper authentication mechanisms
-- **Authorization**: Follow principle of least privilege
-- **Data protection**: Encrypt sensitive data in transit and at rest
-- **Error handling**: Don't expose sensitive information in error messages
-- **SQL injection**: Use parameterized queries
-- **XSS prevention**: Sanitize user inputs for web applications
+- **Single Responsibility (SRP)**: Each class/function/module should have one clear
+  responsibility and one primary reason to change.
+- **Dependency Injection (DI)**: Treat all external dependencies (files, DBs,
+  queues, loggers, clocks, network clients, etc.) as injected collaborators to
+  enable testability with mocks/fakes.
+- **Function size & complexity**:
+  - Prefer functions under ~20–30 lines.
+  - Aim for cyclomatic complexity < 10 per function.
+  - Extract helpers instead of adding nested conditionals.
+- **Parameters & configuration**:
+  - Prefer **≤ 4 parameters** per function/method.
+  - When parameters are related, group them into a config/options struct/object.
+  - Keep a consistent order across similar functions
+    (e.g., context/env → inputs → options/dependencies).
+- **Naming & readability**:
+  - Use clear, descriptive names for variables, functions, and classes.
+  - Avoid cryptic abbreviations and over-generic names (`data`, `info`, `tmp`).
+- **Comments**:
+  - Explain **WHY**, domain intent, invariants, and edge cases.
+  - Do not restate obvious logic or types.
+- **Error handling & logging**:
+  - Use explicit error handling at appropriate boundaries.
+  - Implement structured logging with appropriate levels.
+  - Do not leak sensitive data in logs or error messages.
+- **Configuration**:
+  - Externalize configuration from code (files, env vars, config objects).
 
-### Performance Standards
-- **Algorithm efficiency**: Choose appropriate algorithms and data structures
-- **Resource management**: Properly dispose of resources (connections, files, memory)
-- **Caching**: Implement appropriate caching strategies
-- **Database queries**: Optimize queries and avoid N+1 problems
-- **Memory usage**: Avoid memory leaks and unnecessary allocations
-- **Network calls**: Minimize and batch external API calls
+## 2. Evolution / Refactoring Mode (Default)
 
-### Architecture & Design
-- **Single Responsibility**: Each class/function should have one reason to change
-- **Dependency Injection**: Use dependency injection for better testability
-- **Interface segregation**: Keep interfaces focused and cohesive
-- **Error boundaries**: Implement proper error handling at appropriate levels
-- **Configuration**: Externalize configuration from code
-- **Logging**: Implement structured logging with appropriate levels
+**This is the default mode.** When working in an existing codebase, apply these
+rules unless a task explicitly requests greenfield creation.
 
-### Testing Standards
-- **Unit test coverage**: Aim for >80% code coverage
-- **Test naming**: Use descriptive test method names
-- **Test structure**: Follow Arrange-Act-Assert pattern
-- **Integration tests**: Test critical business flows end-to-end
-- **Test isolation**: Tests should not depend on each other
-- **Mocking**: Mock external dependencies appropriately
+- **Public APIs are frozen by default**:
+  - Do not change the name, signature, or behavior of public/exported APIs
+    unless there is an explicit migration/deprecation plan.
+- **Start with characterization tests**:
+  - Before refactoring, add tests around the current behavior of the public API
+    or code path you are touching.
+  - Keep these tests as a safety net while refactoring internals.
+- **Refactor internals first**:
+  - Focus on private helpers, data flows, and internal modules.
+  - Introduce DI for external dependencies.
+  - Split large, multi-purpose functions into smaller SRP-aligned units.
+- **Small, incremental steps**:
+  - Prefer multiple small, testable changes over big rewrites.
+  - After each step, ensure all tests pass before proceeding.
+- **Modernization stays internal**:
+  - Treat public signatures and external contracts as frozen in this mode.
+  - Any modernization of public APIs must be proposed separately.
 
-### Version Control & Documentation
-- **Commit messages**: Write clear, descriptive commit messages
-- **Branch naming**: Use consistent branch naming conventions
-- **Code reviews**: Require code reviews for all changes
-- **Documentation**: Keep README and API documentation current
-- **Changelog**: Maintain a changelog for releases
-- **License**: Include appropriate license information
+### 2.1 Refactoring Output Format (for LLM-Driven Refactors)
 
-## Language-Specific Extensions
-*(Teams should extend these standards with language-specific guidelines)*
+For refactoring-focused tasks, use this structured output:
 
-## Team-Specific Overrides
-*(Teams can override or extend any of these standards in their team-specific files)*
+```text
+## Current Code Analysis
+[Brief issues identified: complexity, duplication, missing DI, etc.]
+
+## Refactored Internals (Public API Unchanged)
+[Cleaned internal code structure adhering to SRP, DI, and testability]
+
+## Modernization Proposal
+- Benefits: [e.g., improved testability via DI, reduced complexity]
+- Tests: [Characterization/unit/integration tests added or updated]
+- Next Steps: [Safe evolution paths, potential API improvements]
+```
+
+Treat public APIs and observable behavior as frozen during these refactors.
+Any proposed behavior changes stay in the **Modernization Proposal** section.
+
+## 3. Creation / New Code Mode (Greenfield)
+
+Use this mode only when adding **new modules/tools/features** (for example,
+a new helper CLI like `git-differ`) rather than evolving existing ones.
+
+- **Small design first**:
+  - Identify responsibilities and boundaries before writing code.
+  - Define seams where DI will inject external dependencies.
+- **Module and file structure**:
+  - Group code by responsibility, not by technology alone.
+  - Prefer files ≤ 300–400 lines; if a file grows beyond that, consider
+    splitting along clear responsibility lines.
+- **Public APIs**:
+  - Design coherent, minimal public APIs consistent with existing naming and
+    parameter ordering conventions.
+  - Make error handling and return types explicit.
+- **Tests alongside code**:
+  - Add tests as you introduce new public behavior, not as an afterthought.
+  - Favor unit tests plus targeted integration tests at the new boundaries.
+
+## 4. Cross-Cutting Domains
+
+These standards apply in both Evolution and Creation modes.
+
+### 4.1 Security
+
+- Validate all external inputs.
+- Implement proper authentication and authorization, following the
+  **principle of least privilege**.
+- Encrypt sensitive data in transit and at rest where applicable.
+- Do not expose sensitive details in error messages.
+- Use parameterized queries to prevent SQL injection.
+- Sanitize and encode untrusted data in web contexts to prevent XSS.
+
+### 4.2 Performance & Resource Management
+
+- Choose appropriate algorithms and data structures for the problem.
+- Properly dispose of resources (connections, files, memory, goroutines,
+  threads, etc.).
+- Optimize database queries and avoid N+1 patterns.
+- Use caching when appropriate and safe.
+- Minimize and batch network/API calls when possible.
+
+### 4.3 Testing
+
+- Prefer **high coverage** around critical business logic and public APIs.
+- Follow clear test structure (e.g., Arrange–Act–Assert).
+- Keep tests independent from each other; avoid global mutable state.
+- Mock or fake external dependencies (DBs, queues, external services) when
+  unit testing.
+- Add integration tests for critical flows and cross-service interactions.
+
+### 4.4 Version Control & Documentation
+
+- Write clear, descriptive commit messages.
+- Use consistent branch naming conventions aligned with team practices.
+- Require code review for all non-trivial changes.
+- Keep README and API documentation up to date with behavior changes.
+- Maintain a changelog for user-visible releases where applicable.
+- Ensure appropriate license information is present.
+
+## 5. Language- and Team-Specific Extensions
+
+- Language- and framework-specific standards (for example, Python, TypeScript,
+  Go, React) **extend or refine** these universal rules.
+- Teams should define these in their own standards files using the
+  provided coding standards template.
+- When both universal and language/team-specific standards exist, apply this
+  precedence:
+
+  1. Repository practices (good/bad examples, project conventions)
+  2. Team and language-specific standards
+  3. Universal coding standards (this document)
+
+This ensures that local conventions and language realities are respected
+while keeping a consistent baseline across projects.

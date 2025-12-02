@@ -10,6 +10,17 @@ tags: [refactoring, complexity, code-quality, testing]
 
 CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read  the full .olaf/core/reference/.condensed/olaf-framework-condensed.md
 
+You MUST also load and apply the **Universal Coding Standards**:
+- Read `[id:practices_dir]standards/universal-coding-standards.md`.
+- Treat the **Evolution/Refactoring Mode** as default:
+  - Do not change public interfaces/signatures or external behavior unless the
+    user explicitly approves API changes.
+  - Focus on internal refactors to reduce complexity: SRP, DI for externals,
+    smaller functions, clearer control flow, better naming.
+- Only when the user explicitly requests a redesign or new module, consider
+  **Creation/New Code Mode** and ensure any proposed changes are clearly
+  separated from pure refactoring steps.
+
 ## Input Parameters
 
 **IMPORTANT**: When you don't have entries provided, ask the USER to provide them.

@@ -17,6 +17,16 @@ protocol: Propose-Act
 - NO anticipation or optimization across tasks
 - Each task must complete fully before next
 
+You MUST ensure that underlying tasks (especially `load-practices-for-diff`
+and `analyze-diff-with-router`) load and apply the same standards stack as
+`review-code`:
+- Repository practices from `[id:practices_dir]practices/good-bad/*.md`.
+- Any team- or language-specific standards in `[id:practices_dir]standards/`.
+- The **Universal Coding Standards** in
+  `[id:practices_dir]standards/universal-coding-standards.md`, treating the
+  **Evolution/Refactoring Mode** as default for existing code and
+  **Creation/New Code Mode** only when the diff introduces new modules.
+
 **STARTUP REQUIREMENT**:
 Before executing any tasks, MUST display:
 ```

@@ -6,6 +6,15 @@ tags: [iterative, unit-testing, code-analysis, complexity, coverage]
 
 CRITICAL: Ensure the OLAF condensed framework is loaded and applied: <olaf-work-instructions>, <olaf-framework-validation>. If not loaded, read the full .olaf/core/reference/.condensed/olaf-framework-condensed.md.
 
+You MUST also load and apply the **Universal Coding Standards** in
+Evolution/Refactoring Mode:
+- Read `[id:practices_dir]standards/universal-coding-standards.md`.
+- Treat existing public APIs and observable behavior as **frozen**: unit
+  tests MUST characterize and protect current behavior, not change it.
+- Focus this skill on increasing coverage and improving test quality around
+  current behavior; any proposals for API or behavior changes must be clearly
+  called out and separated from the augmentation work.
+
 ## Time Retrieval
 Get current timestamp using appropriate command in background terminal, then read output:
 - **PowerShell**: `Get-Date -Format "yyyyMMdd-HHmm"`

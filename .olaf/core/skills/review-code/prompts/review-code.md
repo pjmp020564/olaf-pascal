@@ -36,10 +36,23 @@ Get current timestamp using appropriate command in background terminal, then rea
 - **compliance_requirements**: array[string] - (Optional) Specific compliance standards (OWASP, NIST, company policies)
 
 **DEFAULT STANDARDS**: You MUST apply these universal coding standards:
-- **Universal Standards**: `[id:practices_dir]standards/universal-coding-standards.md` - Universal coding principles
+- **Universal Standards**: `[id:practices_dir]standards/universal-coding-standards.md` - Universal coding principles, including
+  the default **Evolution/Refactoring Mode** for existing code and **Creation/New Code Mode** for new modules.
 - **Team Standards Search**: Automatically search `[id:practices_dir]standards/` for team-specific standards files
 - **Integration Standards**: `[id:practices_dir]standards/integration-testing-standards.md` - If applicable
 - **OLAF Framework**: Only apply `[id:docs_dir]core-features/best-practices.md` for OLAF-specific development
+
+When the code under review is part of an **existing system**, treat the
+**Evolution/Refactoring Mode** as default:
+- Assume public APIs and observable behavior are frozen unless the user
+  explicitly requests API changes.
+- Focus feedback on internal structure: SRP, DI for externals, function size,
+  complexity, naming, error handling, and test coverage.
+
+When the user explicitly asks for feedback on a **new module/tool/feature**
+(greenfield), also apply the **Creation/New Code Mode** from the universal
+standards (small design first, module boundaries, file size discipline,
+public API coherence, tests alongside new behavior).
 
 **CRITICAL**: Never assume what code to review. Always explicitly ask the user to specify:
 1. What code they want reviewed (copy-paste, file, folder, or repo)
@@ -134,6 +147,29 @@ Get current timestamp using appropriate command in background terminal, then rea
 - **Consider the broader implications** of the code changes
 - **Think about edge cases** and potential failure scenarios
 
+### Phase 5: Structuring Refactor Suggestions (If Applicable)
+
+When you propose refactors (beyond pointing out issues), structure your
+refactor suggestions using this format, aligned with the universal standards
+Evolution/Refactoring Mode:
+
+```text
+## Current Code Analysis
+[Brief issues identified: complexity, duplication, missing DI, etc.]
+
+## Refactored Internals (Public API Unchanged)
+[How to improve internal structure while keeping public APIs and behavior
+stable]
+
+## Modernization Proposal
+- Benefits: [e.g., improved testability via DI, reduced complexity]
+- Tests: [Characterization/unit/integration tests to add or update]
+- Next Steps: [Safe evolution paths, potential API improvements]
+```
+
+Keep **public APIs and behavior frozen** in these refactor suggestions unless
+the user explicitly requests API-level changes.
+
 ## Output/Result Format
 
 Use `templates/developer/code-review-template.md` to structure the review staging:
@@ -147,7 +183,8 @@ Use `templates/developer/code-review-template.md` to structure the review stagin
 ### For Single File/Manual Mode1. **Critical Issues**: Security vulnerabilities, major bugs, performance concerns
 2. **Recommendations**: Code improvements, best practices, refactoring suggestions  
 3. **Positive Feedback**: Well-implemented features, clean code examples, good practices followed
-4. **Save Review Results**: Always propose to save as `code-review-YYYYMMDD-HHmm.md`
+4. **Save Review Results**: Always propose to save the review and action plan under
+   `.olaf/work/staging/code-review/<entity-name>-YYYYMMDD/`.
 
 ### For Git-Modified Mode (Multiple Files)
 1. **Files gathered**: [number of modified/new/deleted files]
@@ -176,9 +213,13 @@ Use `templates/developer/code-review-template.md` to structure the review stagin
 4. Provide actionable feedback5. Highlight positive aspects
 
 ### Single File/Manual Mode Actions6. **ALWAYS propose saving results** - Ask user if they want to save the review as a file
-7. **If user agrees**, save to: `[id:staging_dir]code-reviews/code-review-YYYYMMDD-HHmm.md`
-8. **AFTER SAVING**: Automatically propose a curative action plan with specific, actionable steps
-9. **Save action plan** to: `[id:staging_dir]code-reviews/action-plan-YYYYMMDD-HHmm.md`
+7. **If user agrees**, derive `entity_name`:
+   - For a single file: use the file basename without extension.
+   - For a folder or repository: use the last path segment as name.
+   - For copy-paste input: ask the user for a short, kebab-case entity name.
+8. **Save the review** to: `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/review.md`
+9. **AFTER SAVING**: Automatically propose a curative action plan with specific, actionable steps
+10. **Save the action plan** to: `[id:staging_dir]code-review/<entity_name>-YYYYMMDD/action-plan.md`
 
 ### Git-Modified Mode Actions (Additional)
 6. **Filter non-reviewable files** before user confirmation (binary files, large data files)
@@ -202,6 +243,18 @@ The action plan should include:
 - **Effort Estimates**: Time/complexity estimates for each fix
 - **Code Examples**: Before/after examples for major changes
 - **Validation Criteria**: How to verify each fix is successful
+
+Additionally, the action plan MUST always contain tasks to:
+- Ensure the work is performed in a **dedicated git worktree**, not directly on the
+  main/default working tree.
+- Regularly verify that the solution **builds successfully** (run the appropriate
+  build command during the work).
+- Capture a **baseline of unit tests** at the start of the work (record current
+  test status/coverage for the affected area).
+- Re-run the **same unit tests at the end** and confirm the baseline is not
+  degraded.
+- If new test failures appear, add tasks to fix **only the new bugs introduced
+  by this change** (do not attempt to solve pre-existing failing tests).
 
 âš ï¸ **Critical Notes**
 - **ALWAYS ASK FIRST**: Never assume what code to review - always explicitly ask the user
