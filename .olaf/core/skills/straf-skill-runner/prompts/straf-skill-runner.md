@@ -1,4 +1,4 @@
----
+ ---
 name: straf-skill-runner
 description: Interactive skill launcher - lists skills, analyzes requirements, gathers parameters, and launches via STRAF
 tags: [straf, skill, execution, interactive, launcher]
