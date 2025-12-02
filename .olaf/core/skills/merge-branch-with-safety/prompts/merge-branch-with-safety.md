@@ -179,7 +179,35 @@ After validation, you MUST have:
 
 ### 2. Dry-Run Merge Analysis Phase
 
-**Create Test Branch**:
+**2.1 Structural Difference Analysis with git-differ**
+
+Before creating the test branch, you WILL run the `git-differ` helper to classify changes between `{target_branch}` and `{source_branch}`:
+
+```powershell
+
+python .olaf/core/scripts/git-differ/main.py `
+  --target {target_branch} `
+  --source {source_branch} `
+  --repo . `
+  --format json
+
+```
+
+You WILL parse the JSON output into:
+- `safe_changes[]`
+- `risky_changes[]`
+
+You WILL interpret them as follows:
+- `safe_changes`: changes that do NOT touch files deleted or moved in `{target_branch}` since the merge base.
+- `risky_changes`: changes that WOULD reintroduce or conflict with files `{target_branch}` deleted or moved.
+
+If git-differ reports **no merge base** between branches, you MUST:
+- STOP the merge workflow
+- Explain that branches have unrelated histories and propose alternative strategies (manual cherry-picks, rebase, or creating an intermediate branch that shares history with both)
+
+You WILL use `safe_changes` and `risky_changes` when preparing the merge proposal and recommendation.
+
+**2.2 Create Test Branch**:
 - Create temporary test branch from target: `git checkout -b test-merge-dry-run-{timestamp} {target_branch}`
 - Attempt merge without commit: `git merge --no-commit --no-ff {source_branch}`
 - Analyze merge results for conflicts
@@ -245,6 +273,26 @@ Present detailed proposal to user with dry-run results:
 **Action Required**: Resolve conflicts before proceeding
 
 {endif}
+
+## Structural Impact (git-differ)
+
+- **Safe changes** (do NOT reintroduce deleted/moved files in {target_branch}):
+  - Count: {safe_changes_count}
+  - Notable paths (sample):
+    - {safe_example_1}
+    - {safe_example_2}
+    - {safe_example_3}
+
+- **Risky changes** (WOULD reintroduce or conflict with files deleted/moved in {target_branch}):
+  - Count: {risky_changes_count}
+  - Notable paths (sample):
+    - {risky_example_1}
+    - {risky_example_2}
+    - {risky_example_3}
+
+You WILL use this structural impact analysis to influence the recommendation:
+- If `risky_changes_count` is high, especially under critical paths (e.g. `.olaf/core/skills/`, `.olaf/core/competencies/`), you SHOULD recommend selective adoption (cherry-picks/manual porting of specific files) instead of a full merge.
+- If `risky_changes_count` is low and mainly in non-critical areas, a full merge MAY be acceptable after user confirmation.
 
 ## Proposed Tag Strategy
 
