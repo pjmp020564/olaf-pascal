@@ -1,0 +1,381 @@
+{
+  "file": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\vscode-extension\\src\\services\\installationManager.ts",
+  "language": "typescript",
+  "total_lines": 589,
+  "imports": {
+    "external": [
+      "vscode",
+      "fs",
+      "path",
+      "yauzl",
+      "util"
+    ],
+    "internal": [
+      "../types/platform",
+      "../types/github",
+      "./platformDetector",
+      "../utils/logger"
+    ]
+  },
+  "exports": [
+    "InstallationManager"
+  ],
+  "classes": [
+    {
+      "name": "InstallationManager",
+      "type": "class",
+      "line_start": 34,
+      "line_end": 588,
+      "line_count": 555,
+      "extends": null,
+      "implements": [],
+      "methods": [
+        {
+          "name": "constructor",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": false,
+          "parameters": [],
+          "return_type": null,
+          "line_start": 39,
+          "line_end": 42,
+          "line_count": 4,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "getInstance",
+          "access_modifier": "public",
+          "is_static": true,
+          "is_async": false,
+          "parameters": [],
+          "return_type": "InstallationManager",
+          "line_start": 44,
+          "line_end": 49,
+          "line_count": 6,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "installBundle",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "bundleBuffer",
+            "bundleInfo",
+            "scope",
+            "onProgress"
+          ],
+          "return_type": "Promise<InstallationResult>",
+          "line_start": 54,
+          "line_end": 128,
+          "line_count": 75,
+          "complexity": {
+            "cyclomatic": 4
+          }
+        },
+        {
+          "name": "pruneEmptyDirs",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 135,
+          "line_end": 212,
+          "line_count": 78,
+          "complexity": {
+            "cyclomatic": 7
+          }
+        },
+        {
+          "name": "removeIfEmpty",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "dirPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 218,
+          "line_end": 242,
+          "line_count": 25,
+          "complexity": {
+            "cyclomatic": 5
+          }
+        },
+        {
+          "name": "removeEmptyParentsRecursively",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "dirPath",
+            "rootPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 249,
+          "line_end": 270,
+          "line_count": 22,
+          "complexity": {
+            "cyclomatic": 4
+          }
+        },
+        {
+          "name": "uninstall",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope"
+          ],
+          "return_type": "Promise<boolean>",
+          "line_start": 275,
+          "line_end": 336,
+          "line_count": 62,
+          "complexity": {
+            "cyclomatic": 7
+          }
+        },
+        {
+          "name": "getInstallationInfo",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope"
+          ],
+          "return_type": "Promise<any | null>",
+          "line_start": 341,
+          "line_end": 350,
+          "line_count": 10,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "isInstalled",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope"
+          ],
+          "return_type": "Promise<boolean>",
+          "line_start": 355,
+          "line_end": 366,
+          "line_count": 12,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "getInstalledScopes",
+          "access_modifier": "public",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [],
+          "return_type": "Promise<InstallationScope[]>",
+          "line_start": 371,
+          "line_end": 382,
+          "line_count": 12,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "ensureDirectoryExists",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "dirPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 384,
+          "line_end": 391,
+          "line_count": 8,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "extractBundle",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "bundleBuffer",
+            "extractPath",
+            "onProgress"
+          ],
+          "return_type": "Promise<string[]>",
+          "line_start": 393,
+          "line_end": 504,
+          "line_count": 112,
+          "complexity": {
+            "cyclomatic": 10
+          }
+        },
+        {
+          "name": "createInstallationMetadata",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "metadataPath",
+            "bundleInfo",
+            "scope",
+            "platform",
+            "installedFiles",
+            "extractionPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 506,
+          "line_end": 532,
+          "line_count": 27,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "readInstallationMetadata",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "installationPath"
+          ],
+          "return_type": "Promise<any>",
+          "line_start": 534,
+          "line_end": 538,
+          "line_count": 5,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "updatePlatformConfiguration",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "platform",
+            "scope",
+            "installationPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 540,
+          "line_end": 567,
+          "line_count": 28,
+          "complexity": {
+            "cyclomatic": 2
+          }
+        },
+        {
+          "name": "updateVSCodeConfiguration",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope",
+            "installationPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 569,
+          "line_end": 572,
+          "line_count": 4,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "updateWindsurfConfiguration",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope",
+            "installationPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 574,
+          "line_end": 577,
+          "line_count": 4,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "updateKiroConfiguration",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope",
+            "installationPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 579,
+          "line_end": 582,
+          "line_count": 4,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        },
+        {
+          "name": "updateCursorConfiguration",
+          "access_modifier": "private",
+          "is_static": false,
+          "is_async": true,
+          "parameters": [
+            "scope",
+            "installationPath"
+          ],
+          "return_type": "Promise<void>",
+          "line_start": 584,
+          "line_end": 587,
+          "line_count": 4,
+          "complexity": {
+            "cyclomatic": 1
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "instance",
+          "access_modifier": "private",
+          "is_static": true,
+          "type": "InstallationManager"
+        },
+        {
+          "name": "logger",
+          "access_modifier": "private",
+          "is_static": false,
+          "type": "Logger"
+        },
+        {
+          "name": "platformDetector",
+          "access_modifier": "private",
+          "is_static": false,
+          "type": "PlatformDetector"
+        }
+      ],
+      "metrics": {
+        "total_methods": 19,
+        "total_properties": 3,
+        "public_methods": 7,
+        "private_methods": 12,
+        "complexity_score": 10
+      }
+    }
+  ],
+  "standalone_functions": [],
+  "total_classes": 1,
+  "total_functions": 0
+}

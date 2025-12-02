@@ -1,0 +1,18 @@
+{
+  "language": "typescript",
+  "source_file": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\vscode-extension\\src\\services\\installationManager.ts",
+  "source_dir": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf\\vscode-extension\\src\\services",
+  "build": {
+    "success": true,
+    "errors": [],
+    "output": "{\"phase\": \"build\", \"steps\": [{\"cmd\": [\"npm.cmd\", \"run\", \"compile\"], \"cwd\": \"C:\\\\Users\\\\ppaccaud\\\\coderepos\\\\genai.olaf\\\\vscode-extension\", \"returncode\": 0, \"stdout\": \"\\n> olaf-v2@0.0.2 compile\\n> webpack --mode production\\n\\nassets by path \\u001b[1m\\u001b[32m../out/services/\\u001b[39m\\u001b[22m 30.6 KiB 16 assets\\nassets by path \\u001b[1m\\u001b[32m../out/commands/\\u001b[39m\\u001b[22m 8.77 KiB 16 assets\\nassets by path \\u001b[1m\\u001b[32m../out/types/\\u001b[39m\\u001b[22m 17.4 KiB 8 assets\\nassets by path \\u001b[1m\\u001b[32m../out/ui/\\u001b[39m\\u001b[22m 4.97 KiB 4 assets\\nassets by path \\u001b[1m\\u001b[32m../out/utils/\\u001b[39m\\u001b[22m 1.91 KiB 4 assets\\nassets by path \\u001b[1m\\u001b[32m../out/lm-tools/\\u001b[39m\\u001b[22m 1.12 KiB\\n  asset \\u001b[1m\\u001b[32m../out/lm-tools/timestampTool.d.ts\\u001b[39m\\u001b[22m 687 bytes \\u001b[1m\\u001b[33m[compared for emit]\\u001b[39m\\u001b[22m\\n  asset \\u001b[1m\\u001b[32m../out/lm-tools/timestampTool.d.ts.map\\u001b[39m\\u001b[22m 456 bytes \\u001b"
+  },
+  "tests": {
+    "success": false,
+    "test_count": 1,
+    "passed": 0,
+    "failed": 1,
+    "output": "{\"phase\": \"test\", \"steps\": [{\"cmd\": [\"npm.cmd\", \"run\", \"test:unit\"], \"cwd\": \"C:\\\\Users\\\\ppaccaud\\\\coderepos\\\\genai.olaf\\\\vscode-extension\", \"returncode\": 16, \"stdout\": \"\\n> olaf-v2@0.0.2 test:unit\\n> mocha --require ./test/mocha.setup.js --require ./test/unit.setup.js test-dist/src/test/suite/*.test.js --ignore test-dist/src/test/suite/integration.test.js\\n\\n\\n\\n  Authentication Tests\\n    Configuration Loading\\n      - Should load configuration from VSCode settings\\n      - Should construct correct repository URL\\n    Authentication Headers\\n      - Should include authorization header when token is configured\\n      - Should not include authorization header when private repository is disabled\\n    Singleton Behavior\\n      - Should maintain singleton pattern\\n      - Should reset instance and reload configuration\\n    Configuration Validation\\n      - Should have required configuration properties\\n      - Should initialize with correct default values\\n    Validate Access Command Support\\n      - Should provide validateAccess method\\n      - Should return validation result object\\n    Public API Methods\\n      - Should have all expected public methods\\n      - Should maintain static methods\\n\\n  GitHubService Tests\\n[OLAF] [2025-12-01T12:32:47.912Z] DEBUG: GitHubService config resolved: AmadeusITGroup/olaf@main (source: default, private: false, gh-cli: false)\\n[OLAF] [2025-12-01T12:32:47.914Z] DEBUG: Fetching latest release from GitHub...\\n[OLAF] [2025-12-01T12:32:47.944Z] INFO: Latest release found: v1.2.3\\n    \\u2714 Should get latest release (83ms)\\n[OLAF] [2025-12-01T12:32:47.945Z] DEBUG: Fetching 5 releases from GitHub...\\n[OLAF] [2025-12-01T12:32:47.959Z] INFO: Found 1 releases\\n    \\u2714 Should get all releases\\n[OLAF] [2025-12-01T12:32:47.960Z] DEBUG: Fetching 1 releases from GitHub...\\n[OLAF] [2025-12-01T12:32:47.988Z] INFO: Found 1 releases\\n[OLAF] [2025-12-01T12:32:47.988Z] DEBUG: Fetching release by tag: v1.2.3\\n[OLAF] [2025-12-01T12:32:48.018Z] INFO: R"
+  },
+  "timestamp": "2025-12-01T13:32:48.767108"
+}
