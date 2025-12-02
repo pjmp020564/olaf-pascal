@@ -39,7 +39,7 @@ applyTo: "**"
 **Patterns**: ["review code", "code review", "check code", "inspect code", "coding standards"]
 
 **MUST Load**:
-- `.olaf/data/practices/guidances/review/code-review-guidelines.md`
+- `.olaf/data/practices/guidances/review/code-reviews/code-review-guidelines.md`
 - `.olaf/data/practices/standards/universal-coding-standards.md`
 
 **Announce**: 
