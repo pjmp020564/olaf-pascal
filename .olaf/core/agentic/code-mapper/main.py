@@ -160,6 +160,20 @@ def main():
     )
     
     parser.add_argument(
+        "--test-coverage",
+        nargs="*",
+        metavar="PATH",
+        help="Analyze test coverage for paths (finds untested code, default: current directory)"
+    )
+    
+    parser.add_argument(
+        "--language",
+        type=str,
+        metavar="LANG",
+        help="Filter to specific language for test coverage analysis"
+    )
+    
+    parser.add_argument(
         "--output-dir",
         type=str,
         metavar="DIR",
@@ -178,6 +192,16 @@ def main():
     if args.foundation:
         from foundation import run_foundation_generator
         return run_foundation_generator(args)
+    
+    # Handle test coverage analysis mode
+    if args.test_coverage is not None:
+        from test_coverage import run_test_coverage_analyzer
+        # Convert empty list to ['.'] for current directory
+        if not args.test_coverage:
+            args.paths = ['.']
+        else:
+            args.paths = args.test_coverage
+        return run_test_coverage_analyzer(args)
     
     # Handle contextual read mode
     if args.contextual_read:

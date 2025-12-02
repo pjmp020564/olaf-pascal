@@ -63,9 +63,12 @@ class CodeMapper:
             except ValueError:
                 pass  # Not relative to cwd
         
-        # Skip directories
-        if path.is_dir() and path.name in SKIP_DIRECTORIES:
-            return True
+        # Skip directories (safe check for broken symlinks)
+        try:
+            if path.is_dir() and path.name in SKIP_DIRECTORIES:
+                return True
+        except (OSError, PermissionError):
+            return True  # Skip broken symlinks
         
         # Skip by extension
         if path.is_file() and path.suffix.lower() in SKIP_EXTENSIONS:

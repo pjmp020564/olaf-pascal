@@ -25,6 +25,14 @@ except ImportError:
     from config import MapperConfig
 
 
+def _safe_is_dir(path: Path) -> bool:
+    """Safely check if path is a directory, handling broken symlinks on Windows."""
+    try:
+        return path.is_dir()
+    except (OSError, PermissionError):
+        return False
+
+
 # Structural file patterns to detect
 STRUCTURAL_PATTERNS = {
     'Build & Dependency Management': [
@@ -145,12 +153,13 @@ def generate_directory_tree(root_path: Path, max_depth: int = 3) -> str:
             return
         
         try:
-            entries = sorted(path.iterdir(), key=lambda x: (not x.is_dir(), x.name))
+            entries = sorted(path.iterdir(), key=lambda x: (not _safe_is_dir(x), x.name))
         except PermissionError:
             return
         
         # Filter out common ignore patterns
-        skip = {'.git', '__pycache__', 'node_modules', '.venv', 'venv', 'target', 'build', 'dist'}
+        skip = {'.git', '__pycache__', 'node_modules', '.venv', 'venv', 'target', 'build', 'dist', 
+                'litellm-venv', 'env', '.env', 'virtualenv'}
         entries = [e for e in entries if e.name not in skip]
         
         for i, entry in enumerate(entries):
