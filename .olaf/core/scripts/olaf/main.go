@@ -1215,7 +1215,7 @@ func main() {
 		if runtime.GOOS == "windows" {
 			ext = "zip"
 		}
-		
+
 		// Use manifest-based bundle management instead of old cache logic
 		experimental := resolvedSeed != nil && resolvedSeed.Experimental
 		bundleFiles, err := downloadBundlesUsingManifest(repos, ext, globalDir, ghToken, experimental, *verbose)
@@ -1226,7 +1226,7 @@ func main() {
 			// Fall back to old logic if manifest fails
 			bundleFiles = []string{}
 		}
-		
+
 		if len(bundleFiles) > 0 {
 			// Extract bundles in REVERSE order (highest index = highest priority = applies last)
 			for i := len(bundleFiles) - 1; i >= 0; i-- {
@@ -1314,7 +1314,7 @@ func main() {
 			srcOlaf := filepath.Join(globalDir, ".olaf")
 			srcGithub := filepath.Join(globalDir, ".github")
 			srcWindsurf := filepath.Join(globalDir, ".windsurf")
-			
+
 			if multiMode {
 				for _, rp := range targets {
 					// Copy .olaf directory
@@ -1323,7 +1323,7 @@ func main() {
 					if err := syncx.CopyDir(srcOlaf, dst); err != nil {
 						fmt.Fprintf(os.Stderr, "Copy .olaf failed for %s: %v\n", rp, err)
 					}
-					
+
 					// Copy .github directory if it exists in bundle
 					if _, err := os.Stat(srcGithub); err == nil {
 						dstGithub := filepath.Join(rp, ".github")
@@ -1331,7 +1331,7 @@ func main() {
 							fmt.Printf("[%s] [TRACE] bundle: copy .github failed for %s: %v\n", ts(), rp, err)
 						}
 					}
-					
+
 					// Copy .windsurf directory if it exists in bundle
 					if _, err := os.Stat(srcWindsurf); err == nil {
 						dstWindsurf := filepath.Join(rp, ".windsurf")
@@ -1339,7 +1339,7 @@ func main() {
 							fmt.Printf("[%s] [TRACE] bundle: copy .windsurf failed for %s: %v\n", ts(), rp, err)
 						}
 					}
-					
+
 					// Ensure .git/info/exclude for each repository
 					if err := syncx.EnsureGitExcludeInDir(rp); err != nil && *verbose {
 						fmt.Printf("[%s] [TRACE] bundle: ensure git exclude failed for %s: %v\n", ts(), rp, err)
@@ -1774,7 +1774,7 @@ func handleLs(args []string) {
 
 	// Look for skills in .olaf/core/skills
 	skillsDir := filepath.Join(repoRoot, ".olaf", "core", "skills")
-	
+
 	if _, err := os.Stat(skillsDir); os.IsNotExist(err) {
 		fmt.Println("No OLAF installation found in this repository.")
 		fmt.Println("Run 'olaf install' first.")
@@ -1802,7 +1802,7 @@ func handleLs(args []string) {
 
 		skillID := entry.Name()
 		manifestPath := filepath.Join(skillsDir, skillID, "skill-manifest.json")
-		
+
 		data, err := os.ReadFile(manifestPath)
 		if err != nil {
 			if *verbose {
@@ -1861,27 +1861,27 @@ func handleLs(args []string) {
 		if displayName == "" {
 			displayName = skill.ID
 		}
-		
+
 		fmt.Printf("  • %s", displayName)
 		// Only show ID in parentheses if it's different from the name and name is not empty
 		if skill.Name != "" && skill.Name != skill.ID {
 			fmt.Printf(" (%s)", skill.ID)
 		}
 		fmt.Println()
-		
+
 		if *verbose && skill.Description != "" {
 			fmt.Printf("    %s\n", skill.Description)
 		}
-		
+
 		if len(skill.Commands) > 0 {
 			fmt.Printf("    Commands: %s\n", strings.Join(skill.Commands, ", "))
 		}
-		
+
 		if *verbose {
 			fmt.Println()
 		}
 	}
-	
+
 	if !*verbose {
 		fmt.Println("\nUse --verbose for detailed information")
 	}
@@ -2113,12 +2113,12 @@ func handleBundle(args []string) {
 		if matchesExclude(repoRel) {
 			continue
 		}
-		
+
 		// Special handling for competencies and skills directories
 		isOlafCore := repoRel == ".olaf/core" || strings.HasSuffix(repoRel, "/.olaf/core")
 		isCompetenciesDir := strings.HasSuffix(repoRel, ".olaf/core/competencies") || repoRel == ".olaf/core/competencies"
 		isSkillsDir := strings.HasSuffix(repoRel, ".olaf/core/skills") || repoRel == ".olaf/core/skills"
-		
+
 		if fi, err := os.Stat(src); err == nil {
 			if fi.IsDir() {
 				// selective copy with excludes applied relative to this include root
@@ -2127,11 +2127,11 @@ func handleBundle(args []string) {
 					if matchesExclude(repoRelInner) {
 						return true
 					}
-					
+
 					// Filter private competencies when copying .olaf/core or .olaf/core/competencies
 					if isOlafCore || isCompetenciesDir {
 						innerClean := strings.TrimPrefix(inner, "/")
-						
+
 						// Check if path is under competencies/
 						var compID string
 						if isOlafCore {
@@ -2149,7 +2149,7 @@ func handleBundle(args []string) {
 								compID = parts[0]
 							}
 						}
-						
+
 						// If we identified a competency ID, check if it should be filtered
 						if compID != "" && !shouldIncludeCompetency(compID) {
 							// Construct the relative path to check
@@ -2159,7 +2159,7 @@ func handleBundle(args []string) {
 							} else {
 								checkPath = compID
 							}
-							
+
 							// Skip the entire competency directory and all its contents
 							if innerClean == checkPath || strings.HasPrefix(innerClean, checkPath+"/") {
 								if *verbose && innerClean == checkPath {
@@ -2175,11 +2175,11 @@ func handleBundle(args []string) {
 							}
 						}
 					}
-					
+
 					// Filter private skills when copying .olaf/core or .olaf/core/skills
 					if isOlafCore || isSkillsDir {
 						innerClean := strings.TrimPrefix(inner, "/")
-						
+
 						// Check if path is under skills/
 						var skillID string
 						if isOlafCore {
@@ -2197,7 +2197,7 @@ func handleBundle(args []string) {
 								skillID = parts[0]
 							}
 						}
-						
+
 						// If we identified a skill ID, check if it should be filtered
 						if skillID != "" && !shouldIncludeSkill(skillID) {
 							// Construct the relative path to check
@@ -2207,7 +2207,7 @@ func handleBundle(args []string) {
 							} else {
 								checkPath = skillID
 							}
-							
+
 							// Skip the entire skill directory and all its contents
 							if innerClean == checkPath || strings.HasPrefix(innerClean, checkPath+"/") {
 								if *verbose && innerClean == checkPath {
@@ -2220,7 +2220,7 @@ func handleBundle(args []string) {
 							}
 						}
 					}
-					
+
 					// count copies
 					if isDir {
 						copiedDirs++
@@ -2291,7 +2291,7 @@ func handleBundle(args []string) {
 	}
 	fmt.Printf("generated: %s\n", zipLatestPath)
 	fmt.Printf("generated: %s\n", tgzLatestPath)
-	
+
 	// Generate bundle manifest with org/repo/branch naming
 	if err := generateBundleManifestWithRepoInfo(zipLatestPath, tgzLatestPath, finalOut, *verbose); err != nil {
 		fmt.Printf("manifest generation failed: %v\n", err)
@@ -2314,18 +2314,18 @@ type BundleInfo struct {
 // generateBundleManifest creates a manifest file listing the bundles with their SHA256 and timestamp
 func generateBundleManifest(zipPath, tgzPath, bundlesDir string) error {
 	timestamp := time.Now().UTC().Format(time.RFC3339)
-	
+
 	// Calculate SHA256 for both files
 	zipSHA, err := calculateSHA256(zipPath)
 	if err != nil {
 		return fmt.Errorf("failed to calculate SHA256 for zip: %v", err)
 	}
-	
+
 	tgzSHA, err := calculateSHA256(tgzPath)
 	if err != nil {
 		return fmt.Errorf("failed to calculate SHA256 for tar.gz: %v", err)
 	}
-	
+
 	manifest := BundleManifest{
 		Bundles: []BundleInfo{
 			{
@@ -2340,17 +2340,17 @@ func generateBundleManifest(zipPath, tgzPath, bundlesDir string) error {
 			},
 		},
 	}
-	
+
 	manifestPath := filepath.Join(bundlesDir, "bundle-manifest.json")
 	manifestData, err := json.MarshalIndent(manifest, "", "  ")
 	if err != nil {
 		return fmt.Errorf("failed to marshal manifest: %v", err)
 	}
-	
+
 	if err := os.WriteFile(manifestPath, manifestData, 0644); err != nil {
 		return fmt.Errorf("failed to write manifest: %v", err)
 	}
-	
+
 	return nil
 }
 
@@ -2358,20 +2358,20 @@ func generateBundleManifest(zipPath, tgzPath, bundlesDir string) error {
 func generateBundleManifestWithRepoInfo(zipPath, tgzPath, bundlesDir string, verbose bool) error {
 	// Always use standard manifest name for distribution
 	manifestName := "distribution-manifest.json"
-	
+
 	timestamp := time.Now().UTC().Format(time.RFC3339)
-	
+
 	// Calculate SHA256 for both files
 	zipSHA, err := calculateSHA256(zipPath)
 	if err != nil {
 		return fmt.Errorf("failed to calculate SHA256 for zip: %v", err)
 	}
-	
+
 	tgzSHA, err := calculateSHA256(tgzPath)
 	if err != nil {
 		return fmt.Errorf("failed to calculate SHA256 for tar.gz: %v", err)
 	}
-	
+
 	manifest := BundleManifest{
 		Bundles: []BundleInfo{
 			{
@@ -2386,21 +2386,21 @@ func generateBundleManifestWithRepoInfo(zipPath, tgzPath, bundlesDir string, ver
 			},
 		},
 	}
-	
+
 	manifestPath := filepath.Join(bundlesDir, manifestName)
 	manifestData, err := json.MarshalIndent(manifest, "", "  ")
 	if err != nil {
 		return fmt.Errorf("failed to marshal manifest: %v", err)
 	}
-	
+
 	if err := os.WriteFile(manifestPath, manifestData, 0644); err != nil {
 		return fmt.Errorf("failed to write manifest: %v", err)
 	}
-	
+
 	if verbose {
 		fmt.Printf("[%s] [TRACE] bundle: generated %s\n", ts(), manifestName)
 	}
-	
+
 	return nil
 }
 
@@ -2437,9 +2437,9 @@ func handleBundleV2(args []string) {
 
 	// Define bundle types with their filter criteria
 	type BundleType struct {
-		Name               string
-		ExposureFilter     []string
-		StatusFilter       []string
+		Name           string
+		ExposureFilter []string
+		StatusFilter   []string
 	}
 	bundleTypes := []BundleType{
 		{
@@ -2479,14 +2479,14 @@ func handleBundleV2(args []string) {
 		if *verbose {
 			fmt.Printf("[%s] [TRACE] bundle-v2: creating %s bundle\n", ts(), bt.Name)
 		}
-		
+
 		bundlePaths, err := createFilteredBundle(repoRoot, bt.Name, bt.ExposureFilter, bt.StatusFilter, *outDir, *verbose)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Failed to create %s bundle: %v\n", bt.Name, err)
 			continue
 		}
 		allBundles = append(allBundles, bundlePaths...)
-		
+
 		fmt.Printf("generated: %s\n", bundlePaths[0])
 		fmt.Printf("generated: %s\n", bundlePaths[1])
 	}
@@ -2505,7 +2505,7 @@ func createFilteredBundle(repoRoot, bundleName string, exposureFilter, statusFil
 	compsBase := filepath.Join(repoRoot, ".olaf", "core", "competencies")
 	skillsBase := filepath.Join(repoRoot, ".olaf", "core", "skills")
 	refBase := filepath.Join(repoRoot, ".olaf", "core", "reference")
-	
+
 	// Create staging directory
 	staging, err := os.MkdirTemp("", "olaf-bundle-v2-")
 	if err != nil {
@@ -2578,7 +2578,7 @@ func createFilteredBundle(repoRoot, bundleName string, exposureFilter, statusFil
 	}
 
 	if verbose {
-		fmt.Printf("[%s] [TRACE] bundle-v2 %s: filtered %d competencies, %d skills\n", 
+		fmt.Printf("[%s] [TRACE] bundle-v2 %s: filtered %d competencies, %d skills\n",
 			ts(), bundleName, len(filteredCompetencies), len(filteredSkills))
 	}
 
@@ -2614,7 +2614,7 @@ func createFilteredBundle(repoRoot, bundleName string, exposureFilter, statusFil
 
 	// Copy reference files
 	copyDir(refBase, filepath.Join(stagingOlaf, "core", "reference"))
-	
+
 	// Copy data and docs
 	copyDir(filepath.Join(repoRoot, ".olaf", "data"), filepath.Join(stagingOlaf, "data"))
 	copyDir(filepath.Join(repoRoot, ".olaf", "docs"), filepath.Join(stagingOlaf, "docs"))
@@ -2796,7 +2796,7 @@ func handleDistribute(args []string) {
 			fmt.Fprintf(os.Stderr, "Error in distribute: %v\n", r)
 		}
 	}()
-	
+
 	fs := flag.NewFlagSet("distribute", flag.ExitOnError)
 	searchPath := fs.String("path", "", "Root path to search for repositories (defaults to user's home directory)")
 	selectFlag := fs.String("select", "core", "Comma-separated collection IDs to install (default: core)")
@@ -2829,11 +2829,11 @@ func handleDistribute(args []string) {
 
 	// Find all repositories
 	repos := findGitRepositories(root, *verbose)
-	
+
 	if *verbose {
 		fmt.Printf("[DEBUG] Found %d repositories\n", len(repos))
 	}
-	
+
 	if len(repos) == 0 {
 		fmt.Println("No Git repositories found.")
 		return
@@ -2852,12 +2852,12 @@ func handleDistribute(args []string) {
 	// Prompt for selection
 	fmt.Println("\nEnter repository numbers to install/update OLAF (comma-separated), or 'all' for all repositories:")
 	fmt.Print("> ")
-	
+
 	scanner := bufio.NewScanner(os.Stdin)
 	if !scanner.Scan() {
 		return
 	}
-	
+
 	input := strings.TrimSpace(scanner.Text())
 	if input == "" {
 		fmt.Println("No repositories selected.")
@@ -2912,7 +2912,7 @@ func handleDistribute(args []string) {
 	successCount := 0
 	for i, repo := range selected {
 		fmt.Printf("\n[%d/%d] %s\n", i+1, len(selected), repo.Path)
-		
+
 		// Change to repository directory
 		if err := os.Chdir(repo.Path); err != nil {
 			fmt.Fprintf(os.Stderr, "  ✗ Error: could not change to directory: %v\n", err)
@@ -2925,19 +2925,19 @@ func handleDistribute(args []string) {
 			action = "Updating"
 		}
 		fmt.Printf("  %s OLAF...\n", action)
-		
+
 		// Execute install command by calling the install logic directly
 		// Reset flags for install command
 		oldArgs := os.Args
 		os.Args = []string{"olaf", "install"}
 		flag.CommandLine = flag.NewFlagSet(os.Args[0], flag.ExitOnError)
-		
+
 		// Set up install flags with defaults
 		flag.Usage = func() {
 			fmt.Fprintln(os.Stderr, "Usage: olaf install [flags]")
 			flag.PrintDefaults()
 		}
-		
+
 		// This will trigger the install flow
 		// We need to call the main install logic here
 		// For now, let's use exec to call olaf install
@@ -2947,24 +2947,24 @@ func handleDistribute(args []string) {
 			os.Args = oldArgs
 			continue
 		}
-		
+
 		// Build install command with non-interactive mode
 		installArgs := []string{"install", "--non-interactive", "--select", *selectFlag}
 		if *verbose {
 			fmt.Printf("  Running: %s %v\n", exePath, installArgs)
 		}
-		
+
 		cmd := exec.Command(exePath, installArgs...)
 		cmd.Dir = repo.Path
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
-		
+
 		if err := cmd.Run(); err != nil {
 			fmt.Fprintf(os.Stderr, "  ✗ Error: installation failed: %v\n", err)
 			os.Args = oldArgs
 			continue
 		}
-		
+
 		os.Args = oldArgs
 		fmt.Println("  ✓ Success")
 		successCount++
@@ -2979,63 +2979,64 @@ func findGitRepositories(root string, verbose bool) []RepoInfo {
 	var mu sync.Mutex
 	var scannedDirs int
 	var lastPrint time.Time
-	
-	// Walk the directory tree
+
 	err := filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			if verbose {
 				fmt.Fprintf(os.Stderr, "[WARN] Error accessing %s: %v\n", path, err)
 			}
-			return nil // Skip inaccessible directories
+			return nil // Skip inaccessible entries
 		}
 
-		// Show progress periodically
-		if info.IsDir() {
-			scannedDirs++
-			if time.Since(lastPrint) > 500*time.Millisecond {
-				fmt.Printf("\rScanning... %d directories checked, %d repos found", scannedDirs, len(repos))
-				lastPrint = time.Now()
-			}
-			
-			// Check if this directory itself is a Git repository
-			gitPath := filepath.Join(path, ".git")
-			if gitStat, err := os.Stat(gitPath); err == nil && gitStat.IsDir() {
-				// This is a repository root, add it to our list
-				queryIndexPath := filepath.Join(path, ".olaf", "core", "reference", "query-competency-index.md")
-				
-				repoInfo := RepoInfo{
-					Path:    path,
-					HasOlaf: false,
-				}
-				
-				// Check if OLAF is installed by looking for query-competency-index.md
-				if stat, err := os.Stat(queryIndexPath); err == nil {
-					repoInfo.HasOlaf = true
-					repoInfo.LastModified = stat.ModTime().Format("2006-01-02 15:04")
-				}
-				
-				mu.Lock()
-				repos = append(repos, repoInfo)
-				mu.Unlock()
-				
-				// Still walk into this repo to find nested repos
-				// but skip if it's not a directory we want to search
-			}
+		if !info.IsDir() {
+			return nil
 		}
 
-		// Skip hidden directories except .git itself
-		if info.IsDir() && strings.HasPrefix(info.Name(), ".") && info.Name() != ".git" {
+		name := info.Name()
+
+		// Skip hidden directories (except .git itself)
+		if strings.HasPrefix(name, ".") && name != ".git" {
 			return filepath.SkipDir
 		}
 
-		// Skip common large directories
-		if info.IsDir() {
-			lower := strings.ToLower(info.Name())
-			if lower == "node_modules" || lower == "vendor" || lower == "target" || 
-			   lower == "build" || lower == "dist" || lower == ".venv" || lower == "venv" ||
-			   lower == ".git" {  // Skip .git directories to avoid descending into them
-				return filepath.SkipDir
+		// Skip common large/vendor-like directories entirely
+		lower := strings.ToLower(name)
+		if lower == "node_modules" || lower == "vendor" || lower == "target" ||
+			lower == "build" || lower == "dist" || lower == ".venv" || lower == "venv" {
+			return filepath.SkipDir
+		}
+
+		// Show progress periodically
+		scannedDirs++
+		if time.Since(lastPrint) > 500*time.Millisecond {
+			fmt.Printf("\rScanning... %d directories checked, %d repos found", scannedDirs, len(repos))
+			lastPrint = time.Now()
+		}
+
+		// Check if this directory itself is a Git repository
+		gitPath := filepath.Join(path, ".git")
+		if gitStat, err := os.Stat(gitPath); err == nil && gitStat.IsDir() {
+			queryIndexPath := filepath.Join(path, ".olaf", "core", "reference", "query-competency-index.md")
+
+			repoInfo := RepoInfo{
+				Path:    path,
+				HasOlaf: false,
 			}
+
+			// Check if OLAF is installed by looking for query-competency-index.md
+			if stat, err := os.Stat(queryIndexPath); err == nil {
+				repoInfo.HasOlaf = true
+				repoInfo.LastModified = stat.ModTime().Format("2006-01-02 15:04")
+			}
+
+			mu.Lock()
+			repos = append(repos, repoInfo)
+			mu.Unlock()
+		}
+
+		// Never descend into .git directories themselves
+		if name == ".git" {
+			return filepath.SkipDir
 		}
 
 		return nil
@@ -3056,11 +3057,10 @@ func findGitRepositories(root string, verbose bool) []RepoInfo {
 	return repos
 }
 
-
 // getCurrentRepoRef uses existing utility to get current repo info
 func getCurrentRepoRef() (model.RepoRef, error) {
 	var repoRef model.RepoRef
-	
+
 	// Get current remote URL using git
 	cmd := exec.Command("git", "remote", "get-url", "origin")
 	urlBytes, err := cmd.Output()
@@ -3068,7 +3068,7 @@ func getCurrentRepoRef() (model.RepoRef, error) {
 		return repoRef, fmt.Errorf("failed to get git remote: %v", err)
 	}
 	url := strings.TrimSpace(string(urlBytes))
-	
+
 	// Parse URL using existing utility
 	repoRef, err = util.ParseGitHubURL(url)
 	if err != nil {
@@ -3077,19 +3077,19 @@ func getCurrentRepoRef() (model.RepoRef, error) {
 	if repoRef.Owner == "" || repoRef.Repo == "" {
 		return repoRef, fmt.Errorf("invalid GitHub URL parsed: %s", url)
 	}
-	
+
 	// Get current branch
 	cmd = exec.Command("git", "rev-parse", "--abbrev-ref", "HEAD")
 	branchBytes, err := cmd.Output()
 	if err != nil {
 		return repoRef, fmt.Errorf("failed to get git branch: %v", err)
 	}
-	
+
 	repoRef.Branch = strings.TrimSpace(string(branchBytes))
 	if repoRef.Branch == "" {
 		repoRef.Branch = "main" // default fallback
 	}
-	
+
 	return repoRef, nil
 }
 
@@ -3100,12 +3100,12 @@ func calculateSHA256(filePath string) (string, error) {
 		return "", err
 	}
 	defer file.Close()
-	
+
 	hash := sha256.New()
 	if _, err := io.Copy(hash, file); err != nil {
 		return "", err
 	}
-	
+
 	return fmt.Sprintf("%x", hash.Sum(nil)), nil
 }
 
@@ -3116,13 +3116,13 @@ func copyFile(src, dst string) error {
 		return err
 	}
 	defer srcFile.Close()
-	
+
 	dstFile, err := os.Create(dst)
 	if err != nil {
 		return err
 	}
 	defer dstFile.Close()
-	
+
 	_, err = io.Copy(dstFile, srcFile)
 	return err
 }
@@ -3136,12 +3136,12 @@ func determineBundleType(owner string, experimental bool) string {
 	if experimental {
 		return "experimental"
 	}
-	
+
 	// Check if OSS repository
 	if owner == "AmadeusITGroup" || owner == "Amadeus-xDLC" {
 		return "oss-stable"
 	}
-	
+
 	return "enterprise-stable"
 }
 
@@ -3153,32 +3153,32 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 	if data, err := os.ReadFile(cachedManifestPath); err == nil {
 		_ = json.Unmarshal(data, &cachedManifests)
 	}
-	
+
 	// Download manifests from each registry
 	var newManifests []BundleManifest
 	bundleFiles := []string{}
-	
+
 	for idx, rr := range repos {
 		if verbose {
 			fmt.Printf("[%s] [TRACE] bundle: downloading manifest from %s/%s@%s\n", ts(), rr.Owner, rr.Repo, rr.Branch)
 		}
-		
+
 		// Download standard distribution manifest from registry
 		manifestPath := ".olaf/bundles/distribution-manifest.json"
 		manifestData, err := githubx.GetRaw(githubx.Repo{Owner: rr.Owner, Name: rr.Repo}, manifestPath, rr.Branch, ghToken)
-		
+
 		// Derive cache names based on repo info (with sanitized branch name)
 		safeBranch := strings.ReplaceAll(rr.Branch, "/", "-")
 		var bundleInfo *BundleInfo
 		cacheName := fmt.Sprintf("bundle-%s__%s__%s-%d.%s", rr.Owner, rr.Repo, safeBranch, idx+1, ext)
 		cachePath := filepath.Join(globalDir, cacheName)
-		
+
 		if err != nil {
 			// Manifest missing - fall back to direct bundle download without SHA256 verification
 			if verbose {
 				fmt.Printf("[%s] [TRACE] bundle: manifest miss %s/%s@%s (%v), trying direct bundle download\n", ts(), rr.Owner, rr.Repo, rr.Branch, err)
 			}
-			
+
 			// Try to download bundle directly
 			bundleType := determineBundleType(rr.Owner, experimental)
 			targetName := fmt.Sprintf("olaf-%s.%s", bundleType, ext)
@@ -3186,7 +3186,7 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 			if verbose {
 				fmt.Printf("[%s] [TRACE] bundle: try direct download %s/%s@%s path=%s\n", ts(), rr.Owner, rr.Repo, rr.Branch, bundlePath)
 			}
-			
+
 			bundleData, err := githubx.GetRaw(githubx.Repo{Owner: rr.Owner, Name: rr.Repo}, bundlePath, rr.Branch, ghToken)
 			if err != nil {
 				if verbose {
@@ -3194,7 +3194,7 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				}
 				continue
 			}
-			
+
 			// Save to cache without SHA256 verification
 			tmpPath := cachePath + ".tmp"
 			if err := os.WriteFile(tmpPath, bundleData, 0644); err == nil {
@@ -3206,7 +3206,7 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 			}
 			continue
 		}
-		
+
 		var manifest BundleManifest
 		if err := json.Unmarshal(manifestData, &manifest); err != nil {
 			if verbose {
@@ -3214,9 +3214,9 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 			}
 			continue
 		}
-		
+
 		newManifests = append(newManifests, manifest)
-		
+
 		// Find the bundle for our extension
 		bundleType := determineBundleType(rr.Owner, experimental)
 		targetName := fmt.Sprintf("olaf-%s.%s", bundleType, ext)
@@ -3226,14 +3226,14 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				break
 			}
 		}
-		
+
 		if bundleInfo == nil {
 			if verbose {
 				fmt.Printf("[%s] [TRACE] bundle: no %s bundle in manifest %s/%s@%s\n", ts(), ext, rr.Owner, rr.Repo, rr.Branch)
 			}
 			continue
 		}
-		
+
 		// Check if we need to download or can use cache
 		needsDownload := true
 		if idx < len(cachedManifests) {
@@ -3251,14 +3251,14 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				}
 			}
 		}
-		
+
 		if needsDownload {
 			// Download the bundle
 			bundlePath := path.Join(".olaf", "bundles", bundleInfo.Name)
 			if verbose {
 				fmt.Printf("[%s] [TRACE] bundle: downloading %s/%s@%s path=%s\n", ts(), rr.Owner, rr.Repo, rr.Branch, bundlePath)
 			}
-			
+
 			bundleData, err := githubx.GetRaw(githubx.Repo{Owner: rr.Owner, Name: rr.Repo}, bundlePath, rr.Branch, ghToken)
 			if err != nil {
 				if verbose {
@@ -3266,7 +3266,7 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				}
 				continue
 			}
-			
+
 			// Verify SHA256
 			hash := sha256.New()
 			hash.Write(bundleData)
@@ -3277,7 +3277,7 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				}
 				continue
 			}
-			
+
 			// Save to cache
 			tmpPath := cachePath + ".tmp"
 			if err := os.WriteFile(tmpPath, bundleData, 0644); err == nil {
@@ -3287,20 +3287,20 @@ func downloadBundlesUsingManifest(repos []model.RepoRef, ext, globalDir, ghToken
 				}
 			}
 		}
-		
+
 		bundleFiles = append(bundleFiles, cachePath)
 	}
-	
+
 	// Save updated manifest cache
 	if len(newManifests) > 0 {
 		if data, err := json.MarshalIndent(newManifests, "", "  "); err == nil {
 			_ = os.WriteFile(cachedManifestPath, data, 0644)
 		}
 	}
-	
+
 	// Clean up bundles with higher indices than what we have
 	cleanupHigherIndexBundles(globalDir, len(repos), ext, verbose)
-	
+
 	return bundleFiles, nil
 }
 
@@ -3311,12 +3311,12 @@ func cleanupHigherIndexBundles(globalDir string, maxIndex int, ext string, verbo
 	if err != nil {
 		return
 	}
-	
+
 	for _, entry := range entries {
 		if entry.IsDir() {
 			continue
 		}
-		
+
 		name := entry.Name()
 		// Match pattern: bundle-*-{index}.{ext}
 		if strings.HasPrefix(name, "bundle-") && strings.HasSuffix(name, "."+ext) {
@@ -3344,15 +3344,15 @@ func findLatestBundle(repo githubx.Repo, branch, ext, token string) (string, err
 	if err != nil {
 		return "", err
 	}
-	
+
 	targetName := fmt.Sprintf("olaf.bundle-latest.%s", ext)
-	
+
 	for _, entry := range entries {
 		if entry.Type == "file" && entry.Name == targetName {
 			return path.Join(bundlesDir, entry.Name), nil
 		}
 	}
-	
+
 	return "", fmt.Errorf("no latest bundle file found (looking for %s)", targetName)
 }
 

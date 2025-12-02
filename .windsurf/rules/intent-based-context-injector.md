@@ -1,5 +1,5 @@
 ---
-trigger: always_on
+trigger: model_decision
 description: Auto-detects development intents (git operations, code actions, code review, unit testing) and automatically loads relevant practice guidelines into context for consistent application of standards ---
 ---
 
