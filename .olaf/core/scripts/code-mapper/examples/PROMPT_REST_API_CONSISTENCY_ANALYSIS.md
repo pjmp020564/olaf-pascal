@@ -115,7 +115,7 @@ Output: Consistency audit report with prioritized improvements
 **Step 1: Foundation analysis**
 ```bash
 cd /c/Users/ppaccaud/coderepos/plandex
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py --foundation . --output-dir ./analysis
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py --foundation . --output-dir ./analysis
 ```
 
 **Step 2: Identify framework**
@@ -132,8 +132,8 @@ cat /c/Users/ppaccaud/coderepos/plandex/app/server/routes/routes.go | head -200
 **Step 4: Analyze handler implementations**
 ```bash
 cd /c/Users/ppaccaud/coderepos/plandex
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py --contextual-read "app/server/handlers/plans_crud.go:CreatePlanHandler" --show-related-code
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py --contextual-read "app/server/handlers/users.go:ListUsersHandler" --show-related-code
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py --contextual-read "app/server/handlers/plans_crud.go:CreatePlanHandler" --show-related-code
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py --contextual-read "app/server/handlers/users.go:ListUsersHandler" --show-related-code
 ```
 
 **Step 5: Compile findings**

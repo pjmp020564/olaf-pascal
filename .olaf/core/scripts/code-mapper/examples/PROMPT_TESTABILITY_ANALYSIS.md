@@ -118,7 +118,7 @@ Format: Follow TEMPLATE_API_IMPACT_ANALYSIS.md structure
 
 ```bash
 cd /c/Users/ppaccaud/coderepos/genai.olaf/vscode-extension
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py \
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py \
   --contextual-read "src/services/fileIntegrityService.ts:FileIntegrityService" \
   --show-related-code
 ```

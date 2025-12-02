@@ -68,7 +68,7 @@ Output: Detailed report with specific rename/redesign proposals for each inconsi
 
 ```bash
 cd /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/olaf
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py \
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py \
   --foundation . \
   --output-dir ./analysis
 ```

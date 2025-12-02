@@ -48,7 +48,7 @@ Output format: Follow TEMPLATE_API_IMPACT_ANALYSIS.md for each proposed change.
 ### Step 1: Foundation Analysis
 ```bash
 cd /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/olaf
-python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/agentic/code-mapper/run.py \
+python /c/Users/ppaccaud/coderepos/genai.olaf/.olaf/core/scripts/code-mapper/run.py \
   --foundation . \
   --output-dir ./analysis
 ```
