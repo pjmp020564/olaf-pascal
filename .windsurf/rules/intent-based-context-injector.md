@@ -1,5 +1,5 @@
 ---
-trigger: model_decision
+trigger: always_on
 description: Auto-detects development intents (git operations, code actions, code review, unit testing) and automatically loads relevant practice guidelines into context for consistent application of standards ---
 ---
 
@@ -28,24 +28,26 @@ description: Auto-detects development intents (git operations, code actions, cod
 **Patterns**: ["git", "commit", "add and commit", "git add", "stage", "push", "pull", "merge", "branch"]
 
 **MUST Load**: 
-- #[[file:.olaf/data/practices/git-guidelines.md]]
+- #[[file:.olaf/data/practices/guidances/git/git-guidelines.md]]
 
-**Announce**: 
+**Announce**:  
 ```
 📋 Git guidelines loaded (detected: git operations)
 ```
+
 
 ### Code Review
 **Patterns**: ["review code", "code review", "check code", "inspect code", "coding standards"]
 
 **MUST Load**:
-- #[[file:.olaf/data/practices/code-review-guidelines.md]]
+- #[[file:.olaf/data/practices/guidances/review/code-reviews/code-review-guidelines.md]]
 - #[[file:.olaf/data/practices/standards/universal-coding-standards.md]]
 
 **Announce**: 
 ```
 📋 Code review guidelines loaded (detected: code review intent)
 ```
+
 
 ### Code Actions
 **Patterns**: ["write code", "create function", "implement", "develop", "code", "programming", "refactor", "fix bug"]
@@ -71,12 +73,13 @@ description: Auto-detects development intents (git operations, code actions, cod
 📋 Testing standards loaded (detected: testing intent)
 ```
 
+
 ## Execution Order
 
-**STEP 1**: Scan for intent patterns (user message + attachments)
-**STEP 2**: Load ALL matching practice files
-**STEP 3**: Announce loaded practices to user
-**STEP 4**: Proceed with user request while applying guidelines
+**STEP 1**: Scan for intent patterns (user message + attachments)  
+**STEP 2**: Load ALL matching practice files  
+**STEP 3**: Announce loaded practices to user  
+**STEP 4**: Proceed with user request while applying guidelines  
 
 ## Examples
 
