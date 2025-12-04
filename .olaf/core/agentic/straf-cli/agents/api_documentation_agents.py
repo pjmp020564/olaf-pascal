@@ -471,11 +471,8 @@ class APIDocumentationOrchestrator:
             output_files.append(spec_rest_file)
             print(f"  Saved REST specification: {spec_rest_file}")
         
-        if 'SOAP' in api_types:
-            spec_soap_file = os.path.join(output_folder, "specification_soap.wsdl")
-            self._save_soap_specification(discovery_result['apis'], spec_soap_file)
-            output_files.append(spec_soap_file)
-            print(f"  Saved SOAP specification: {spec_soap_file}")
+        # SOAP specifications: Keep only timestamped files (valid LLM-generated WSDLs)
+        # Merging will be implemented later with proper section-level operations
         
         if 'GraphQL' in api_types:
             spec_graphql_file = os.path.join(output_folder, "specification_graphql.graphql")
