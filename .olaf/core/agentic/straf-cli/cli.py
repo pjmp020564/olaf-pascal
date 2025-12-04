@@ -2,7 +2,7 @@
 """
 Strands CLI - A command-line interface demonstrating AWS Strands patterns
 
-This CLI showcases eight different AWS Strands patterns:
+This CLI showcases nine different AWS Strands patterns:
 1. 'analyze' - Multi-step workflow with subagents
 2. 'collaborate' - Multi-agent coordination with cross-agent communication
 3. 'multi-persona' - Multi-persona analysis of multi-repository solutions
@@ -11,6 +11,7 @@ This CLI showcases eight different AWS Strands patterns:
 6. 'doc-external' - External documentation (MkDocs) generation
 7. 'researcher' - Agent-driven research workflows
 8. 'refactor' - Iterative code maintainability improvement
+9. 'document-api' - Comprehensive API documentation generation with test/spec generation
 
 Requirements: 4.1, 4.2
 """
@@ -133,6 +134,9 @@ Examples:
   
   # Generate truth-based documentation with source attribution
   python cli.py code-doc --repo ./my-project --output docs/code-doc.md
+  
+  # Generate comprehensive API documentation with tests and specifications
+  python cli.py document-api --repo ./my-api --output ./api-docs
 
 For more information, see the README.md file.
             """
@@ -472,6 +476,51 @@ For more information, see the README.md file.
             metavar='DIR'
         )
         
+        # 'document-api' command - Comprehensive API documentation generation
+        document_api_parser = subparsers.add_parser(
+            'document-api',
+            help='Generate comprehensive API documentation from code',
+            description='Discover, analyze, and document REST/SOAP/GraphQL APIs across multiple languages'
+        )
+        document_api_parser.add_argument(
+            '--repo',
+            type=str,
+            required=True,
+            help='Repository path to analyze for API endpoints',
+            metavar='PATH'
+        )
+        document_api_parser.add_argument(
+            '--output',
+            type=str,
+            required=True,
+            help='Output folder for generated documentation, tests, and specifications',
+            metavar='DIR'
+        )
+        document_api_parser.add_argument(
+            '--doc-folder',
+            type=str,
+            help='Optional: Existing documentation folder for cross-reference',
+            metavar='PATH'
+        )
+        document_api_parser.add_argument(
+            '--spec-folder',
+            type=str,
+            help='Optional: Existing specification folder (Swagger/WSDL) for cross-reference',
+            metavar='PATH'
+        )
+        document_api_parser.add_argument(
+            '--test-folder',
+            type=str,
+            help='Optional: Existing test folder (Postman/SoapUI) for cross-reference',
+            metavar='PATH'
+        )
+        document_api_parser.add_argument(
+            '--limit',
+            type=int,
+            help='Optional: Limit the number of endpoints to process (for testing)',
+            metavar='N'
+        )
+        
         return parser
     
     def _load_config(self, args: argparse.Namespace) -> CLIConfig:
@@ -538,6 +587,9 @@ For more information, see the README.md file.
             elif args.command == 'refactor':
                 from commands.refactor_handler import handle_refactor
                 return handle_refactor(args, self.config)
+            elif args.command == 'document-api':
+                from commands.document_api_handler import handle_document_api
+                return handle_document_api(args, self.config)
             else:
                 logger.error(f"Unknown command: {args.command}")
                 return 1

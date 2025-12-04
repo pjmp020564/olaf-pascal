@@ -48,6 +48,11 @@ logger = get_logger()
 
 # Model pricing (per 1M tokens) - Update these based on current AWS Bedrock pricing
 MODEL_PRICING = {
+    # Claude 4.5 Sonnet (NEW - most powerful)
+    'us.anthropic.claude-sonnet-4-5-20250929-v1:0': {
+        'input': 3.00,
+        'output': 15.00
+    },
     # Claude 3.5 Sonnet
     'anthropic.claude-3-5-sonnet-20240620-v1:0': {
         'input': 3.00,
@@ -57,7 +62,7 @@ MODEL_PRICING = {
         'input': 3.00,
         'output': 15.00
     },
-    # Claude 3.5 Sonnet v2 (new)
+    # Claude 3.5 Sonnet v2
     'us.anthropic.claude-sonnet-4-20250514-v1:0': {
         'input': 3.00,
         'output': 15.00
