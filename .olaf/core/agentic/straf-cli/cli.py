@@ -520,6 +520,15 @@ For more information, see the README.md file.
             help='Optional: Limit the number of endpoints to process (for testing)',
             metavar='N'
         )
+        document_api_parser.add_argument(
+            '--generate',
+            type=str,
+            nargs='+',
+            choices=['docs', 'tests', 'specs', 'data', 'all'],
+            default=['all'],
+            help='Select what to generate: docs (documentation), tests (Postman/SoapUI), specs (OpenAPI/WSDL), data (test data CSV), all (default)',
+            metavar='TYPE'
+        )
         
         return parser
     

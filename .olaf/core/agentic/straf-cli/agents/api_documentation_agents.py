@@ -151,6 +151,7 @@ class APIDocumentationOrchestrator:
         spec_folder: Optional[str] = None,
         test_folder: Optional[str] = None,
         limit: Optional[int] = None,
+        generate: Optional[Dict[str, bool]] = None,
         verbose: bool = False
     ) -> Dict[str, Any]:
         """
@@ -163,6 +164,7 @@ class APIDocumentationOrchestrator:
             spec_folder: Optional path to existing specifications
             test_folder: Optional path to existing tests
             limit: Optional limit on number of endpoints to process
+            generate: Dict specifying what to generate: {'docs': bool, 'tests': bool, 'specs': bool, 'data': bool}
             verbose: Enable verbose logging
             
         Returns:
@@ -170,6 +172,12 @@ class APIDocumentationOrchestrator:
         """
         self.start_time = time.time()
         self.repo_path = repo_path  # Store for relative path calculations
+        
+        # Default to generating everything
+        if generate is None:
+            generate = {'docs': True, 'tests': True, 'specs': True, 'data': True}
+        
+        self.generate_options = generate
         
         try:
             # Stage 1: Discovery & Inventory
@@ -219,7 +227,7 @@ class APIDocumentationOrchestrator:
             print("-" * 80)
             
             save_result = self._stage3_save_report(
-                discovery_result, generation_result, output_folder, verbose
+                apis_to_process, discovery_result, generation_result, output_folder, verbose
             )
             
             print(f"[OK] Saved {len(save_result['output_files'])} files")
@@ -364,25 +372,33 @@ class APIDocumentationOrchestrator:
                 # Call Bedrock agent for analysis
                 analysis = self._call_analysis_agent(api, source_code, verbose)
                 
-                # Generate documentation based on analysis
-                documentation = self._call_documentation_agent(api, analysis, verbose)
-                api.documentation_generated = bool(documentation)
-                documented += 1 if api.documentation_generated else 0
+                # Generate documentation based on analysis (if requested)
+                documentation = None
+                if self.generate_options.get('docs', True):
+                    documentation = self._call_documentation_agent(api, analysis, verbose)
+                    api.documentation_generated = bool(documentation)
+                    documented += 1 if api.documentation_generated else 0
                 
-                # Generate tests based on analysis
-                tests = self._call_test_generation_agent(api, analysis, verbose)
-                api.tests_generated = bool(tests)
-                tests_generated += 1 if api.tests_generated else 0
+                # Generate tests based on analysis (if requested)
+                tests = None
+                if self.generate_options.get('tests', True):
+                    tests = self._call_test_generation_agent(api, analysis, verbose)
+                    api.tests_generated = bool(tests)
+                    tests_generated += 1 if api.tests_generated else 0
                 
-                # Generate specification based on analysis
-                spec = self._call_specification_agent(api, analysis, verbose)
-                api.spec_generated = bool(spec)
-                specs_generated += 1 if api.spec_generated else 0
+                # Generate specification based on analysis (if requested)
+                spec = None
+                if self.generate_options.get('specs', True):
+                    spec = self._call_specification_agent(api, analysis, verbose)
+                    api.spec_generated = bool(spec)
+                    specs_generated += 1 if api.spec_generated else 0
                 
-                # Generate test data
-                test_data = self._call_test_data_agent(api, analysis, verbose)
-                api.test_data_generated = bool(test_data)
-                test_data_files += 1 if api.test_data_generated else 0
+                # Generate test data (if requested)
+                test_data = None
+                if self.generate_options.get('data', True):
+                    test_data = self._call_test_data_agent(api, analysis, verbose)
+                    api.test_data_generated = bool(test_data)
+                    test_data_files += 1 if api.test_data_generated else 0
                 
                 # Store generated content on API object
                 api.generated_documentation = documentation
@@ -414,6 +430,7 @@ class APIDocumentationOrchestrator:
     
     def _stage3_save_report(
         self,
+        apis_to_save: List[APIEndpoint],
         discovery_result: Dict[str, Any],
         generation_result: Dict[str, Any],
         output_folder: str,
@@ -425,7 +442,8 @@ class APIDocumentationOrchestrator:
         Saves all generated artifacts with timestamps and creates final report.
         
         Args:
-            discovery_result: Results from Stage 1
+            apis_to_save: Only the APIs that were actually processed (respects --limit)
+            discovery_result: Results from Stage 1 (for reporting total discovered)
             generation_result: Results from Stage 2
             output_folder: Output folder path
             verbose: Verbose mode
@@ -436,55 +454,60 @@ class APIDocumentationOrchestrator:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         output_files = []
         
-        # Save documentation (all API types) - cumulative file
-        doc_file = os.path.join(output_folder, "documentation.md")
-        self._save_documentation(discovery_result['apis'], doc_file)
-        output_files.append(doc_file)
-        print(f"  Saved documentation: {doc_file}")
-        
-        # Get API types present
-        api_types = set(api.api_type for api in discovery_result['apis'])
-        
-        # Save tests by type (cumulative files - merge across runs)
-        if 'REST' in api_types:
-            test_rest_file = os.path.join(output_folder, "tests_rest.json")
-            self._save_rest_tests(discovery_result['apis'], test_rest_file)
-            output_files.append(test_rest_file)
-            print(f"  Saved REST tests: {test_rest_file}")
-        
-        if 'SOAP' in api_types:
-            test_soap_file = os.path.join(output_folder, "tests_soap.xml")
-            self._save_soap_tests(discovery_result['apis'], test_soap_file)
-            output_files.append(test_soap_file)
-            print(f"  Saved SOAP tests: {test_soap_file}")
-        
-        if 'GraphQL' in api_types:
-            test_graphql_file = os.path.join(output_folder, "tests_graphql.json")
-            self._save_graphql_tests(discovery_result['apis'], test_graphql_file)
-            output_files.append(test_graphql_file)
-            print(f"  Saved GraphQL tests: {test_graphql_file}")
-        
-        # Save specifications by type (cumulative files - merge across runs)
-        if 'REST' in api_types:
-            spec_rest_file = os.path.join(output_folder, "specification_rest.json")
-            self._save_rest_specification(discovery_result['apis'], spec_rest_file)
-            output_files.append(spec_rest_file)
-            print(f"  Saved REST specification: {spec_rest_file}")
-        
-        # SOAP specifications: Keep only timestamped files (valid LLM-generated WSDLs)
+        # All outputs are timestamped - no merging across runs
         # Merging will be implemented later with proper section-level operations
         
-        if 'GraphQL' in api_types:
-            spec_graphql_file = os.path.join(output_folder, "specification_graphql.graphql")
-            self._save_graphql_specification(discovery_result['apis'], spec_graphql_file)
-            output_files.append(spec_graphql_file)
-            print(f"  Saved GraphQL specification: {spec_graphql_file}")
+        # Get API types present IN THE PROCESSED APIs (not all discovered)
+        api_types = set(api.api_type for api in apis_to_save)
         
-        # Save test data (all API types)
-        test_data_file = os.path.join(output_folder, f"test_data_{timestamp}.csv")
-        self._save_test_data(discovery_result['apis'], test_data_file)
-        output_files.append(test_data_file)
-        print(f"  Saved test data: {test_data_file}")
+        # Save timestamped documentation (if generated)
+        if self.generate_options.get('docs', True):
+            doc_file = os.path.join(output_folder, f"documentation_{timestamp}.md")
+            self._save_documentation(apis_to_save, doc_file)
+            output_files.append(doc_file)
+            print(f"  Saved documentation: {doc_file}")
+        
+        # Save timestamped REST tests (if generated)
+        if self.generate_options.get('tests', True) and 'REST' in api_types:
+            rest_tests_file = os.path.join(output_folder, f"tests_rest_{timestamp}.json")
+            self._save_rest_tests(apis_to_save, rest_tests_file)
+            output_files.append(rest_tests_file)
+            print(f"  Saved REST tests: {rest_tests_file}")
+        
+        # Save timestamped SOAP tests (if generated)
+        if self.generate_options.get('tests', True) and 'SOAP' in api_types:
+            soap_tests_file = os.path.join(output_folder, f"tests_soap_{timestamp}.xml")
+            self._save_soap_tests(apis_to_save, soap_tests_file)
+            output_files.append(soap_tests_file)
+            print(f"  Saved SOAP tests: {soap_tests_file}")
+        
+        # Save timestamped REST specifications (if generated)
+        if self.generate_options.get('specs', True) and 'REST' in api_types:
+            rest_spec_file = os.path.join(output_folder, f"specification_rest_{timestamp}.json")
+            self._save_rest_specification(apis_to_save, rest_spec_file)
+            output_files.append(rest_spec_file)
+            print(f"  Saved REST specification: {rest_spec_file}")
+        
+        # Save timestamped SOAP specifications (if generated)
+        if self.generate_options.get('specs', True) and 'SOAP' in api_types:
+            soap_spec_file = os.path.join(output_folder, f"specification_soap_{timestamp}.wsdl")
+            self._save_soap_specification(apis_to_save, soap_spec_file)
+            output_files.append(soap_spec_file)
+            print(f"  Saved SOAP specification: {soap_spec_file}")
+        
+        # Save timestamped GraphQL specifications (if generated)
+        if self.generate_options.get('specs', True) and 'GraphQL' in api_types:
+            graphql_spec_file = os.path.join(output_folder, f"specification_graphql_{timestamp}.graphql")
+            self._save_graphql_specification(apis_to_save, graphql_spec_file)
+            output_files.append(graphql_spec_file)
+            print(f"  Saved GraphQL specification: {graphql_spec_file}")
+        
+        # Save test data (if generated)
+        if self.generate_options.get('data', True):
+            test_data_file = os.path.join(output_folder, f"test_data_{timestamp}.csv")
+            self._save_test_data(apis_to_save, test_data_file)
+            output_files.append(test_data_file)
+            print(f"  Saved test data: {test_data_file}")
         
         # Save summary report
         report_file = os.path.join(output_folder, f"generation_report_{timestamp}.json")
@@ -731,56 +754,67 @@ class APIDocumentationOrchestrator:
             }
         
         # Track existing endpoint names to avoid duplicates
-        existing_names = {item['name'] for item in postman_collection.get('item', [])}
-        new_count = 0
+        # Organize by endpoint using folders
+        endpoint_folders = {}  # endpoint -> folder object
         
         for api in rest_apis:
+            endpoint_path = api.endpoint
+            
+            # Create or get folder for this endpoint
+            if endpoint_path not in endpoint_folders:
+                folder = {
+                    "name": f"{api.method} {endpoint_path}",
+                    "item": [],
+                    "description": f"Test cases for {api.method} {endpoint_path}"
+                }
+                endpoint_folders[endpoint_path] = folder
+            else:
+                folder = endpoint_folders[endpoint_path]
+            
             # Use AI-generated tests if available
             if hasattr(api, 'generated_tests') and api.generated_tests:
                 test_cases = api.generated_tests.get('test_cases', [])
                 if test_cases:
-                    # Add all generated test cases for this endpoint (skip duplicates)
+                    # Add all generated test cases to the folder
                     for test_case in test_cases:
-                        test_name = test_case.get('name', f"{api.method} {api.endpoint}")
-                        if test_name not in existing_names:
-                            postman_collection["item"].append(test_case)
-                            existing_names.add(test_name)
-                            new_count += 1
+                        folder["item"].append(test_case)
                     continue
             
             # Fallback to basic template if no AI-generated tests
-            test_name = f"{api.method} {api.endpoint}"
-            if test_name not in existing_names:
-                postman_collection["item"].append({
-                    "name": test_name,
-                    "request": {
-                        "method": api.method,
-                        "header": [
-                            {"key": "Content-Type", "value": "application/json"}
-                        ],
-                        "url": {
-                            "raw": f"{{{{baseUrl}}}}{api.endpoint}",
-                            "host": ["{{baseUrl}}"],
-                            "path": api.endpoint.split('/')[1:]
+            folder["item"].append({
+                "name": f"Test {api.method} {api.endpoint}",
+                "request": {
+                    "method": api.method,
+                    "header": [
+                        {"key": "Content-Type", "value": "application/json"}
+                    ],
+                    "url": {
+                        "raw": f"{{{{baseUrl}}}}{api.endpoint}",
+                        "host": ["{{baseUrl}}"],
+                        "path": api.endpoint.split('/')[1:]
+                    }
+                },
+                "event": [
+                    {
+                        "listen": "test",
+                        "script": {
+                            "exec": [
+                                "pm.test('Status code is 2xx', function() {",
+                                "    pm.response.to.be.success;",
+                                "});"
+                            ]
                         }
-                    },
-                    "event": [
-                        {
-                            "listen": "test",
-                            "script": {
-                                "exec": [
-                                    "pm.test('Status code is 2xx', function() {",
-                                    "    pm.response.to.be.success;",
-                                    "});"
-                                ]
-                            }
-                        }
-                    ]
-                })
-                existing_names.add(test_name)
-                new_count += 1
+                    }
+                ]
+            })
         
-        print(f"  [MERGE] Added {new_count} new requests, total: {len(postman_collection['item'])}")
+        # Add all folders to collection
+        new_count = 0
+        for folder in endpoint_folders.values():
+            postman_collection["item"].append(folder)
+            new_count += len(folder["item"])
+        
+        print(f"  [ORGANIZE] {len(endpoint_folders)} endpoints, {new_count} test cases")
         
         with open(output_file, 'w', encoding='utf-8', errors='replace') as f:
             json.dump(postman_collection, f, indent=2)
@@ -1148,30 +1182,68 @@ class APIDocumentationOrchestrator:
             f.write(schema)
     
     def _save_test_data(self, apis: List[APIEndpoint], output_file: str) -> None:
-        """Save test data as CSV"""
+        """Save test data as CSV for table-driven testing"""
         import csv
         
         with open(output_file, 'w', newline='', encoding='utf-8') as f:
             writer = csv.writer(f)
-            writer.writerow(['endpoint', 'method_operation', 'request_payload', 'expected_response', 'test_type'])
+            # Enhanced CSV header for table-driven testing
+            writer.writerow([
+                'test_scenario',
+                'endpoint', 
+                'method',
+                'headers',
+                'request_body',
+                'expected_status',
+                'expected_fields',
+                'expected_values',
+                'assertion_type'
+            ])
             
             for api in apis:
-                # Example test
+                # Use LLM-generated test data if available
+                if hasattr(api, 'generated_test_data') and api.generated_test_data:
+                    test_data_obj = api.generated_test_data
+                    if isinstance(test_data_obj, dict) and 'test_data' in test_data_obj:
+                        for test_case in test_data_obj['test_data']:
+                            writer.writerow([
+                                test_case.get('test_scenario', 'unknown'),
+                                test_case.get('endpoint', api.endpoint),
+                                test_case.get('method', api.method),
+                                test_case.get('headers', '{}'),
+                                test_case.get('request_body', test_case.get('request_payload', '{}')),
+                                test_case.get('expected_status', 200),
+                                test_case.get('expected_fields', ''),
+                                test_case.get('expected_values', ''),
+                                test_case.get('assertion_type', test_case.get('test_type', 'functional'))
+                            ])
+                        continue
+                
+                # Fallback: Generate basic examples if no LLM data
+                # Happy path
                 writer.writerow([
+                    'happy_path',
                     api.endpoint,
                     api.method,
-                    '{}',  # Empty JSON for example
-                    '{"status": "success"}',
-                    'example'
+                    '{"Content-Type": "application/json"}',
+                    '{}',
+                    200,
+                    'status',
+                    'status=success',
+                    'functional'
                 ])
                 
-                # Edge case test
+                # Error case
                 writer.writerow([
+                    'invalid_request',
                     api.endpoint,
                     api.method,
+                    '{"Content-Type": "application/json"}',
                     '{"invalid": true}',
-                    '{"status": "error", "message": "Invalid input"}',
-                    'edge_case'
+                    400,
+                    'error,message',
+                    'error=true',
+                    'validation'
                 ])
     
     def _save_report(
@@ -1623,7 +1695,19 @@ class APIDocumentationOrchestrator:
         logger.debug(f"{agent_name}: Content length: {len(original_content)}")
         logger.debug(f"{agent_name}: First 500 chars: {original_content[:500]}")
         if len(original_content) > 500:
-            logger.debug(f"{agent_name}: Last 200 chars: {original_content[-200:]}")
+            logger.debug(f"{agent_name}: Last 500 chars: {original_content[-500:]}")
+        
+        # Try to log the specific JSON error from the most promising strategy (boundary extraction)
+        try:
+            start = content.find('{')
+            end = content.rfind('}')
+            if start != -1 and end != -1 and end > start:
+                json_str = content[start:end+1]
+                json.loads(json_str)  # This should fail
+        except json.JSONDecodeError as e:
+            logger.warning(f"{agent_name}: JSON parse error at position {e.pos}: {e.msg}")
+            logger.debug(f"{agent_name}: Error context: ...{json_str[max(0,e.pos-50):min(len(json_str),e.pos+50)]}...")
+        
         return None
     
     def _call_analysis_agent(self, api: APIEndpoint, source_code: str, verbose: bool) -> Dict[str, Any]:
@@ -1691,7 +1775,7 @@ Respond with ONLY the JSON, no other text."""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 2048,
+                    "maxTokens": 4096,  # Increased to prevent truncation for complex endpoints
                     "temperature": 0.3,
                 }
             )
@@ -1834,7 +1918,7 @@ Respond with ONLY the Markdown text following this exact template. Do not includ
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 2048,  # Increased from 1024 for comprehensive docs
+                    "maxTokens": 4096,  # Increased for comprehensive docs with multiple examples
                     "temperature": 0.1,  # Very low for maximum consistency across endpoints
                 }
             )
@@ -1959,7 +2043,7 @@ Respond with ONLY the JSON object, no other text."""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,  # Increased for detailed test cases
+                    "maxTokens": 5120,  # Increased for 5+ detailed test cases with assertions
                     "temperature": 0.2,  # Low for consistent test structure
                 }
             )
@@ -2049,7 +2133,7 @@ Respond with ONLY the SoapUI XML. Do NOT wrap in JSON or markdown code blocks.""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,
+                    "maxTokens": 5120,  # Increased for comprehensive SOAP test suites
                     "temperature": 0.2,
                 }
             )
@@ -2130,7 +2214,7 @@ Respond with ONLY the JSON, no other text."""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,
+                    "maxTokens": 5120,  # Increased for comprehensive GraphQL test suites
                     "temperature": 0.2,
                 }
             )
@@ -2260,7 +2344,7 @@ Respond with ONLY the JSON path object, no other text. Include all relevant fiel
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,  # Increased for detailed specs
+                    "maxTokens": 8192,  # Increased for complex OpenAPI specs with detailed schemas
                     "temperature": 0.1,  # Very consistent
                 }
             )
@@ -2348,7 +2432,7 @@ Example structure:
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,
+                    "maxTokens": 8192,  # Increased for complete WSDL with multiple operations
                     "temperature": 0.1,
                 }
             )
@@ -2446,7 +2530,7 @@ Respond with ONLY the JSON, no other text."""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 3072,
+                    "maxTokens": 8192,  # Increased for complete GraphQL schemas with types
                     "temperature": 0.1,
                 }
             )
@@ -2548,31 +2632,53 @@ Create test data rows for GraphQL:
 
 Generate 3-5 diverse GraphQL examples. Respond with ONLY the JSON, no other text."""
         else:
-            # REST/other prompt with JSON format
-            system_prompt = """You are a test data specialist creating realistic sample data.
-Generate valid example data and edge cases."""
+            # REST/other prompt with JSON format - Enhanced for table-driven testing
+            system_prompt = """You are a test data specialist creating comprehensive test data for table-driven testing frameworks.
+Generate realistic sample data with proper assertions for pytest, JUnit, and similar frameworks."""
             
-            user_prompt = f"""Generate test data for this API endpoint:
+            user_prompt = f"""Generate comprehensive test data for this API endpoint:
 
 **Endpoint:** {api.endpoint}
 **Method:** {api.method}
 **Analysis:**
 {json.dumps(analysis, indent=2)}
 
-Create test data rows:
+Create test data rows suitable for parameterized testing (pytest, JUnit, etc.):
 {{
   "test_data": [
     {{
+      "test_scenario": "happy_path",
       "endpoint": "{api.endpoint}",
       "method": "{api.method}",
-      "request_payload": "{{...}}",
-      "expected_response": "{{...}}",
-      "test_type": "example|edge_case"
+      "headers": "{{\\"Content-Type\\": \\"application/json\\"}}",
+      "request_body": "{{...}}",
+      "expected_status": 200,
+      "expected_fields": "field1,field2,field3",
+      "expected_values": "value1,value2",
+      "assertion_type": "functional"
     }}
   ]
 }}
 
-Generate 3-5 diverse examples. Respond with ONLY the JSON, no other text."""
+**Column meanings:**
+- test_scenario: Descriptive name (e.g., happy_path, missing_auth, invalid_input)
+- endpoint: API endpoint path
+- method: HTTP method
+- headers: JSON string of headers (escape quotes)
+- request_body: JSON string of request body (escape quotes)
+- expected_status: HTTP status code
+- expected_fields: Comma-separated list of expected response fields
+- expected_values: Comma-separated key=value pairs for specific field validations
+- assertion_type: functional|security|validation|performance|edge_case
+
+Generate 5-7 diverse test scenarios covering:
+1. Happy path (valid request, 200)
+2. Missing required fields (400)
+3. Invalid data format (400)
+4. Unauthorized (401 if auth required)
+5. Edge cases (boundary values, special characters)
+
+Respond with ONLY the JSON, no other text."""
         
         try:
             # Simple message - prompt is now clear enough
@@ -2581,7 +2687,7 @@ Generate 3-5 diverse examples. Respond with ONLY the JSON, no other text."""
                 messages=[{"role": "user", "content": [{"text": user_prompt}]}],
                 system=[{"text": system_prompt}],
                 inferenceConfig={
-                    "maxTokens": 2048,  # Increased for SOAP/GraphQL
+                    "maxTokens": 8192,  # Increased for complex endpoints with 5-7 comprehensive test scenarios
                     "temperature": 0.3,  # Lower temperature for better structure compliance
                 }
             )

@@ -4301,17 +4301,6 @@ class ExternalDocsOrchestrator:
             logger.info(f"  Total API Calls: {token_summary['api_calls']}")
             logger.info(f"  💰 Estimated Cost: ${token_summary['estimated_cost_usd']:.4f}")
             
-            # Print to console for visibility
-            print("\n" + "=" * 80)
-            print("📊 TOKEN USAGE & COST SUMMARY")
-            print("=" * 80)
-            print(f"Total Input Tokens:  {token_summary['input_tokens']:,}")
-            print(f"Total Output Tokens: {token_summary['output_tokens']:,}")
-            print(f"Total Tokens:        {token_summary['total_tokens']:,}")
-            print(f"Total API Calls:     {token_summary['api_calls']}")
-            print(f"💰 Estimated Cost:   ${token_summary['estimated_cost_usd']:.4f}")
-            print("=" * 80)
-            
             return {
                 'success': True,
                 'docs_generated': len(docs_results['docs']),

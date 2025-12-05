@@ -219,6 +219,62 @@ def handle_doc_external(args: argparse.Namespace, config: Any) -> int:
         )
         
         if result['success']:
+            # Phase 6: AI-Powered Validation Fixes
+            try:
+                from agents.validation_fix_agent import ValidationFixAgent
+                
+                validation_report_path = os.path.join(result['output_dir'], 'VALIDATION_REPORT.md')
+                if os.path.exists(validation_report_path):
+                    print()
+                    print("=" * 80)
+                    print("PHASE 6: AI-POWERED VALIDATION FIXES")
+                    print("=" * 80)
+                    logger.info("Starting AI-powered validation fixes")
+                    
+                    fix_agent = ValidationFixAgent(
+                        model_id=config['default_model'],
+                        profile_name=config['aws_profile'],
+                        region=config['bedrock_region']
+                    )
+                    
+                    fix_result = fix_agent.fix_documentation(
+                        validation_report_path=validation_report_path,
+                        docs_dir=result['output_dir'],
+                        repo_path=args.root
+                    )
+                    
+                    if fix_result['success']:
+                        print(f"✅ Applied {fix_result['fixes_applied']} AI-powered fixes")
+                        print(f"   Documents updated: {', '.join(fix_result['docs_fixed'])}")
+                        print(f"   Tokens used: {fix_result['tokens_used']:,}")
+                        logger.info(f"Validation fixes completed: {fix_result['summary']}")
+                    else:
+                        print("⚠️  Validation fixes encountered issues (documentation still usable)")
+                        logger.warning("Validation fix agent encountered issues")
+                    print("=" * 80)
+                else:
+                    logger.warning("Validation report not found, skipping AI fixes")
+            except ImportError as e:
+                logger.warning(f"Could not import validation fix agent: {e}")
+            except Exception as e:
+                logger.error(f"Error during validation fixes: {e}", exc_info=True)
+                print(f"⚠️  Warning: Validation fixes failed ({e}), but documentation was generated successfully")
+            
+            # Print token usage summary after all phases complete
+            if 'token_usage' in result:
+                token_summary = result['token_usage']
+                print()
+                print("=" * 80)
+                print("📊 TOKEN USAGE & COST SUMMARY")
+                print("=" * 80)
+                print(f"Total Input Tokens:  {token_summary['input_tokens']:,}")
+                print(f"Total Output Tokens: {token_summary['output_tokens']:,}")
+                print(f"Total Tokens:        {token_summary['total_tokens']:,}")
+                print(f"Total API Calls:     {token_summary['api_calls']}")
+                print(f"💰 Estimated Cost:   ${token_summary['estimated_cost_usd']:.4f}")
+                print("=" * 80)
+            
+            print()
             print("[OK] External documentation generated successfully!")
             print()
             print(f"📁 Output directory: {result['output_dir']}")

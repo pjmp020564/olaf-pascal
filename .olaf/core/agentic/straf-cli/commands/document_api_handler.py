@@ -158,6 +158,18 @@ def handle_document_api(args: argparse.Namespace, config: Any) -> int:
             memory_dir=config.get('memory_dir')
         )
         
+        # Parse generate options
+        generate_options = getattr(args, 'generate', ['all'])
+        if 'all' in generate_options:
+            generate = {'docs': True, 'tests': True, 'specs': True, 'data': True}
+        else:
+            generate = {
+                'docs': 'docs' in generate_options,
+                'tests': 'tests' in generate_options,
+                'specs': 'specs' in generate_options,
+                'data': 'data' in generate_options
+            }
+        
         # Execute the three-stage workflow
         logger.info("Starting API documentation workflow")
         result = orchestrator.execute_workflow(
@@ -167,6 +179,7 @@ def handle_document_api(args: argparse.Namespace, config: Any) -> int:
             spec_folder=getattr(args, 'spec_folder', None),
             test_folder=getattr(args, 'test_folder', None),
             limit=getattr(args, 'limit', None),
+            generate=generate,
             verbose=config.get('log_level') == 'DEBUG'
         )
         
