@@ -145,17 +145,43 @@ def handle_researcher(args: argparse.Namespace, config: Any) -> int:
         
         # Save output
         output_file = getattr(args, 'output', None)
+
         if output_file:
+            # Explicit output path provided by user
             logger.info(f"Writing output to {output_file}")
             with open(output_file, 'w', encoding='utf-8') as f:
                 f.write(results['output'])
             print(f"\n✓ Output saved to: {output_file}")
         else:
-            print("\nResearch Results:")
+            # Derive sensible default under .olaf/work/staging
+            timestamp = datetime.now().strftime("%Y%m%d-%H%M")
+            # Take first 4 words of topic, lowercased and kebab-cased
+            words = [w for w in topic.split() if w.strip()]
+            slug_words = words[:4] if words else ["research"]
+            topic_slug = '-'.join(
+                ''.join(ch for ch in w.lower() if ch.isalnum() or ch in ['-'])
+                for w in slug_words
+            ) or "research"
+
+            output_dir = Path('.olaf') / 'work' / 'staging'
+            output_dir.mkdir(parents=True, exist_ok=True)
+            output_path = output_dir / f"{topic_slug}-{timestamp}.md"
+            abs_path = output_path.resolve()
+
+            logger.info(f"Writing output to default file {abs_path}")
+            with open(abs_path, 'w', encoding='utf-8') as f:
+                f.write(results['output'])
+
+            print("\nResearch Results (preview):")
             print("-"*80)
             print(results['output'][:800])
             if len(results['output']) > 800:
-                print("\n... (output truncated, use --output to save full results)")
+                print("\n... (output truncated in console, see full report in file below)")
+
+            print("\n✓ Full output saved to:")
+            print(f"  {abs_path}")
+            # Many terminals make file:// URLs clickable; print it as well.
+            print(f"  file://{abs_path}")
         
         print()
         print("✓ Research Complete!")
