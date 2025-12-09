@@ -136,9 +136,44 @@ https://github.com/Amadeus-xDLC/genai.olaf/archive/refs/heads/main.zip
 
 ### 3. Copy the framework folders
 From the extracted `genai.olaf-main` folder, copy these folders to your project directory:
-- `.olaf/` - Complete OLAF framework (core, data, docs)
-- `.github/` - GitHub integration and workflow configurations (optional)
-- `.windsurf/` - Windsurf IDE configuration and workflows (optional)
+ - `.olaf/` - Complete OLAF framework (core, data, docs)
+  - `.github/` - GitHub integration and workflow configurations (optional)
+  - `.windsurf/` - Windsurf IDE configuration and workflows (optional)
+
+---
+
+## OLAF Python Tools Virtual Environment (Recommended)
+
+Many OLAF helper tools are implemented in Python (for example, the
+Tree-sitter based code-mapper, git-differ, and markdown compliance
+checkers). To avoid polluting your global Python installation or
+project-specific environments, we recommend using a single shared
+virtual environment at the **repository root**.
+
+From the root of this repository:
+
+```powershell
+# Create/activate the shared OLAF venv and install tool dependencies
+./setup-olaf-venv.ps1
+
+# After this, the current PowerShell session is in the venv and you can run
+# OLAF Python tools, for example:
+python .olaf/core/scripts/code-mapper/run.py --help
+```
+
+This script will:
+
+- Create `.venv/` at the repository root if it does not already exist
+- Activate that environment in the current PowerShell session
+- Install Python requirements for code-mapper from
+  `.olaf/core/scripts/code-mapper/requirements.txt`
+
+You can safely re-run `setup-olaf-venv.ps1` at any time; it will reuse
+the existing `.venv` and only reinstall/update dependencies as needed.
+
+> Note: `.venv/` is a local, machine-specific folder and should **not** be
+> committed to git. It can be recreated at any time from the
+> requirements files.
 
 ---
 
