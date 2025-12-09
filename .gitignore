@@ -147,3 +147,6 @@ post-compile-fixes-cross-platform.js
 # Exception: Allow bundle files in .olaf/bundles/
 !.olaf/bundles/*.tar.gz
 !.olaf/bundles/*.zip
+
+
+.github/prompts/olaf-*.prompt.md
