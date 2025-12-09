@@ -53,6 +53,7 @@
       "share-my-prompts",
       "store-conversation-record",
       "switch-context",
+      "tell-me",
       "use-skill"
     ],
     "entry_points": [
@@ -131,6 +132,10 @@
       {
         "id": "switch-context",
         "manifest": "skills/switch-context/skill-manifest.json"
+      },
+      {
+        "id": "tell-me",
+        "manifest": "skills/tell-me/skill-manifest.json"
       },
       {
         "id": "use-skill",
