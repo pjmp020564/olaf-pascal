@@ -34,12 +34,13 @@ if getattr(sys, 'frozen', False):
     MarkdownFormatter = formatters.MarkdownFormatter
     TreeFormatter = formatters.TreeFormatter
     ImpactFormatter = formatters.ImpactFormatter
+    IndexMarkdownFormatter = formatters.IndexMarkdownFormatter
     MapperConfig = config.MapperConfig
 else:
     # Running as Python script
     try:
         from .mapper import CodeMapper
-        from .formatters import JSONFormatter, TextFormatter, MarkdownFormatter, TreeFormatter, ImpactFormatter
+        from .formatters import JSONFormatter, TextFormatter, MarkdownFormatter, TreeFormatter, ImpactFormatter, IndexMarkdownFormatter
         from .config import MapperConfig
     except ImportError:
         # Allow running as a script
@@ -70,11 +71,13 @@ def main():
     
     parser.add_argument(
         "-f", "--format",
-        choices=["json", "text", "markdown", "tree", "impact"],
+        choices=["json", "text", "markdown", "tree", "impact", "md-index"],
         default="text",
-        help="Output format (default: text). 'tree' shows full AST, 'impact' shows dependencies"
+        help=(
+            "Output format (default: text). 'tree' shows full AST, 'impact' shows dependencies, "
+            "'md-index' is a concise Markdown index for repo discovery"
+        ),
     )
-    
     parser.add_argument(
         "--max-depth",
         type=int,
@@ -158,6 +161,15 @@ def main():
         metavar="PATH",
         help="Generate foundation files (PROJECT_STRUCTURE.md, CODE_MAP.md, STRUCTURAL_FILES.md) for the project"
     )
+    parser.add_argument(
+        "--foundation-lite",
+        type=str,
+        metavar="PATH",
+        help=(
+            "Generate a lightweight foundation (PROJECT_STRUCTURE.md, CODE_INDEX.md, STRUCTURAL_FILES.md) "
+            "without CODE_MAP.md for faster overview runs"
+        ),
+    )
     
     parser.add_argument(
         "--test-coverage",
@@ -188,9 +200,14 @@ def main():
     
     args = parser.parse_args()
     
-    # Handle foundation generation mode
-    if args.foundation:
+    # Handle foundation generation modes (full and lite)
+    if args.foundation or args.foundation_lite:
         from foundation import run_foundation_generator
+        # Prefer explicit foundation-lite path if provided, otherwise use foundation path or default '.'
+        if args.foundation_lite and not args.foundation:
+            args.foundation = args.foundation_lite
+        if not args.foundation:
+            args.foundation = "."
         return run_foundation_generator(args)
     
     # Handle test coverage analysis mode
@@ -242,6 +259,8 @@ def main():
             formatter = TreeFormatter()
         elif args.format == "impact":
             formatter = ImpactFormatter()
+        elif args.format == "md-index":
+            formatter = IndexMarkdownFormatter()
         else:
             formatter = TextFormatter()
         

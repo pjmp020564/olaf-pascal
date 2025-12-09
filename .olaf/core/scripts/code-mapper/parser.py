@@ -106,7 +106,9 @@ class FileMap:
     definitions: List[Definition] = field(default_factory=list)
     ast_tree: Optional[str] = None  # Full AST representation
     imports: List[str] = field(default_factory=list)  # Import statements
-    calls: List[str] = field(default_factory=list)  # Function calls made
+    # Function/method calls made in this file. Each entry is a dict with at least:
+    # {"name": str, "line": int, "col": int}
+    calls: List[Dict[str, Any]] = field(default_factory=list)
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary"""
@@ -510,6 +512,11 @@ class TreeSitterParser:
             'go': {'import_spec', 'import_declaration'},
             'rust': {'use_declaration'},
             'java': {'import_declaration'},
+            # Treat C/C++ includes as imports for impact/indexing purposes
+            'c': {'preproc_include'},
+            'cpp': {'preproc_include'},
+            # C# "using" directives
+            'csharp': {'using_directive'},
         }
         
         types = import_types.get(language, set())
@@ -518,7 +525,9 @@ class TreeSitterParser:
         
         def walk(n):
             if n.type in types:
-                text = content[n.start_byte:n.end_byte].decode('utf-8', errors='ignore').strip()
+                text = content[n.start_byte:n.end_byte].decode('utf-8', errors='ignore')
+                # Normalize multi-line imports to single line
+                text = ' '.join(text.split())
                 imports.append(text)
             for child in n.children:
                 walk(child)
@@ -526,9 +535,13 @@ class TreeSitterParser:
         walk(node)
         return imports
     
-    def _extract_calls(self, node: Node, content: bytes, language: str) -> List[str]:
-        """Extract function/method calls from the AST"""
-        calls = set()  # Use set to avoid duplicates
+    def _extract_calls(self, node: Node, content: bytes, language: str) -> List[Dict[str, Any]]:
+        """Extract function/method calls from the AST.
+
+        Returns a list of call records with name and location, e.g.:
+        {"name": "saveUser", "line": 42, "col": 8}
+        """
+        calls: List[Dict[str, Any]] = []
         
         call_types = {
             'python': 'call',
@@ -543,19 +556,30 @@ class TreeSitterParser:
         if not call_type:
             return []
         
-        def walk(n):
+        def walk(n: Node):
             if n.type == call_type:
-                # Try to get the function name being called
+                # Try to get the function/method name being called
                 func_name = None
                 for child in n.children:
-                    if child.type in ('identifier', 'attribute', 'field_expression', 'selector_expression'):
-                        text = content[child.start_byte:child.end_byte].decode('utf-8', errors='ignore').strip()
+                    if child.type in (
+                        'identifier', 'attribute', 'field_expression', 'selector_expression'
+                    ):
+                        text = content[child.start_byte:child.end_byte].decode('utf-8', errors='ignore')
+                        # Normalize: collapse whitespace, take first line only
+                        text = ' '.join(text.split())
+                        # Skip if it's too long (likely a complex expression, not a simple call)
+                        if len(text) > 100:
+                            continue
                         func_name = text
                         break
                 if func_name:
-                    calls.add(func_name)
+                    calls.append({
+                        'name': func_name,
+                        'line': n.start_point[0] + 1,
+                        'col': n.start_point[1] + 1,
+                    })
             for child in n.children:
                 walk(child)
         
         walk(node)
-        return sorted(list(calls))
+        return calls

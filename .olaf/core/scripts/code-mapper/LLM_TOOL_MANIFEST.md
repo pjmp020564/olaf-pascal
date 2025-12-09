@@ -1,270 +1,194 @@
-# Code Mapper - LLM Tool Manifest
+# Code-Mapper LLM Tool Manifest
 
-**What code_mapper does:** Semantic code analysis using AST parsing. Understands structure, filters stdlib noise, tracks dependencies.
+This document helps AI assistants understand how to use the code-mapper tools effectively.
 
----
+## Overview
 
-## Available Tools
+Code-mapper is a **Tree-sitter based** code analysis toolkit. It provides:
+- Fast syntactic analysis of codebases
+- Multi-language support (Python, Java, JavaScript, TypeScript, Go, Rust, C/C++, etc.)
+- Foundation file generation for codebase understanding
+- Impact analysis for change planning
+- Contextual code reading
 
-### 1. `generate_foundation`
-**What it does:** Creates 3 markdown files with complete project overview
-
-**When to use:** First step for any new codebase analysis
-
-**Command:**
-```bash
-python run.py --foundation <path>
-python run.py --foundation <path> --output-dir <directory>
-```
-
-**Outputs:**
-- `PROJECT_STRUCTURE.md` - Directory tree, languages, file counts
-- `CODE_MAP.md` - All classes/functions with line numbers
-- `STRUCTURAL_FILES.md` - Build, Docker, K8s, CI/CD configs
-
-**Function Schema:**
-```json
-{
-  "name": "generate_foundation",
-  "parameters": {
-    "path": {"type": "string", "required": true},
-    "output_dir": {"type": "string", "description": "Directory for generated files (default: analyzed path)"}
-  }
-}
-```
+**Important**: Code-mapper uses **syntactic analysis only** (not semantic/LSP). For refactoring validation, use IDE tools and tests.
 
 ---
 
-### 2. `get_repository_map`
-**What it does:** Maps all code definitions (classes, functions) in specified path
-
-**When to use:** Need structured overview without generating files
-
-**Command:**
-```bash
-python run.py <path> --format <json|text|markdown>
-python run.py src/ --languages python,javascript
-```
-
-**Returns:** Code structure with signatures and line numbers
-
-**Function Schema:**
-```json
-{
-  "name": "get_repository_map",
-  "parameters": {
-    "path": {"type": "string", "default": "."},
-    "format": {"type": "string", "enum": ["json", "text", "markdown"]},
-    "languages": {"type": "array", "items": {"type": "string"}},
-    "max_depth": {"type": "integer"}
-  }
-}
-```
-
----
-
-### 3. `find_impact_of_change`
-**What it does:** Shows what files/code depend on a symbol (class/function)
-
-**When to use:** Before changing code, need to know what will be affected
-
-**Command:**
-```bash
-python run.py --impact-query "file.py:SymbolName"
-python run.py --impact-query "auth.py:login"
-```
-
-**Returns:**
-- Files that import this module
-- Files that call this symbol
-- Dependency chain
-
-**Function Schema:**
-```json
-{
-  "name": "find_impact_of_change",
-  "parameters": {
-    "query": {"type": "string", "pattern": "^.+:.+$", "required": true}
-  }
-}
-```
-
----
-
-### 4. `contextual_read` ⭐ MOST USEFUL
-**What it does:** Reads code WITH full context - what it depends on, what calls it
-
-**When to use:** Understanding code, refactoring, seeing complete relationships
-
-**Command:**
-```bash
-python run.py --contextual-read "file.py:Symbol"
-python run.py --contextual-read "file.py:100-150"
-python run.py --contextual-read "api.py:handle" --show-related-code
-```
-
-**Returns:**
-- The code (symbol or line range)
-- What it imports (stdlib filtered out)
-- What it calls (stdlib filtered out)
-- Who imports it
-- Who calls it (with line numbers)
-- Code snippets from callers (if --show-related-code)
-
-**Function Schema:**
-```json
-{
-  "name": "contextual_read",
-  "parameters": {
-    "query": {"type": "string", "required": true},
-    "show_related_code": {"type": "boolean", "default": false},
-    "show_all_calls": {"type": "boolean", "default": false}
-  }
-}
-```
-
-**Note:** Default behavior filters out stdlib (os, sys, print, len, etc). Use `show_all_calls: true` to see everything.
-
----
-
-### 5. `analyze_dependencies`
-**What it does:** Full dependency graph for entire project
-
-**When to use:** Need complete picture of all imports and calls
-
-**Command:**
-```bash
-python run.py . --format impact
-python run.py src/ --format impact --languages python
-```
-
-**Returns:** Complete dependency graph with all imports and function calls
-
-**Function Schema:**
-```json
-{
-  "name": "analyze_dependencies",
-  "parameters": {
-    "path": {"type": "string", "default": "."},
-    "languages": {"type": "array", "items": {"type": "string"}}
-  }
-}
-```
-
----
-
-## Usage Patterns
-
-**New codebase:**
-```
-1. generate_foundation(path=".")
-2. Read generated files
-3. Use contextual_read/find_impact as needed
-```
-
-**Before changing code:**
-```
-1. find_impact_of_change(query="file:symbol")
-2. contextual_read(query="file:symbol")
-3. Assess risk and proceed
-```
-
-**Understanding specific code:**
-```
-contextual_read(query="file:symbol", show_related_code=true)
-```
-
-**Bug fix:**
-```
-1. find_impact_of_change(query="file:function")
-2. List affected files for testing
-```
-
----
-
-## Tool Selection Guide
-
-| User Ask | Tool |
-|----------|------|
-| "What's in this repo?" | `generate_foundation` |
-| "What uses this function?" | `find_impact_of_change` |
-| "How does this work?" | `contextual_read` |
-| "Show all classes" | `get_repository_map` |
-| "Dependency graph?" | `analyze_dependencies` |
-| "Safe to change X?" | `find_impact_of_change` + `contextual_read` |
-
----
-
-## Output Formats
-
-**JSON:** Machine-readable, structured data
-**Markdown:** Human-readable documentation
-**Text:** Simple, plain overview
-**Impact:** Dependency graph format
-
----
-
-## Important Notes
-
-- **Default filtering:** Hides stdlib/built-ins (os, sys, print, len). Use `show_all_calls=true` to see all.
-- **Multi-language:** Python, JavaScript, TypeScript, Go, Rust, Java, C/C++, C#, Ruby, PHP
-- **Line numbers:** All tools provide exact line numbers
-- **Fast:** Parallel processing, respects .gitignore
-
----
-
-## ⚠️ Troubleshooting Common Issues
-
-### Issue: "File not found" with absolute paths
-**Problem:** Using absolute Windows paths in bash (e.g., `C:\Users\...`)
-**Solution:** Always cd to the target directory first, then use relative file references
+## Quick Start
 
 ```bash
-# ❌ DON'T: Absolute paths often fail
-python run.py --contextual-read "C:\Users\project\main.py:function"
+# Navigate to the project you want to analyze
+cd /path/to/your/project
 
-# ✅ DO: cd first, use relative paths
-cd /c/Users/project
-python /path/to/code-mapper/run.py --contextual-read "main.py:function"
+# Run code-mapper (adjust path to where code-mapper is installed)
+python /path/to/code-mapper/run.py --foundation-lite .
+
+# Output goes to: .olaf/work/staging/code-mapper/<repo-name>/
 ```
 
-### Issue: "unrecognized arguments: --project-root"
-**Problem:** Using a non-existent flag
-**Solution:** There is no `--project-root` flag. Navigate to the directory using `cd`
+---
+
+## Main Commands
+
+### 1. Foundation Generation (Recommended First Step)
+
+Generate overview files for understanding a codebase:
 
 ```bash
-# ❌ DON'T: --project-root doesn't exist
-python run.py --impact-query "file.py:symbol" --project-root /path
+# Lite mode (fast) - generates 3 files
+python run.py --foundation-lite .
 
-# ✅ DO: cd to the directory
+# Full mode - generates 4 files (includes detailed code-map.md)
+python run.py --foundation .
+
+# Custom output directory (optional)
+python run.py --foundation-lite . --output-dir ./my-analysis
+```
+
+**Default output location:** `.olaf/work/staging/code-mapper/<repo-name>/`
+
+**Output files:**
+| File | Description |
+|------|-------------|
+| `project-structure.md` | Directory tree (4 levels) + language breakdown |
+| `code-index.md` | Concise index: file → definitions, imports, calls |
+| `structural-files.md` | Build files, CI/CD, Docker, K8s configs |
+| `code-map.md` | (Full mode only) Detailed definitions with signatures |
+
+### 2. Impact Query
+
+Analyze what would be affected by modifying a symbol:
+
+```bash
+python run.py --impact-query "path/to/file.py:ClassName"
+python run.py --impact-query "path/to/file.py:function_name"
+```
+
+**Shows:**
+- Files that import the module
+- Files that call the symbol
+- Internal dependencies
+- Recommended testing scope
+
+### 3. Contextual Read
+
+Read code with full context of its dependencies:
+
+```bash
+# Read a specific symbol
+python run.py --contextual-read "path/to/file.py:ClassName"
+
+# Read specific lines
+python run.py --contextual-read "path/to/file.py:100-150"
+
+# Include related code from other files
+python run.py --contextual-read "path/to/file.py:ClassName" --show-related-code
+```
+
+### 4. Direct Mapping
+
+Map code structure to various formats:
+
+```bash
+# JSON output (for programmatic use)
+python run.py . -f json -o code_map.json
+
+# Markdown output
+python run.py . -f markdown -o code_map.md
+
+# Concise index format
+python run.py . -f md-index -o code_index.md
+
+# Tree format (full AST)
+python run.py . -f tree
+```
+
+---
+
+## Common Options
+
+| Option | Description |
+|--------|-------------|
+| `-o FILE` | Output to file instead of stdout |
+| `-f FORMAT` | Output format: `json`, `text`, `markdown`, `tree`, `md-index` |
+| `--max-depth N` | Limit directory recursion depth |
+| `--languages python,java` | Filter to specific languages |
+| `-v` | Verbose output |
+| `--output-dir DIR` | Output directory for foundation files |
+
+---
+
+## Typical Workflows
+
+### Understanding a New Codebase
+
+```bash
 cd /path/to/project
-python /path/to/code-mapper/run.py --impact-query "file.py:symbol"
+python /path/to/code-mapper/run.py --foundation-lite .
+
+# Output is in: .olaf/work/staging/code-mapper/<project-name>/
+# Read the generated files:
+# 1. project-structure.md - directory layout
+# 2. code-index.md - what's in each file
+# 3. structural-files.md - build/CI/CD setup
 ```
 
-### Issue: Symbol not found in file
-**Problem:** Wrong file path or symbol doesn't exist
-**Solution:** Check available symbols using the error message output
+### Planning a Refactoring
 
 ```bash
-# Error will show: "Available symbols in this file: ..."
-# Use one of the listed symbols
+# 1. Check what depends on the symbol you want to change
+python run.py --impact-query "module/file.py:OldClassName"
+
+# 2. Read the symbol with context
+python run.py --contextual-read "module/file.py:OldClassName" --show-related-code
 ```
 
-### Working Directory Best Practices
+### Exploring a Specific Module
 
-**For analyzing a specific directory/module:**
 ```bash
-cd /path/to/the/module/you/want/to/analyze
-python /path/to/code-mapper/run.py --contextual-read "file.ext:symbol"
+# Map just one directory
+python run.py src/module/ -f md-index
+
+# Or with full details
+python run.py src/module/ -f markdown
 ```
 
-**For whole project foundation:**
-```bash
-cd /path/to/project/root
-python /path/to/code-mapper/run.py --foundation . --output-dir ./analysis
-```
+---
 
-**Path syntax for queries:**
-- Single file: `"main.py:function_name"`
-- Nested file: `"internal/utils/helper.go:HelperFunc"`
-- Line range: `"main.py:100-200"`
+## Supported Languages
+
+Tree-sitter grammars are loaded for:
+- Python (`.py`)
+- JavaScript (`.js`, `.mjs`)
+- TypeScript (`.ts`, `.tsx`)
+- Java (`.java`)
+- Go (`.go`)
+- Rust (`.rs`)
+- C/C++ (`.c`, `.cpp`, `.h`, `.hpp`)
+- C# (`.cs`)
+- Ruby (`.rb`)
+- PHP (`.php`)
+- Bash (`.sh`)
+- Kotlin (`.kt`)
+- Swift (`.swift`)
+- Scala (`.scala`)
+- And more...
+
+---
+
+## Limitations
+
+Code-mapper uses **syntactic analysis** (Tree-sitter), not semantic analysis:
+
+| Can Do | Cannot Do |
+|--------|-----------|
+| Find all definitions | Resolve types across files |
+| Extract imports as written | Understand inheritance chains |
+| Detect function calls syntactically | Know which implementation is called |
+| Fast parallel processing | Guarantee 100% cross-file accuracy |
+
+**For semantic validation**, use:
+- IDE refactoring tools
+- Type checkers (mypy, pyright, tsc)
+- Automated tests

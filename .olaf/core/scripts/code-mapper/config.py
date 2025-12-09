@@ -55,11 +55,9 @@ LANGUAGE_EXTENSIONS = {
     "sql": [".sql"],
     "html": [".html", ".htm"],
     "css": [".css", ".scss", ".sass", ".less"],
-    "json": [".json"],
-    "yaml": [".yaml", ".yml"],
-    "toml": [".toml"],
-    "xml": [".xml"],
-    "markdown": [".md", ".markdown"],
+    # Note: Only include languages that have Tree-sitter grammar support.
+    # Structural files (pom.xml, requirements.txt, Dockerfile, etc.) are
+    # detected separately by foundation.py's detect_structural_files().
 }
 
 # Extensions that should be skipped entirely

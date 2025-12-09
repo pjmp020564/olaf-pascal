@@ -1,5 +1,7 @@
 """
 Contextual Read Tool - Read code with full context of dependencies and relationships
+
+Uses Tree-sitter for syntactic analysis.
 """
 
 import sys
@@ -75,22 +77,36 @@ STANDARD_LIBRARY_PATTERNS = {
 }
 
 
-def is_standard_library_call(call: str, language: str) -> bool:
+def _normalize_call_name(call: Any) -> str:
+    """Normalize a call entry (string or structured) to a comparable name string."""
+    if isinstance(call, str):
+        return call
+    if isinstance(call, dict):
+        for key in ("name", "symbol", "call", "func", "function"):
+            value = call.get(key)
+            if isinstance(value, str):
+                return value
+    return str(call)
+
+
+def is_standard_library_call(call: Any, language: str) -> bool:
     """Check if a call is to standard library or common framework"""
     patterns = STANDARD_LIBRARY_PATTERNS.get(language, set())
     
+    name = _normalize_call_name(call)
+
     # Direct match
-    if call in patterns:
+    if name in patterns:
         return True
     
     # Check if it's a method on a standard type (e.g., 'list.append')
-    if '.' in call:
-        parts = call.split('.')
+    if '.' in name:
+        parts = name.split('.')
         # Check first part (module/class)
         if parts[0] in patterns:
             return True
         # Check full path
-        if call in patterns:
+        if name in patterns:
             return True
     
     # Common framework prefixes to exclude
@@ -102,29 +118,30 @@ def is_standard_library_call(call: str, language: str) -> bool:
     ]
     
     for prefix in framework_prefixes:
-        if call.startswith(prefix):
+        if name.startswith(prefix):
             return True
     
     return False
 
 
-def filter_application_calls(calls: List[str], language: str, project_symbols: Set[str]) -> List[str]:
+def filter_application_calls(calls: List[Any], language: str, project_symbols: Set[str]) -> List[Any]:
     """Filter calls to show only application-specific ones"""
     filtered = []
     
     for call in calls:
+        name = _normalize_call_name(call)
         # Skip standard library
-        if is_standard_library_call(call, language):
+        if is_standard_library_call(name, language):
             continue
         
         # Include if it matches a known symbol in the project
-        if any(symbol in call for symbol in project_symbols):
+        if any(symbol in name for symbol in project_symbols):
             filtered.append(call)
             continue
         
         # Include if it looks like application code (has meaningful name, not too generic)
         # Exclude single-letter or very short names (likely parameters/variables)
-        base_name = call.split('.')[-1]
+        base_name = name.split('.')[-1]
         if len(base_name) > 2 and not base_name.isupper():  # Not a constant
             filtered.append(call)
     
@@ -173,9 +190,6 @@ def find_symbol_location(file_info: Dict[str, Any], symbol_name: str) -> Optiona
                 if result:
                     return result
         return None
-    
-    definitions = file_info.get('map', {}).get('definitions', [])
-    return search_definitions(definitions)
 
 
 def find_related_code(symbol_name: str, file_path: str, results: Dict[str, Any], 
@@ -213,9 +227,10 @@ def find_related_code(symbol_name: str, file_path: str, results: Dict[str, Any],
         # Check calls - does this file call our symbol?
         calls = file_info.get('map', {}).get('calls', [])
         for call in calls:
-            if symbol_name in call:
+            call_name = _normalize_call_name(call)
+            if symbol_name in call_name:
                 # Filter standard library calls
-                if filter_stdlib and is_standard_library_call(call, language):
+                if filter_stdlib and is_standard_library_call(call_name, language):
                     continue
                 
                 # Find where this call is made (search definitions for context)

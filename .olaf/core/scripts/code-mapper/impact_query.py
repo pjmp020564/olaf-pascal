@@ -161,11 +161,21 @@ def find_callers(results: Dict[str, Any], symbol_name: str, target_file: str) ->
             # Try each pattern
             for pattern in possible_patterns:
                 if pattern in call:
-                    # More specific checks to avoid false positives
-                    if call == pattern or \
-                       call == f"{pattern}(" or \
-                       call.startswith(f"{pattern}(") or \
-                       call.endswith(pattern):
+                    # More specific checks to avoid false positives, especially for Java where
+                    # field names like "theFQContainer" would otherwise match "FQContainer".
+
+                    # 1) Exact match: "foo" (very rare, but keep for non-Java languages)
+                    if call == pattern:
+                        found_call = call
+                        break
+
+                    # 2) Direct call: "foo(" or "pkg.foo("
+                    if call == f"{pattern}(" or call.startswith(f"{pattern}("):
+                        found_call = call
+                        break
+
+                    # 3) Method-style call: "something.foo(" or "something.pkg.foo("
+                    if f".{symbol_name}(" in call:
                         found_call = call
                         break
             if found_call:
@@ -243,6 +253,81 @@ def find_symbol_in_definitions(definitions: List[Dict], symbol_name: str, parent
                 found.extend(find_symbol_in_definitions(defn['children'], symbol_name, class_name))
     
     return found
+
+
+def find_enhanced_callers(results: Dict, symbol_name: str, target_file: str, target_file_info: Dict) -> List[Dict]:
+    """
+    Enhanced caller detection using pattern matching for polymorphic calls.
+    Searches for:
+    - Direct calls: symbol_name()
+    - Method calls through parent types/interfaces
+    - Abstract method implementations
+    """
+    callers = []
+    language = target_file_info.get('language', 'unknown')
+    
+    # Check if this is a method in a class
+    parent_class = None
+    abstract_parent = None
+    
+    # Search for parent class/interface in the symbol's signature
+    sig = target_file_info.get('map', {}).get('definitions', [])
+    for defn in sig:
+        if 'children' in defn and defn['type'] in ('class_declaration', 'class_definition'):
+            # Check if our symbol is a child of this class
+            for child in defn['children']:
+                if symbol_name in child.get('signature', ''):
+                    parent_class = defn['signature'].split()[1].split('(')[0].split('<')[0]
+                    # Check if it extends/implements something
+                    if 'extends' in defn['signature'] or 'implements' in defn['signature']:
+                        parts = defn['signature'].split()
+                        for i, part in enumerate(parts):
+                            if part in ('extends', 'implements') and i + 1 < len(parts):
+                                abstract_parent = parts[i + 1].strip('<').strip(',').strip()
+                    break
+    
+    # Search patterns
+    patterns = [
+        f"{symbol_name}(",           # Direct call
+        f".{symbol_name}(",          # Method call
+    ]
+    
+    # Add parent class patterns if found
+    if parent_class:
+        patterns.extend([
+            f"new {parent_class}(",  # Instantiation
+            f": {parent_class}",      # Type annotation
+            f"<{parent_class}>",      # Generics
+        ])
+    
+    if abstract_parent:
+        patterns.extend([
+            f"new {abstract_parent}(",
+            f": {abstract_parent}",
+            f"<{abstract_parent}>",
+        ])
+    
+    # Search all files
+    for file_info in results['files']:
+        file_path = file_info['path']
+        if file_path == target_file:
+            continue  # Skip self-references
+        
+        calls = file_info.get('map', {}).get('calls', [])
+        
+        # Check calls for pattern matches
+        for call in calls:
+            for pattern in patterns:
+                if pattern in call:
+                    callers.append({
+                        'file': file_path,
+                        'language': file_info['language'],
+                        'call': call,
+                        'pattern': 'enhanced'
+                    })
+                    break  # Only count once per file
+    
+    return callers
 
 
 def run_impact_query(args) -> int:
@@ -392,7 +477,7 @@ def run_impact_query(args) -> int:
     
     # Find files that call this symbol
     callers = find_callers(results, symbol_name, str(target_path))
-    
+
     if callers:
         print(f"Files that CALL '{symbol_name}' ({len(callers)}):")
         for caller in callers:
@@ -450,6 +535,7 @@ def run_impact_query(args) -> int:
     print(f"   - {len(callers)} file(s) that call this symbol")
     print(f"   - {len(internal_imports)} internal dependencies")
     print(f"   - {len(internal_calls)} internal function calls")
+    
     print()
     print("Recommended testing:")
     if importers:

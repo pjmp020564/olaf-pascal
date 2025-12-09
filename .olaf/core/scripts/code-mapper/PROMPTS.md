@@ -29,84 +29,41 @@ python /path/to/code-mapper/run.py --foundation . --output-dir ./analysis
 
 ---
 
+## 🚨 Understanding Analysis Limitations
+
+### What code-mapper CAN do (Syntax Analysis via Tree-sitter):
+- ✅ Find all definitions (classes, functions, methods)
+- ✅ Extract imports/exports (as written in code)
+- ✅ Detect function calls (syntactically)
+- ✅ Calculate complexity (cyclomatic, nesting depth)
+- ✅ Fast parallel processing across multiple languages
+- ✅ Gitignore-aware file discovery
+
+### What code-mapper CANNOT do (with syntax-only analysis):
+- ❌ Reliably resolve symbols across files in all edge cases (may miss indirect references)
+- ❌ Understand inheritance chains or dynamic dispatch (e.g. which implementation is actually called)
+- ❌ Prove refactoring safety on its own (renames may still have false positives)
+- ❌ Provide full type information or data flow analysis
+- ❌ Guarantee 100% accurate cross-file symbol resolution
+
+### When to lean on your IDE and other semantic tools:
+- Cross-file refactoring → use your IDE's built-in refactor/rename tools
+- Type-aware analysis → use type-checkers like mypy/pyright/tsserver or compiler checks
+- High-stakes impact analysis → combine code-mapper results with tests, type-checkers, and reviews
+- Rename validation → rely on IDE refactors plus failing tests/type errors to catch misses
+
+### Best Practice Workflow:
+1. Use code-mapper for **fast exploration** (structure, patterns, documentation)
+2. Use your IDE/type-checkers/tests for **semantic validation** (rename, refactor, behavior changes)
+3. Use LLM (with code-mapper context) for **understanding and generation**
+
+**Important**: Code-mapper uses **syntactic analysis only**. For mission-critical refactoring or renames, always validate with semantic tools (IDE refactoring features, type-checkers, and automated tests).
+
+---
+
 ## 📚 Documentation Generation Prompts
 
-### Prompt 1: Initial Documentation Request (Deep Analysis)
-
-```
-I need to generate technical documentation for this codebase. Please:
-
-0. **FIRST: Read the code-mapper LLM_TOOL_MANIFEST.md to understand tool syntax**
-1. Navigate to the project root directory (cd /path/to/project)
-2. Run: python /path/to/code-mapper/run.py --foundation . --output-dir ./analysis
-
-3. **START WITH STRUCTURAL_FILES.md - This is your system discovery map:**
-   - Read STRUCTURAL_FILES.md FIRST to identify all tools/applications in the repository
-   - Look for build files that indicate separate executables:
-     * package.json (Node/JS/TS) → check "main" or "bin" fields
-     * go.mod (Go) → look for surrounding main.go files
-     * pom.xml (Java) → look for <mainClass> or Application.java
-     * requirements.txt/setup.py/pyproject.toml (Python) → look for entry_points, run.py, __main__.py, cli.py
-     * Cargo.toml (Rust) → look for [[bin]] sections
-   - Each build file = one tool/service/application
-   - Note the directory path of each build file - this tells you where to search next
-
-4. **For EACH build file found in STRUCTURAL_FILES.md, explore its surroundings:**
-   - Read the build file itself to understand:
-     * Entry points (main field, bin field, entry_points, console_scripts)
-     * Dependencies (what libraries/frameworks it uses)
-     * Project name and purpose
-   - Check PROJECT_STRUCTURE.md for the directory containing that build file
-   - Use CODE_MAP.md to find code definitions in that directory
-   - Example workflow for Python tool with setup.py:
-     * Read setup.py → find entry_points: {"console_scripts": ["tool=module.main:main"]}
-     * Check CODE_MAP.md for module/main.py definitions
-     * Run: python /path/to/code-mapper/run.py --contextual-read "module/main.py:main" --show-related-code
-
-5. **Analyze EACH identified tool/application systematically:**
-   - For EACH entry point found (from build file analysis):
-     * Run --contextual-read on the main entry function/class to see what it initializes
-     * Run --impact-query on the main entry to see what depends on it
-     * Document: Tool name, purpose, entry point, key dependencies
-   - Example for VSCode extension (package.json with "main": "./dist/extension.js"):
-     * Check source: look for src/extension.ts in CODE_MAP.md
-     * Run: python /path/to/code-mapper/run.py --contextual-read "src/extension.ts:activate"
-     * Run: python /path/to/code-mapper/run.py --impact-query "src/extension.ts:activate"
-
-6. **Trace Core Services and Dependencies:**
-   - From contextual-read results, identify core services/managers/controllers initialized
-   - For EACH core service:
-     * Run --impact-query to find who uses it
-     * Run --contextual-read to understand its implementation
-   - Build dependency graph: what imports what, what calls what
-
-7. **Analyze Infrastructure and Configuration (from STRUCTURAL_FILES.md):**
-   - CI/CD: .github/workflows/, .gitlab-ci.yml, Jenkinsfile, .circleci/
-   - Containerization: Dockerfile, docker-compose.yml
-   - Orchestration: helm/, kubernetes/, k8s/
-   - IaC: terraform/, cloudformation/, bicep/
-   - Document deployment architecture and runtime environment
-
-8. **Create comprehensive architecture document:**
-   - **System Overview**: List ALL tools/services/applications (from STRUCTURAL_FILES.md analysis)
-   - **Entry Points Map**: Table with [Tool Name | Build File | Entry Point | Purpose]
-   - **Technology Stack**: Languages, frameworks, build tools per application
-   - **Core Services**: Key classes/modules and dependency chains (from impact analysis)
-   - **Data Flow**: How components interact (from contextual-read analysis)
-   - **Infrastructure**: Deployment, containerization, CI/CD pipelines
-   - **Critical Dependencies**: What would break if modified (from impact-query)
-
-**Critical workflow summary:**
-1. Read STRUCTURAL_FILES.md → find all build files
-2. For each build file → read it to find entry points
-3. For each entry point → use CODE_MAP.md to locate source
-4. For each source → use --contextual-read and --impact-query
-5. Synthesize findings into architecture document
-
-This approach ensures you discover ALL tools in the system before diving deep into any one tool.
-```
-
-### Prompt 2: Deep Dive Documentation
+### Prompt 1: Deep Dive Documentation
 
 ```
 Based on the foundation files in ./analysis, I want detailed documentation for the [SPECIFIC MODULE/COMPONENT]. Please:
@@ -153,8 +110,10 @@ Include code snippets for key decision points and transformations.
 ```
 I want to refactor [CLASS/FUNCTION] in [FILE]. Before making changes, please:
 
-1. Run: python run.py --impact-query "[FILE]:[SYMBOL]"
-2. Run: python run.py --contextual-read "[FILE]:[SYMBOL]" --show-related-code
+1. Run impact analysis:
+   python run.py --impact-query "[FILE]:[SYMBOL]"
+2. Run with full context:
+   python run.py --contextual-read "[FILE]:[SYMBOL]" --show-related-code
 3. Analyze and report:
    - How many files depend on this?
    - What are the current interfaces/contracts?
@@ -163,6 +122,8 @@ I want to refactor [CLASS/FUNCTION] in [FILE]. Before making changes, please:
    - What's the recommended refactoring strategy?
 
 Provide a detailed impact assessment before we proceed.
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ### Prompt 2: Safe Refactoring Plan
@@ -170,8 +131,10 @@ Provide a detailed impact assessment before we proceed.
 ```
 I need to [DESCRIBE REFACTORING - e.g., "split this large class", "extract this interface", "rename this function"]. Please:
 
-1. Use --impact-query to find all usages
-2. Use --contextual-read to understand current implementation
+1. Use --impact-query to find all usages:
+   python run.py --impact-query "[FILE]:[SYMBOL]"
+2. Use --contextual-read to understand implementation:
+   python run.py --contextual-read "[FILE]:[SYMBOL]"
 3. Create a detailed refactoring plan that includes:
    - Step-by-step execution order
    - Files that need changes (in order)
@@ -181,6 +144,8 @@ I need to [DESCRIBE REFACTORING - e.g., "split this large class", "extract this 
    - Rollback plan if issues arise
 
 Ensure the plan maintains backward compatibility where possible.
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ### Prompt 3: Dependency Cleanup Analysis
@@ -224,6 +189,8 @@ I need to modify [FILE]:[FUNCTION/CLASS]. Before I make changes, please assess t
    - Safe change approach
 
 Highlight any dependencies in production-critical code paths.
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ### Prompt 2: API Change Planning
@@ -241,6 +208,8 @@ I want to change the signature/behavior of [API/FUNCTION]. Please analyze:
    - What's the recommended deprecation strategy?
 
 Provide a detailed plan for rolling out this change safely.
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ### Prompt 3: Dependency Risk Analysis
@@ -258,6 +227,8 @@ I'm concerned about dependencies on [MODULE/LIBRARY]. Please analyze the risk:
    - Is this dependency in critical paths?
 
 Recommend whether to: keep as-is, isolate/wrap, or remove/replace.
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ---
@@ -272,12 +243,13 @@ Please analyze the function/method signatures in [FILE/MODULE] for naming and de
 1. Run: python run.py --foundation . --output-dir ./analysis
 2. Review CODE_MAP.md for [FILE] to identify all function/method signatures
 3. For each public API function/method, evaluate:
-   - **Parameter Names:** Are they clear and descriptive?
-   - **Function Name:** Does it accurately describe what it does?
-   - **Parameter Count:** Too many parameters (>5 suggests design issue)?
-   - **Parameter Types:** Are boolean flags hiding multiple behaviors?
-   - **Return Type:** Is it clear what's being returned?
-   - **Consistency:** Does it follow naming conventions in the codebase?
+   
+   **Parameter Names:** Are they clear and descriptive?
+   **Function Name:** Does it accurately describe what it does?
+   **Parameter Count:** Too many parameters (>5 suggests design issue)?
+   **Parameter Types:** Are boolean flags hiding multiple behaviors?
+   **Return Type:** Is it clear what's being returned?
+   **Consistency:** Does it follow naming conventions in the codebase?
 
 4. Identify signatures that would benefit from improvement:
    - Vague names (e.g., `process`, `handle`, `data`, `temp`)
@@ -405,6 +377,8 @@ Analyze the parameter design of [FUNCTION/METHOD] in [FILE] to identify improvem
    - Migration complexity
    - Backward compatibility strategy
    - Testing requirements
+   - Risk assessment
+   - Rollback plan
 
 Choose the option that best balances:
 - Code clarity and maintainability
@@ -530,13 +504,16 @@ Reasoning: [Based on impact vs benefit analysis]
 Please analyze [FILE/MODULE/CLASS/FUNCTION] using code_mapper:
 
 1. Run: python run.py --foundation . (if not done yet)
-2. Run: python run.py --impact-query "[TARGET]"
-3. Run: python run.py --contextual-read "[TARGET]" --show-related-code
+2. Run impact analysis: python run.py --impact-query "[TARGET]"
+3. Run with full context: python run.py --contextual-read "[TARGET]" --show-related-code
 4. Summarize:
    - What this code does
    - What it depends on
    - What depends on it
    - Any notable patterns or issues
+   - Complexity metrics (if available)
+
+**Note**: Use your IDE's refactor/rename features, type-checkers, and tests for semantic validation of changes.
 ```
 
 ### Before-Change Checklist Prompt
@@ -545,14 +522,18 @@ Please analyze [FILE/MODULE/CLASS/FUNCTION] using code_mapper:
 Before I modify [TARGET], please complete this safety checklist:
 
 [ ] Run --foundation to ensure we have the current state
-[ ] Run --impact-query to find all dependencies
+[ ] Run --impact-query for dependencies:
+   python run.py --impact-query "[TARGET]"
 [ ] Identify test coverage for affected code
 [ ] Check for circular dependencies
 [ ] Note any production-critical paths
+[ ] Check complexity metrics (is this already complex code?)
 [ ] Estimate risk level (low/medium/high)
 [ ] Recommend safest approach to make the change
 
 Provide results for each checklist item.
+
+**Validation Benefits**: Combining code-mapper with IDE refactors, type-checkers, and tests helps you catch missing references and surprises before deployment.
 ```
 
 ### Documentation Sprint Prompt

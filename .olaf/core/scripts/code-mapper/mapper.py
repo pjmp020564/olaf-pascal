@@ -50,8 +50,9 @@ class CodeMapper:
     def _should_skip_path(self, path: Path) -> bool:
         """Check if a path should be skipped"""
         
-        # Skip hidden files/directories (except .gitignore, etc.)
-        if path.name.startswith('.') and path.name not in {'.gitignore', '.plandexignore'}:
+        # Don't skip hidden files/directories - let gitignore and language filters handle it
+        # Only skip .git itself to avoid scanning git internals
+        if path.name == '.git':
             return True
         
         # Skip based on gitignore
@@ -79,11 +80,16 @@ class CodeMapper:
     def _get_language_for_file(self, path: Path) -> Optional[str]:
         """Determine language for a file"""
         ext = path.suffix.lower()
-        
-        # Special case for Dockerfile
-        if path.name.lower().startswith('dockerfile'):
+        name_lower = path.name.lower()
+
+        # Special cases for files identified by name (no extension or special names)
+        if name_lower.startswith('dockerfile') or name_lower == 'containerfile':
             return 'dockerfile'
-        
+        if name_lower == 'makefile' or name_lower == 'gnumakefile':
+            return 'makefile'
+        if name_lower == 'jenkinsfile':
+            return 'jenkinsfile'
+
         # Check extension mapping
         for lang, exts in LANGUAGE_EXTENSIONS.items():
             if ext in exts:
@@ -91,7 +97,7 @@ class CodeMapper:
                 if self.config.languages and lang not in self.config.languages:
                     return None
                 return lang
-        
+
         return None
     
     def _discover_files(self, paths: List[str]) -> List[Path]:
@@ -165,10 +171,11 @@ class CodeMapper:
             
             # Parse with tree-sitter
             file_map = self.parser.parse_file(str(file_path), content, language)
-            
+
+            # Only include files that Tree-sitter can actually parse
             if file_map is None:
                 return None
-            
+
             return {
                 'path': str(file_path),
                 'language': language,

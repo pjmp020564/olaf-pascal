@@ -17,30 +17,56 @@ Understand the blast radius of changes - see exactly what will be affected when 
 
 ## ✨ Key Features
 
-- 🌳 **AST-Level Parsing** - Tree-sitter based accurate code analysis (not regex)
-- 🚀 **Multi-Language Support** - Python, JavaScript/TypeScript, Go, Rust, Java, C/C++, and more
-- 🔍 **Semantic Search** - Find definitions, usages, and dependencies with precision
-- 📊 **Multiple Formats** - Output as JSON, Markdown, plain text, or dependency graphs
-- ⚡ **Fast & Parallel** - Process large codebases efficiently with concurrent file processing
-- 🎯 **Smart Filtering** - Respects .gitignore and filters out noise (stdlib, third-party)
-- 📦 **Standalone** - Single binary option (no Python required for end users)
+- 🌳 **AST-Level Parsing** – Tree-sitter based structural code analysis (more robust than plain regex)
+- 🚀 **Multi-Language Support** – Python, JavaScript/TypeScript, Go, Rust, Java, C/C++, and others (as grammars are available)
+- 🔍 **Structural Search** – Find definitions, calls, and imports using syntax trees rather than text-only grep
+- 📊 **Multiple Formats** – Output as JSON, Markdown, or plain text for downstream tools and LLMs
+- ⚡ **Parallel File Processing** – Uses a thread pool to process many files in one run (within normal Python limits)
+- 🎯 **Smart Filtering** – Respects .gitignore and filters out common noise (e.g., stdlib, third-party paths)
 
 ## 🚀 Quick Start
 
-### Installation
+### Installation (recommended: use the shared OLAF virtual environment)
 
-```bash
-# Install dependencies
+When running code-mapper **as part of OLAF**, the recommended setup is to
+use the single shared virtual environment at the repository root, managed
+by the helper script `setup-olaf-venv.ps1` (see `README-INSTALLATION.md`).
+
+From the repo root:
+
+```powershell
+./setup-olaf-venv.ps1
+```
+
+This creates/activates `.venv/` at the root and installs the dependencies
+listed in this folder's `requirements.txt` into that shared environment.
+
+If you are using code-mapper **standalone**, outside of OLAF, you can
+create a local venv here instead:
+
+```powershell
+# 1) Create a virtual environment (only once)
+python -m venv .venv
+
+# 2) Activate it
+./.venv/Scripts/Activate.ps1
+
+# 3) Install dependencies for code-mapper
 pip install -r requirements.txt
 
-# Run directly (no installation needed)
+# 4) Run code-mapper scripts inside this venv
 python run.py --help
+```
 
-# Or install as package
+If you prefer to install as a package or build a standalone binary,
+typical workflows look like:
+
+```bash
+# Install as editable package (from a venv or your chosen environment)
 pip install -e .
 code-mapper --help
 
-# Or build standalone binary
+# Or build standalone binary (requires build toolchain)
 ./build.sh
 ./dist/code-mapper --help
 ```
