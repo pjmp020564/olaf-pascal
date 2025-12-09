@@ -20,11 +20,17 @@
   "bom": {
     "skills": [
       "run-redocumentation",
-      "generate-jsdoc"
+      "generate-jsdoc",
+      "straf-skill-runner",
+      "test-straf",
+      "straf-cli-launcher"
     ],
     "entry_points": [
       { "id": "run-redocumentation", "manifest": "skills/run-redocumentation/skill-manifest.json" },
-      { "id": "generate-jsdoc", "manifest": "skills/generate-jsdoc/skill-manifest.json" }
+      { "id": "generate-jsdoc", "manifest": "skills/generate-jsdoc/skill-manifest.json" },
+      { "id": "straf-skill-runner", "manifest": "skills/straf-skill-runner/skill-manifest.json" },
+      { "id": "test-straf", "manifest": "skills/test-straf/skill-manifest.json" },
+      { "id": "straf-cli-launcher", "manifest": "skills/straf-cli-launcher/skill-manifest.json" }
     ]
   }
 }

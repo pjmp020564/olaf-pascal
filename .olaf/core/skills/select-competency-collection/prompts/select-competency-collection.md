@@ -66,12 +66,19 @@ You WILL execute:
 
 **Execute Collection Update:**
 
-You WILL execute terminal command:
+You WILL execute the collection selector script located under `.olaf/core/scripts` using the **repository root** (the directory that contains `.olaf/`) as working directory.
 
-```powershell
-cd [id:ack_dir]scripts
-python select_collection.py --collection [selected_collection_id]
-```
+Steps:
+
+1. Programmatically locate the repo root:
+   - Start from the current working directory.
+   - Walk up parent directories until you find one containing a `.olaf/` folder.
+   - Treat that directory as `repo_root`.
+2. From `repo_root`, run:
+
+   ```powershell
+   python .olaf/core/scripts/select_collection.py --collection [selected_collection_id]
+   ```
 - Capture output for status updates
 - Wait for script completion
 - Validate successful execution (look for "✅" confirmations)
