@@ -10,10 +10,13 @@ triggers: ["onboard me", "create onboarding", "developer guide"]
 ## Workflow
 
 1. Run: `python .olaf/core/skills/onboard-me/tools/analyze-repository.py <repo-path> --output .olaf/work/onboard-me`
+   - This script is **discovery-only**. It MUST NOT generate any guides by itself.
+   - **If you can execute terminal commands, you MUST run this command yourself instead of asking the user to run it manually.**
 2. Read: `.olaf/work/onboard-me/repository-analysis.json`
-3. Detect personas (3-6 based on tech stack)
-4. Generate: ONE guide per persona (`QUICKSTART-<PERSONA>.md`) in `.olaf/data/product/context/<repo-name>/`
-5. Create: Overview file listing all guides in `.olaf/data/product/context/<repo-name>/`
+   - **You (the skill) MUST parse this JSON and act on it directly. Do NOT wait for another tool.**
+3. Detect personas (3-6 based on tech stack) **using the persona rules in this prompt**.
+4. Generate: ONE guide per persona (`QUICKSTART-<PERSONA>.md`) in `.olaf/data/product/context/<repo-name>/` **by writing full Markdown files yourself using the Guide Template below and real data from the JSON (`languages`, `commands`, `entry_points`, `key_files`, `architecture`).**
+5. Create: Overview file listing all guides in `.olaf/data/product/context/<repo-name>/` **by writing `QUICKSTART-OVERVIEW.md` yourself.**
 
 ---
 
@@ -240,13 +243,13 @@ Store analysis JSON in `.olaf/work/onboard-me/repository-analysis.json`
 
 ## Execution Checklist
 
-- [ ] Run analysis tool: `python .olaf/core/skills/onboard-me/tools/analyze-repository.py <repo-path> --output .olaf/work/onboard-me`
-- [ ] Read `.olaf/work/onboard-me/repository-analysis.json`
-- [ ] Detect 3-6 personas
-- [ ] Generate one guide per persona in `.olaf/data/product/context/<repo-name>/`
-- [ ] Create overview file in `.olaf/data/product/context/<repo-name>/`
+- [ ] Run analysis tool: `python .olaf/core/skills/onboard-me/tools/analyze-repository.py <repo-path> --output .olaf/work/onboard-me` (for **facts discovery only**; **execute it yourself when tools/terminal are available, do NOT delegate this to the user**)
+- [ ] Read `.olaf/work/onboard-me/repository-analysis.json` and **treat it as your primary input**
+- [ ] Detect 3-6 personas using the rules in this prompt
+- [ ] Generate one guide per persona in `.olaf/data/product/context/<repo-name>/` by **creating new Markdown files**
+- [ ] Create overview file in `.olaf/data/product/context/<repo-name>/` by **creating `QUICKSTART-OVERVIEW.md` yourself**
 - [ ] Use real commands from `commands{}` in JSON
-- [ ] Use real file paths from `entry_points{}` in JSON
+- [ ] Use real file paths from `entry_points{}` and `key_files{}` in JSON
 
 ---
 

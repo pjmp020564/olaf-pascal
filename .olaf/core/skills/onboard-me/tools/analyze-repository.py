@@ -48,9 +48,26 @@ class RepositoryAnalyzer:
     def analyze(self) -> Dict:
         """Extract all facts needed for AI guide generation"""
         print("[*] Analyzing repository...")
-        
+        print(f"    Path   : {self.repo_path}")
+        print("    Phase 1/5: Scanning files and languages...")
+
         self._scan_files()
-        
+
+        print("    Phase 2/5: Computing language statistics...")
+        languages = self._get_language_stats()
+
+        print("    Phase 3/5: Detecting frameworks and build tools...")
+        frameworks = self._detect_frameworks()
+        build_tools = self._detect_build_tools()
+
+        print("    Phase 4/5: Extracting commands and entry points...")
+        commands = self._extract_commands()
+        entry_points = self._find_entry_points()
+
+        print("    Phase 5/5: Detecting key files and architecture hints...")
+        key_files = self._identify_key_files()
+        architecture = self._detect_architecture_hints()
+
         return {
             'metadata': {
                 'repo_name': self.repo_name,
@@ -58,14 +75,14 @@ class RepositoryAnalyzer:
                 'total_files': sum(len(files) for files in self.files_by_language.values()),
                 'analyzed_at': str(Path.cwd())
             },
-            'languages': self._get_language_stats(),
-            'frameworks': self._detect_frameworks(),
-            'build_tools': self._detect_build_tools(),
+            'languages': languages,
+            'frameworks': frameworks,
+            'build_tools': build_tools,
             'project_type': self._infer_project_type(),
-            'commands': self._extract_commands(),
-            'entry_points': self._find_entry_points(),
-            'key_files': self._identify_key_files(),
-            'architecture': self._detect_architecture_hints()
+            'commands': commands,
+            'entry_points': entry_points,
+            'key_files': key_files,
+            'architecture': architecture
         }
     
     def _scan_files(self):
