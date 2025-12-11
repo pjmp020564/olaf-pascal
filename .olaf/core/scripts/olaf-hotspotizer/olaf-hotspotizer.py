@@ -27,7 +27,7 @@ Usage
 -----
 Run from the repository root:
 
-    python .olaf/core/scripts/olaf-hotspotizer.py \
+    python .olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer.py \
         --repo-path . \
         --months-back 6 \
         --top 50

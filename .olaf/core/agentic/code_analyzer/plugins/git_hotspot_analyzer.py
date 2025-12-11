@@ -133,7 +133,7 @@ class GitHotspotAnalyzer(Plugin):
     def _analyze_with_hotspotizer(
         self, repo_path: str, months_back: int, file_extensions: List[str]
     ) -> List[Dict[str, Any]]:
-        """Try to use .olaf/core/scripts/olaf-hotspotizer.py to get hotspots.
+        """Try to use .olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer.py to get hotspots.
 
         Returns a list of dicts with at least 'file' and 'modifications' keys.
         If anything fails, returns an empty list so callers can fall back.
@@ -142,7 +142,7 @@ class GitHotspotAnalyzer(Plugin):
         try:
             cmd = [
                 sys.executable,
-                ".olaf/core/scripts/olaf-hotspotizer.py",
+                ".olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer.py",
                 "--repo-path",
                 repo_path,
                 "--months-back",

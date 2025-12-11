@@ -727,7 +727,7 @@ end-of-competency-index
         selected_id = f"custom-{self._get_timestamp()}"
         
         print(f"\n💡 Tip: Your custom selection is temporary (ID: {selected_id})")
-        print("   To create a permanent collection, use: python create_collection.py")
+        print("   To create a permanent collection, use: python .olaf/core/scripts/olaf-structure-management/create_collection.py")
         
         return selected_competencies, selected_id
     

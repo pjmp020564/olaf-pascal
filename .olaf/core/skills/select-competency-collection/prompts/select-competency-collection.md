@@ -32,7 +32,7 @@ You MUST follow the established interaction protocol strictly:
 
 You WILL verify all requirements:
 - Confirm access to `[id:competency_collections]`
-- Confirm access to `[id:ack_dir]scripts/select_collection.py`
+- Confirm access to `[id:ack_dir]scripts/olaf-structure-management/select_collection.py`
 - Confirm write access to `[id:condensed_framework]`
 - Check Python installation and availability
 
@@ -77,7 +77,7 @@ Steps:
 2. From `repo_root`, run:
 
    ```powershell
-   python .olaf/core/scripts/select_collection.py --collection [selected_collection_id]
+   python .olaf/core/scripts/olaf-structure-management/select_collection.py --collection [selected_collection_id]
    ```
 - Capture output for status updates
 - Wait for script completion

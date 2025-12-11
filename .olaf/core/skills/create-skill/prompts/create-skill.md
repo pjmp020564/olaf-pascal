@@ -296,7 +296,7 @@ Present to user:
 Next step: Regenerate competency index to make your skill discoverable?
 
 The query-competency-index.md is auto-generated and needs regeneration.
-This will run: python scripts/select_collection.py --collection [collection]
+This will run: python .olaf/core/scripts/olaf-structure-management/select_collection.py --collection [collection]
 
 Ready to regenerate? (yes/no)
 ```
@@ -313,7 +313,7 @@ Now we need to regenerate the index from all manifests.
 
 **Reindexing Execution:**
 If user agrees:
-- Run: `python [id:core_olaf_dir]scripts/select_collection.py --collection [user_collection]`
+- Run: `python [id:core_olaf_dir]scripts/olaf-structure-management/select_collection.py --collection [user_collection]`
 - User's active collection will be used (script handles defaults if not specified)
 - Wait for script completion
 - Validate that pattern markers are still intact in condensed framework

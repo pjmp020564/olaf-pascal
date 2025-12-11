@@ -12,7 +12,7 @@ This script reuses the Halstead logic from the onboarding/orphan tools and:
 
 Usage (from repo root):
 
-    python .olaf/core/scripts/olaf-hotspotizer-halstead.py \
+    python .olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer-halstead.py \
         --repo-path . \
         --input-json .olaf/work/analysis/hotspots.json \
         --output-json .olaf/work/analysis/hotspots-halstead.json

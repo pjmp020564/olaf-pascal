@@ -15,7 +15,7 @@ This script is a focused wrapper around the existing cyclomatic heuristics
 
 Usage (from repo root):
 
-    python .olaf/core/scripts/olaf-hotspotizer-cyclo.py \
+    python .olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer-cyclo.py \
         --repo-path . \
         --input-json .olaf/work/analysis/hotspots.json \
         --output-json .olaf/work/analysis/hotspots-cyclo.json

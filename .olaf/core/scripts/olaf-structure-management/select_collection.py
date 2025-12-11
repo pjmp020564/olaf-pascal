@@ -5,7 +5,7 @@
 # Purpose: Allow end-users to select a competency collection (or create custom)
 #          and generate the query-competency-index.md file
 #
-# Usage: python select_collection.py [--collection developer] [--custom] [--list]
+# Usage: python .olaf/core/scripts/olaf-structure-management/select_collection.py [--collection developer] [--custom] [--list]
 #
 # ============================================================================
 
@@ -759,7 +759,7 @@ Then: Execute the `{standardized_path}` skill.
         selected_id = f"custom-{self._get_timestamp()}"
         
         print(f"\n💡 Tip: Your custom selection is temporary (ID: {selected_id})")
-        print("   To create a permanent collection, use: python create_collection.py")
+        print("   To create a permanent collection, use: python .olaf/core/scripts/olaf-structure-management/create_collection.py")
         
         return selected_competencies, selected_id
     

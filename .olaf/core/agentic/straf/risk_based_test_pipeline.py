@@ -61,7 +61,7 @@ class RiskAnalyzer:
         try:
             cmd = [
                 sys.executable,
-                ".olaf/core/scripts/olaf-hotspotizer.py",
+                ".olaf/core/scripts/olaf-hotspotizer/olaf-hotspotizer.py",
                 "--repo-path",
                 str(self.repo_path),
                 "--months-back",

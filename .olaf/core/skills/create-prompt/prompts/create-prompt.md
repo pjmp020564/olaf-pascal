@@ -106,7 +106,7 @@ You WILL register the new prompt in my-prompts competency:
   - `description`: Brief description of what the prompt does
 - Add prompt ID to `competencies` array
 - Update `updated` timestamp to current date
-**Note**: The my-prompts competency is marked as kernel type and included in core collection. The create_collection.py and select_collection.py scripts automatically enforce all kernel competencies into every collection, ensuring my-prompts is always indexed.
+**Note**: The my-prompts competency is marked as kernel type and included in core collection. The core/scripts/olaf-structure-management/create_collection.py and core/scripts/olaf-structure-management/select_collection.py scripts automatically enforce all kernel competencies into every collection, ensuring my-prompts is always indexed.
 
 **Read-Only Operations (Script Required):**
 - ❌ NEVER directly edit query-competency-index.md
@@ -128,7 +128,7 @@ Present to user:
 Next step: Regenerate competency index to make your prompt discoverable?
 
 The query-competency-index.md is auto-generated and needs regeneration.
-This will run: python scripts/select_collection.py --collection [collection]
+This will run: python .olaf/core/scripts/olaf-structure-management/select_collection.py --collection [collection]
 
 Ready to regenerate? (yes/no)
 ```
@@ -145,7 +145,7 @@ Now we need to regenerate the index from all manifests.
 
 **Reindexing Execution:**
 If user agrees:
-- Run: `python [id:ack_dir]scripts/select_collection.py --collection [user_collection]`
+- Run: `python [id:ack_dir]scripts/olaf-structure-management/select_collection.py --collection [user_collection]`
 - User's active collection will be used (script handles defaults if not specified)
 - Wait for script completion
 - Validate that pattern markers are still intact in condensed framework
