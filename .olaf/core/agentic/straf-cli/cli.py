@@ -448,34 +448,6 @@ For more information, see the README.md file.
             metavar='FILE'
         )
         
-        # 'refactor' command - Iterative code maintainability improvement
-        refactor_parser = subparsers.add_parser(
-            'refactor',
-            help='Iteratively improve code maintainability',
-            description='Parallel analysis + iterative test-driven refactoring with SRP enforcement'
-        )
-        refactor_parser.add_argument(
-            '--file',
-            type=str,
-            required=True,
-            help='Code file to refactor',
-            metavar='FILE'
-        )
-        refactor_parser.add_argument(
-            '--max-cycles',
-            type=int,
-            default=5,
-            help='Maximum refactoring cycles (default: 5)',
-            metavar='N'
-        )
-        refactor_parser.add_argument(
-            '--output-dir',
-            type=str,
-            default=None,
-            help='Output directory for refactor work (default: .olaf/work/refactor)',
-            metavar='DIR'
-        )
-        
         # 'document-api' command - Comprehensive API documentation generation
         document_api_parser = subparsers.add_parser(
             'document-api',
@@ -528,6 +500,90 @@ For more information, see the README.md file.
             default=['all'],
             help='Select what to generate: docs (documentation), tests (Postman/SoapUI), specs (OpenAPI/WSDL), data (test data CSV), all (default)',
             metavar='TYPE'
+        )
+        
+        # 'refactor-hotspots' command - Automated code hotspot refactoring
+        refactor_hotspots_parser = subparsers.add_parser(
+            'refactor-hotspots',
+            help='Identify and refactor code hotspots using LSP and LLM agents',
+            description='Analyze code hotspots and apply standards-based refactorings'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--repo-path',
+            type=str,
+            default='.',
+            help='Path to repository to analyze (default: current directory)',
+            metavar='PATH'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--standards',
+            type=str,
+            help='Path to coding standards file (default: .olaf/data/practices/standards/universal-coding-standards.md)',
+            metavar='PATH'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--languages',
+            type=str,
+            default='java,python,javascript,typescript,cpp,go,csharp',
+            help='Languages to analyze (comma-separated, default: all supported)',
+            metavar='LANGS'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--top',
+            type=int,
+            default=10,
+            help='Number of top hotspots to refactor (default: 10)',
+            metavar='N'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--months-back',
+            type=int,
+            default=6,
+            help='Git history months for hotspot detection (default: 6)',
+            metavar='N'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--max-tokens',
+            type=int,
+            default=8192,
+            help='Max tokens per LLM call (default: 8192)',
+            metavar='N'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--temperature',
+            type=float,
+            default=0.1,
+            help='LLM temperature (default: 0.1 for consistency)',
+            metavar='FLOAT'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--dry-run',
+            action='store_true',
+            help='Show recommendations without applying (overrides --auto-refactor)'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--auto-commit',
+            action='store_true',
+            default=True,
+            help='Auto-commit each successful refactoring (default: true)'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--no-auto-commit',
+            action='store_false',
+            dest='auto_commit',
+            help='Disable auto-commit'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--auto-refactor',
+            action='store_true',
+            help='Auto-apply complexity/size reducing refactorings (default: false, report only)'
+        )
+        refactor_hotspots_parser.add_argument(
+            '--output',
+            type=str,
+            default='.olaf/work/refactoring',
+            help='Output directory for reports (default: .olaf/work/refactoring)',
+            metavar='DIR'
         )
         
         return parser
@@ -593,12 +649,12 @@ For more information, see the README.md file.
             elif args.command == 'researcher':
                 from commands.researcher_handler import handle_researcher
                 return handle_researcher(args, self.config)
-            elif args.command == 'refactor':
-                from commands.refactor_handler import handle_refactor
-                return handle_refactor(args, self.config)
             elif args.command == 'document-api':
                 from commands.document_api_handler import handle_document_api
                 return handle_document_api(args, self.config)
+            elif args.command == 'refactor-hotspots':
+                from commands.refactor_hotspots_handler import handle_refactor_hotspots
+                return handle_refactor_hotspots(args, self.config)
             else:
                 logger.error(f"Unknown command: {args.command}")
                 return 1
