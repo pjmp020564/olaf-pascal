@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2025-11-26T12:00:00.000000",
+  "last_updated": "2025-12-15T11:10:53.000000",
   "collections": [
     {
       "id": "core",
@@ -62,10 +62,49 @@
       "locked": false,
       "exposure": "internal",
       "created": "2025-11-26T12:00:00.000000"
+    },
+    {
+      "id": "all",
+      "name": "All Competencies",
+      "description": "All competencies available in this repository (includes internal and experimental).",
+      "competencies": [
+        "my-prompts",
+        "olaf-base-skills",
+        "olaf-specific-tools",
+        "olaf-testers",
+        "olaf-admin",
+        "git-assistant",
+        "developer",
+        "code-mapper",
+        "architect",
+        "business-analyst",
+        "project-manager",
+        "prompt-engineer",
+        "researcher",
+        "session-manager",
+        "technical-writer",
+        "api-producers",
+        "api-consumers",
+        "1a-architects",
+        "1a-business-analyst",
+        "1a-c-cpp-developpers",
+        "1a-developer",
+        "1a-git-assistant",
+        "1a-olaf-admin",
+        "1a-project-manager",
+        "1a-prompt-engineer",
+        "1a-researcher",
+        "1a-session-manager",
+        "1a-straf",
+        "1a-technical-writer"
+      ],
+      "locked": false,
+      "exposure": "internal",
+      "created": "2025-12-15T11:10:53.000000"
     }
   ],
   "metadata": {
-    "lastUpdated": "2025-12-10T00:26:55.582248",
-    "active_collection": "amadeus-internal"
+    "lastUpdated": "2025-12-15T15:31:47.872769",
+    "active_collection": "all"
   }
 }
