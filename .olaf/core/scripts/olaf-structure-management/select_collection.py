@@ -37,7 +37,7 @@ class CollectionSelector:
     def __init__(self, execution_mode=2, include_core=True):
         self.script_dir = Path(__file__).parent
         # Align paths to .olaf/core layout
-        self.core_dir = self.script_dir.parent  # .olaf/core
+        self.core_dir = self.script_dir.parent.parent  # .olaf/core
         self.repo_root = self.core_dir.parent   # .olaf
         self.collections_file = self.core_dir / "reference" / self.COLLECTIONS_FILENAME
         self.competencies_dir = self.core_dir / "competencies"
