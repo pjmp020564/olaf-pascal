@@ -1,0 +1,12 @@
+{
+  "files": [],
+  "total_files": 0,
+  "config": {
+    "max_depth": 25,
+    "max_file_size": 1048576,
+    "include_comments": false,
+    "languages": [
+      "java"
+    ]
+  }
+}

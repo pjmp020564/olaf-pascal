@@ -1,0 +1,83 @@
+{
+  "files": [
+    {
+      "path": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\sharedcomponents\\JFXFTXProtocol\\src\\main\\java\\com\\amadeus\\farexpert\\protocol\\api\\FTXPMessage.java",
+      "language": "java",
+      "size": 1809,
+      "map": {
+        "definitions": [
+          {
+            "type": "interface_declaration",
+            "signature": "public interface FTXPMessage",
+            "line": 12,
+            "end_line": 70,
+            "children": [
+              {
+                "type": "enum_declaration",
+                "signature": "public static enum Action",
+                "line": 17,
+                "end_line": 54
+              },
+              {
+                "type": "method_declaration",
+                "signature": "Action getAction();",
+                "line": 61,
+                "end_line": 61
+              },
+              {
+                "type": "method_declaration",
+                "signature": "Map<String, Object> toMap();",
+                "line": 68,
+                "end_line": 68
+              }
+            ]
+          }
+        ],
+        "imports": [
+          "import java.util.Map;"
+        ],
+        "calls": [
+          {
+            "name": "values",
+            "line": 46,
+            "col": 34
+          },
+          {
+            "name": "equalsIgnoreCase",
+            "line": 47,
+            "col": 21
+          },
+          {
+            "name": "action",
+            "line": 47,
+            "col": 21
+          }
+        ]
+      }
+    },
+    {
+      "path": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\sharedcomponents\\JFXFTXProtocol\\src\\main\\java\\com\\amadeus\\farexpert\\protocol\\api\\FTXPMessageData.java",
+      "language": "java",
+      "size": 357,
+      "map": {
+        "definitions": [
+          {
+            "type": "interface_declaration",
+            "signature": "public interface FTXPMessageData",
+            "line": 12,
+            "end_line": 14
+          }
+        ]
+      }
+    }
+  ],
+  "total_files": 2,
+  "config": {
+    "max_depth": 25,
+    "max_file_size": 1048576,
+    "include_comments": false,
+    "languages": [
+      "java"
+    ]
+  }
+}
