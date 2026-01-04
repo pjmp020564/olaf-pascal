@@ -1,0 +1,1079 @@
+{
+  "metadata": {
+    "repository": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\fxp_ui",
+    "analysis_period_months": 12,
+    "analysis_date": "2025-12-31T01:24:51.861405",
+    "total_files_analyzed": 1084,
+    "critical_files": 0,
+    "high_files": 63
+  },
+  "file_groups": {
+    "app/consts": {
+      "group_name": "app/consts",
+      "files": [
+        {
+          "file_path": "pkg/src/app/consts/APIConsts.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 43,
+          "bug_count": 25,
+          "bug_ratio": 0.5813953488372093,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/consts/APIConsts.ts\n**Risk Level**: HIGH\n**Total Changes**: 43\n**Bug Fixes**: 25 (58.1% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 43,
+      "total_bug_fixes": 25,
+      "avg_bug_ratio": 0.5813953488372093,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: app/consts\n**Files**: 1\n**Total Changes**: 43\n**Total Bug Fixes**: 25\n**Average Bug Ratio**: 58.1%\n**Files**: - pkg/src/app/consts/APIConsts.ts (HIGH, 58.1% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/editable-select": {
+      "group_name": "components/editable-select",
+      "files": [
+        {
+          "file_path": "pkg/src/app/core/components/editable-select/editable-select.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 58,
+          "bug_count": 22,
+          "bug_ratio": 0.3793103448275862,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/editable-select/editable-select.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 58\n**Bug Fixes**: 22 (37.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 70,
+      "total_changes": 58,
+      "total_bug_fixes": 22,
+      "avg_bug_ratio": 0.3793103448275862,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/editable-select\n**Files**: 1\n**Total Changes**: 58\n**Total Bug Fixes**: 22\n**Average Bug Ratio**: 37.9%\n**Files**: - pkg/src/app/core/components/editable-select/editable-select.component.ts (HIGH, 37.9% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/error-alert": {
+      "group_name": "components/error-alert",
+      "files": [
+        {
+          "file_path": "pkg/src/app/core/components/error-alert/error-alert.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 106,
+          "bug_count": 69,
+          "bug_ratio": 0.6509433962264151,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/error-alert/error-alert.component.html\n**Risk Level**: HIGH\n**Total Changes**: 106\n**Bug Fixes**: 69 (65.1% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/core/components/error-alert/error-alert.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 55,
+          "bug_count": 41,
+          "bug_ratio": 0.7454545454545455,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/error-alert/error-alert.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 55\n**Bug Fixes**: 41 (74.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 140,
+      "total_changes": 161,
+      "total_bug_fixes": 110,
+      "avg_bug_ratio": 0.6832298136645962,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/error-alert\n**Files**: 2\n**Total Changes**: 161\n**Total Bug Fixes**: 110\n**Average Bug Ratio**: 68.3%\n**Files**: - pkg/src/app/core/components/error-alert/error-alert.component.html (HIGH, 65.1% bug ratio)\n- pkg/src/app/core/components/error-alert/error-alert.component.ts (HIGH, 74.5% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/fxp-date-picker": {
+      "group_name": "components/fxp-date-picker",
+      "files": [
+        {
+          "file_path": "pkg/src/app/core/components/fxp-date-picker/fxp-date-picker.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 37,
+          "bug_count": 33,
+          "bug_ratio": 0.8918918918918919,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/fxp-date-picker/fxp-date-picker.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 37\n**Bug Fixes**: 33 (89.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 37,
+      "total_bug_fixes": 33,
+      "avg_bug_ratio": 0.8918918918918919,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/fxp-date-picker\n**Files**: 1\n**Total Changes**: 37\n**Total Bug Fixes**: 33\n**Average Bug Ratio**: 89.2%\n**Files**: - pkg/src/app/core/components/fxp-date-picker/fxp-date-picker.component.ts (HIGH, 89.2% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/location-dropdown": {
+      "group_name": "components/location-dropdown",
+      "files": [
+        {
+          "file_path": "pkg/src/app/core/components/location-dropdown/location-dropdown.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 53,
+          "bug_count": 24,
+          "bug_ratio": 0.4528301886792453,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/location-dropdown/location-dropdown.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 53\n**Bug Fixes**: 24 (45.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 70,
+      "total_changes": 53,
+      "total_bug_fixes": 24,
+      "avg_bug_ratio": 0.4528301886792453,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/location-dropdown\n**Files**: 1\n**Total Changes**: 53\n**Total Bug Fixes**: 24\n**Average Bug Ratio**: 45.3%\n**Files**: - pkg/src/app/core/components/location-dropdown/location-dropdown.component.ts (HIGH, 45.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/searchable-field": {
+      "group_name": "components/searchable-field",
+      "files": [
+        {
+          "file_path": "pkg/src/app/core/components/searchable-field/searchable-field.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 24,
+          "bug_count": 15,
+          "bug_ratio": 0.625,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/searchable-field/searchable-field.component.html\n**Risk Level**: HIGH\n**Total Changes**: 24\n**Bug Fixes**: 15 (62.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/core/components/searchable-field/searchable-field.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 26,
+          "bug_count": 17,
+          "bug_ratio": 0.6538461538461539,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/core/components/searchable-field/searchable-field.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 26\n**Bug Fixes**: 17 (65.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 50,
+      "total_bug_fixes": 32,
+      "avg_bug_ratio": 0.64,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/searchable-field\n**Files**: 2\n**Total Changes**: 50\n**Total Bug Fixes**: 32\n**Average Bug Ratio**: 64.0%\n**Files**: - pkg/src/app/core/components/searchable-field/searchable-field.component.html (HIGH, 62.5% bug ratio)\n- pkg/src/app/core/components/searchable-field/searchable-field.component.ts (HIGH, 65.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/current-ticket": {
+      "group_name": "dynamic-waiver-txn/current-ticket",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 28,
+          "bug_count": 21,
+          "bug_ratio": 0.75,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.html\n**Risk Level**: HIGH\n**Total Changes**: 28\n**Bug Fixes**: 21 (75.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 32,
+          "bug_count": 26,
+          "bug_ratio": 0.8125,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 32\n**Bug Fixes**: 26 (81.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 60,
+      "total_bug_fixes": 47,
+      "avg_bug_ratio": 0.7833333333333333,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/current-ticket\n**Files**: 2\n**Total Changes**: 60\n**Total Bug Fixes**: 47\n**Average Bug Ratio**: 78.3%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.html (HIGH, 75.0% bug ratio)\n- pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/current-ticket/current-ticket.component.ts (HIGH, 81.2% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/display-panel": {
+      "group_name": "dynamic-waiver-txn/display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 23,
+          "bug_count": 19,
+          "bug_ratio": 0.8260869565217391,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 23\n**Bug Fixes**: 19 (82.6% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 82,
+          "bug_count": 61,
+          "bug_ratio": 0.7439024390243902,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 82\n**Bug Fixes**: 61 (74.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 105,
+      "total_bug_fixes": 80,
+      "avg_bug_ratio": 0.7619047619047619,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/display-panel\n**Files**: 2\n**Total Changes**: 105\n**Total Bug Fixes**: 80\n**Average Bug Ratio**: 76.2%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.html (HIGH, 82.6% bug ratio)\n- pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/display-panel/display-panel.component.ts (HIGH, 74.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/distribution": {
+      "group_name": "dynamic-waiver-txn/distribution",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 23,
+          "bug_count": 17,
+          "bug_ratio": 0.7391304347826086,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.html\n**Risk Level**: HIGH\n**Total Changes**: 23\n**Bug Fixes**: 17 (73.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 26,
+          "bug_count": 20,
+          "bug_ratio": 0.7692307692307693,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 26\n**Bug Fixes**: 20 (76.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 49,
+      "total_bug_fixes": 37,
+      "avg_bug_ratio": 0.7551020408163265,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/distribution\n**Files**: 2\n**Total Changes**: 49\n**Total Bug Fixes**: 37\n**Average Bug Ratio**: 75.5%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.html (HIGH, 73.9% bug ratio)\n- pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/distribution/distribution.component.ts (HIGH, 76.9% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/new-ticket": {
+      "group_name": "dynamic-waiver-txn/new-ticket",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 25,
+          "bug_count": 18,
+          "bug_ratio": 0.72,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.html\n**Risk Level**: HIGH\n**Total Changes**: 25\n**Bug Fixes**: 18 (72.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 33,
+          "bug_count": 23,
+          "bug_ratio": 0.696969696969697,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 33\n**Bug Fixes**: 23 (69.7% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 58,
+      "total_bug_fixes": 41,
+      "avg_bug_ratio": 0.7068965517241379,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/new-ticket\n**Files**: 2\n**Total Changes**: 58\n**Total Bug Fixes**: 41\n**Average Bug Ratio**: 70.7%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.html (HIGH, 72.0% bug ratio)\n- pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/new-ticket/new-ticket.component.ts (HIGH, 69.7% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/selection-panel": {
+      "group_name": "dynamic-waiver-txn/selection-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/selection-panel/selection-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 30,
+          "bug_count": 22,
+          "bug_ratio": 0.7333333333333333,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/selection-panel/selection-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 30\n**Bug Fixes**: 22 (73.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 30,
+      "total_bug_fixes": 22,
+      "avg_bug_ratio": 0.7333333333333333,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/selection-panel\n**Files**: 1\n**Total Changes**: 30\n**Total Bug Fixes**: 22\n**Average Bug Ratio**: 73.3%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/selection-panel/selection-panel.component.ts (HIGH, 73.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/utils": {
+      "group_name": "dynamic-waiver-txn/utils",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/utils/validators.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 32,
+          "bug_count": 26,
+          "bug_ratio": 0.8125,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/utils/validators.ts\n**Risk Level**: HIGH\n**Total Changes**: 32\n**Bug Fixes**: 26 (81.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 32,
+      "total_bug_fixes": 26,
+      "avg_bug_ratio": 0.8125,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/utils\n**Files**: 1\n**Total Changes**: 32\n**Total Bug Fixes**: 26\n**Average Bug Ratio**: 81.2%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/utils/validators.ts (HIGH, 81.2% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "dynamic-waiver-txn/waiver-conditions": {
+      "group_name": "dynamic-waiver-txn/waiver-conditions",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 21,
+          "bug_count": 14,
+          "bug_ratio": 0.6666666666666666,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.html\n**Risk Level**: HIGH\n**Total Changes**: 21\n**Bug Fixes**: 14 (66.7% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 25,
+          "bug_count": 20,
+          "bug_ratio": 0.8,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 25\n**Bug Fixes**: 20 (80.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 46,
+      "total_bug_fixes": 34,
+      "avg_bug_ratio": 0.7391304347826086,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: dynamic-waiver-txn/waiver-conditions\n**Files**: 2\n**Total Changes**: 46\n**Total Bug Fixes**: 34\n**Average Bug Ratio**: 73.9%\n**Files**: - pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.html (HIGH, 66.7% bug ratio)\n- pkg/src/app/pages/dynamic-waiver/dynamic-waiver-txn/waiver-conditions/waiver-conditions.component.ts (HIGH, 80.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "booking-code-exception/display-panel": {
+      "group_name": "booking-code-exception/display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 73,
+          "bug_count": 45,
+          "bug_ratio": 0.6164383561643836,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 73\n**Bug Fixes**: 45 (61.6% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.scss",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 33,
+          "bug_count": 17,
+          "bug_ratio": 0.5151515151515151,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.scss\n**Risk Level**: HIGH\n**Total Changes**: 33\n**Bug Fixes**: 17 (51.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 105,
+          "bug_count": 74,
+          "bug_ratio": 0.7047619047619048,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 105\n**Bug Fixes**: 74 (70.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 200,
+      "total_changes": 211,
+      "total_bug_fixes": 136,
+      "avg_bug_ratio": 0.6445497630331753,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: booking-code-exception/display-panel\n**Files**: 3\n**Total Changes**: 211\n**Total Bug Fixes**: 136\n**Average Bug Ratio**: 64.5%\n**Files**: - pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.html (HIGH, 61.6% bug ratio)\n- pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.scss (HIGH, 51.5% bug ratio)\n- pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/display-panel.component.ts (HIGH, 70.5% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "display-panel/util": {
+      "group_name": "display-panel/util",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/util/booking-code-factory.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 37,
+          "bug_count": 25,
+          "bug_ratio": 0.6756756756756757,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/util/booking-code-factory.ts\n**Risk Level**: HIGH\n**Total Changes**: 37\n**Bug Fixes**: 25 (67.6% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 37,
+      "total_bug_fixes": 25,
+      "avg_bug_ratio": 0.6756756756756757,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: display-panel/util\n**Files**: 1\n**Total Changes**: 37\n**Total Bug Fixes**: 25\n**Average Bug Ratio**: 67.6%\n**Files**: - pkg/src/app/pages/negotiatedfares/booking-code-exception/display-panel/util/booking-code-factory.ts (HIGH, 67.6% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "booking-code-exception/selection": {
+      "group_name": "booking-code-exception/selection",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/booking-code-exception/selection/select.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 30,
+          "bug_count": 12,
+          "bug_ratio": 0.4,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/booking-code-exception/selection/select.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 30\n**Bug Fixes**: 12 (40.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 30,
+      "total_bug_fixes": 12,
+      "avg_bug_ratio": 0.4,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: booking-code-exception/selection\n**Files**: 1\n**Total Changes**: 30\n**Total Bug Fixes**: 12\n**Average Bug Ratio**: 40.0%\n**Files**: - pkg/src/app/pages/negotiatedfares/booking-code-exception/selection/select.component.ts (HIGH, 40.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "fares/display": {
+      "group_name": "fares/display",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/display/display.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 22,
+          "bug_count": 10,
+          "bug_ratio": 0.45454545454545453,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/display/display.component.html\n**Risk Level**: HIGH\n**Total Changes**: 22\n**Bug Fixes**: 10 (45.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/display/display.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 44,
+          "bug_count": 22,
+          "bug_ratio": 0.5,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/display/display.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 44\n**Bug Fixes**: 22 (50.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 66,
+      "total_bug_fixes": 32,
+      "avg_bug_ratio": 0.48484848484848486,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: fares/display\n**Files**: 2\n**Total Changes**: 66\n**Total Bug Fixes**: 32\n**Average Bug Ratio**: 48.5%\n**Files**: - pkg/src/app/pages/negotiatedfares/fares/display/display.component.html (HIGH, 45.5% bug ratio)\n- pkg/src/app/pages/negotiatedfares/fares/display/display.component.ts (HIGH, 50.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "fares/fares-create-panel": {
+      "group_name": "fares/fares-create-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 45,
+          "bug_count": 25,
+          "bug_ratio": 0.5555555555555556,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 45\n**Bug Fixes**: 25 (55.6% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 87,
+          "bug_count": 54,
+          "bug_ratio": 0.6206896551724138,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 87\n**Bug Fixes**: 54 (62.1% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 132,
+      "total_bug_fixes": 79,
+      "avg_bug_ratio": 0.5984848484848485,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: fares/fares-create-panel\n**Files**: 2\n**Total Changes**: 132\n**Total Bug Fixes**: 79\n**Average Bug Ratio**: 59.8%\n**Files**: - pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.html (HIGH, 55.6% bug ratio)\n- pkg/src/app/pages/negotiatedfares/fares/fares-create-panel/farescreate-panel.component.ts (HIGH, 62.1% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "fares/farescreation-display-panel": {
+      "group_name": "fares/farescreation-display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 45,
+          "bug_count": 22,
+          "bug_ratio": 0.4888888888888889,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 45\n**Bug Fixes**: 22 (48.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 105,
+          "bug_count": 54,
+          "bug_ratio": 0.5142857142857142,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 105\n**Bug Fixes**: 54 (51.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 150,
+      "total_bug_fixes": 76,
+      "avg_bug_ratio": 0.5066666666666667,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: fares/farescreation-display-panel\n**Files**: 2\n**Total Changes**: 150\n**Total Bug Fixes**: 76\n**Average Bug Ratio**: 50.7%\n**Files**: - pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.html (HIGH, 48.9% bug ratio)\n- pkg/src/app/pages/negotiatedfares/fares/farescreation-display-panel/farescreation-display-panel.component.ts (HIGH, 51.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "fares/selection": {
+      "group_name": "fares/selection",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 32,
+          "bug_count": 15,
+          "bug_ratio": 0.46875,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.html\n**Risk Level**: HIGH\n**Total Changes**: 32\n**Bug Fixes**: 15 (46.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 75,
+          "bug_count": 37,
+          "bug_ratio": 0.49333333333333335,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 75\n**Bug Fixes**: 37 (49.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 107,
+      "total_bug_fixes": 52,
+      "avg_bug_ratio": 0.48598130841121495,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: fares/selection\n**Files**: 2\n**Total Changes**: 107\n**Total Bug Fixes**: 52\n**Average Bug Ratio**: 48.6%\n**Files**: - pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.html (HIGH, 46.9% bug ratio)\n- pkg/src/app/pages/negotiatedfares/fares/selection/selection.component.ts (HIGH, 49.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/fares-creation-negofares-globalupdates": {
+      "group_name": "globalupdates/fares-creation-negofares-globalupdates",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/fares-creation-negofares-globalupdates/fares-creation-negofares-globalupdates.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 34,
+          "bug_count": 15,
+          "bug_ratio": 0.4411764705882353,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/fares-creation-negofares-globalupdates/fares-creation-negofares-globalupdates.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 34\n**Bug Fixes**: 15 (44.1% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 34,
+      "total_bug_fixes": 15,
+      "avg_bug_ratio": 0.4411764705882353,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/fares-creation-negofares-globalupdates\n**Files**: 1\n**Total Changes**: 34\n**Total Bug Fixes**: 15\n**Average Bug Ratio**: 44.1%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/fares-creation-negofares-globalupdates/fares-creation-negofares-globalupdates.component.ts (HIGH, 44.1% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/fares-discontinuation-negofares-globalupdates": {
+      "group_name": "globalupdates/fares-discontinuation-negofares-globalupdates",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/fares-discontinuation-negofares-globalupdates/fares-discontinuation-negofares-globalupdates.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 31,
+          "bug_count": 13,
+          "bug_ratio": 0.41935483870967744,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/fares-discontinuation-negofares-globalupdates/fares-discontinuation-negofares-globalupdates.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 31\n**Bug Fixes**: 13 (41.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 31,
+      "total_bug_fixes": 13,
+      "avg_bug_ratio": 0.41935483870967744,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/fares-discontinuation-negofares-globalupdates\n**Files**: 1\n**Total Changes**: 31\n**Total Bug Fixes**: 13\n**Average Bug Ratio**: 41.9%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/fares-discontinuation-negofares-globalupdates/fares-discontinuation-negofares-globalupdates.component.ts (HIGH, 41.9% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/fares-modification-negofares-globalupdates": {
+      "group_name": "globalupdates/fares-modification-negofares-globalupdates",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/fares-modification-negofares-globalupdates/fares-modification-negofares-globalupdates.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 30,
+          "bug_count": 13,
+          "bug_ratio": 0.43333333333333335,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/fares-modification-negofares-globalupdates/fares-modification-negofares-globalupdates.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 30\n**Bug Fixes**: 13 (43.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 30,
+      "total_bug_fixes": 13,
+      "avg_bug_ratio": 0.43333333333333335,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/fares-modification-negofares-globalupdates\n**Files**: 1\n**Total Changes**: 30\n**Total Bug Fixes**: 13\n**Average Bug Ratio**: 43.3%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/fares-modification-negofares-globalupdates/fares-modification-negofares-globalupdates.component.ts (HIGH, 43.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/fares-validation-negofares-globalupdates": {
+      "group_name": "globalupdates/fares-validation-negofares-globalupdates",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/fares-validation-negofares-globalupdates/fares-validation-negofares-globalupdates.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 30,
+          "bug_count": 13,
+          "bug_ratio": 0.43333333333333335,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/fares-validation-negofares-globalupdates/fares-validation-negofares-globalupdates.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 30\n**Bug Fixes**: 13 (43.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 30,
+      "total_bug_fixes": 13,
+      "avg_bug_ratio": 0.43333333333333335,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/fares-validation-negofares-globalupdates\n**Files**: 1\n**Total Changes**: 30\n**Total Bug Fixes**: 13\n**Average Bug Ratio**: 43.3%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/fares-validation-negofares-globalupdates/fares-validation-negofares-globalupdates.component.ts (HIGH, 43.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/farescreation-display-panel": {
+      "group_name": "globalupdates/farescreation-display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 58,
+          "bug_count": 32,
+          "bug_ratio": 0.5517241379310345,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 58\n**Bug Fixes**: 32 (55.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 98,
+          "bug_count": 44,
+          "bug_ratio": 0.4489795918367347,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 98\n**Bug Fixes**: 44 (44.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 140,
+      "total_changes": 156,
+      "total_bug_fixes": 76,
+      "avg_bug_ratio": 0.48717948717948717,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/farescreation-display-panel\n**Files**: 2\n**Total Changes**: 156\n**Total Bug Fixes**: 76\n**Average Bug Ratio**: 48.7%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.html (HIGH, 55.2% bug ratio)\n- pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-display-panel/farescreation-display-panel.component.ts (HIGH, 44.9% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/farescreation-open": {
+      "group_name": "globalupdates/farescreation-open",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-open/farescreation-open.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 32,
+          "bug_count": 10,
+          "bug_ratio": 0.3125,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-open/farescreation-open.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 32\n**Bug Fixes**: 10 (31.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 32,
+      "total_bug_fixes": 10,
+      "avg_bug_ratio": 0.3125,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/farescreation-open\n**Files**: 1\n**Total Changes**: 32\n**Total Bug Fixes**: 10\n**Average Bug Ratio**: 31.2%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/farescreation-open/farescreation-open.component.ts (HIGH, 31.2% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/faresdiscontinuation-display-panel": {
+      "group_name": "globalupdates/faresdiscontinuation-display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 44,
+          "bug_count": 21,
+          "bug_ratio": 0.4772727272727273,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 44\n**Bug Fixes**: 21 (47.7% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 75,
+          "bug_count": 36,
+          "bug_ratio": 0.48,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 75\n**Bug Fixes**: 36 (48.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 119,
+      "total_bug_fixes": 57,
+      "avg_bug_ratio": 0.4789915966386555,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/faresdiscontinuation-display-panel\n**Files**: 2\n**Total Changes**: 119\n**Total Bug Fixes**: 57\n**Average Bug Ratio**: 47.9%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.html (HIGH, 47.7% bug ratio)\n- pkg/src/app/pages/negotiatedfares/globalupdates/faresdiscontinuation-display-panel/faresdiscontinuation-display-panel.component.ts (HIGH, 48.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/faresmodification-display-panel": {
+      "group_name": "globalupdates/faresmodification-display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 49,
+          "bug_count": 25,
+          "bug_ratio": 0.5102040816326531,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 49\n**Bug Fixes**: 25 (51.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 79,
+          "bug_count": 39,
+          "bug_ratio": 0.4936708860759494,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 79\n**Bug Fixes**: 39 (49.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 128,
+      "total_bug_fixes": 64,
+      "avg_bug_ratio": 0.5,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/faresmodification-display-panel\n**Files**: 2\n**Total Changes**: 128\n**Total Bug Fixes**: 64\n**Average Bug Ratio**: 50.0%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.html (HIGH, 51.0% bug ratio)\n- pkg/src/app/pages/negotiatedfares/globalupdates/faresmodification-display-panel/faresmodification-display-panel.component.ts (HIGH, 49.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "globalupdates/faresvalidation-display-panel": {
+      "group_name": "globalupdates/faresvalidation-display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 46,
+          "bug_count": 24,
+          "bug_ratio": 0.5217391304347826,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 46\n**Bug Fixes**: 24 (52.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 64,
+          "bug_count": 28,
+          "bug_ratio": 0.4375,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 64\n**Bug Fixes**: 28 (43.8% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 110,
+      "total_bug_fixes": 52,
+      "avg_bug_ratio": 0.4727272727272727,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: globalupdates/faresvalidation-display-panel\n**Files**: 2\n**Total Changes**: 110\n**Total Bug Fixes**: 52\n**Average Bug Ratio**: 47.3%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.html (HIGH, 52.2% bug ratio)\n- pkg/src/app/pages/negotiatedfares/globalupdates/faresvalidation-display-panel/faresvalidation-display-panel.component.ts (HIGH, 43.8% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "negotiatedfares/globalupdates": {
+      "group_name": "negotiatedfares/globalupdates",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/globalupdates/validators.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 52,
+          "bug_count": 32,
+          "bug_ratio": 0.6153846153846154,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/globalupdates/validators.ts\n**Risk Level**: HIGH\n**Total Changes**: 52\n**Bug Fixes**: 32 (61.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 70,
+      "total_changes": 52,
+      "total_bug_fixes": 32,
+      "avg_bug_ratio": 0.6153846153846154,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: negotiatedfares/globalupdates\n**Files**: 1\n**Total Changes**: 52\n**Total Bug Fixes**: 32\n**Average Bug Ratio**: 61.5%\n**Files**: - pkg/src/app/pages/negotiatedfares/globalupdates/validators.ts (HIGH, 61.5% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "ruledefinition/display": {
+      "group_name": "ruledefinition/display",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 51,
+          "bug_count": 31,
+          "bug_ratio": 0.6078431372549019,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.html\n**Risk Level**: HIGH\n**Total Changes**: 51\n**Bug Fixes**: 31 (60.8% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.scss",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 31,
+          "bug_count": 18,
+          "bug_ratio": 0.5806451612903226,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.scss\n**Risk Level**: HIGH\n**Total Changes**: 31\n**Bug Fixes**: 18 (58.1% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 84,
+          "bug_count": 44,
+          "bug_ratio": 0.5238095238095238,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 84\n**Bug Fixes**: 44 (52.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 200,
+      "total_changes": 166,
+      "total_bug_fixes": 93,
+      "avg_bug_ratio": 0.5602409638554217,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: ruledefinition/display\n**Files**: 3\n**Total Changes**: 166\n**Total Bug Fixes**: 93\n**Average Bug Ratio**: 56.0%\n**Files**: - pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.html (HIGH, 60.8% bug ratio)\n- pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.scss (HIGH, 58.1% bug ratio)\n- pkg/src/app/pages/negotiatedfares/ruledefinition/display/display.component.ts (HIGH, 52.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "ruledefinition/factory": {
+      "group_name": "ruledefinition/factory",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/ruledefinition/factory/RuleDefFactory.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 38,
+          "bug_count": 28,
+          "bug_ratio": 0.7368421052631579,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/ruledefinition/factory/RuleDefFactory.ts\n**Risk Level**: HIGH\n**Total Changes**: 38\n**Bug Fixes**: 28 (73.7% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 38,
+      "total_bug_fixes": 28,
+      "avg_bug_ratio": 0.7368421052631579,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: ruledefinition/factory\n**Files**: 1\n**Total Changes**: 38\n**Total Bug Fixes**: 28\n**Average Bug Ratio**: 73.7%\n**Files**: - pkg/src/app/pages/negotiatedfares/ruledefinition/factory/RuleDefFactory.ts (HIGH, 73.7% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "ruledefinition/select": {
+      "group_name": "ruledefinition/select",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/ruledefinition/select/select.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 32,
+          "bug_count": 15,
+          "bug_ratio": 0.46875,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/ruledefinition/select/select.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 32\n**Bug Fixes**: 15 (46.9% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 32,
+      "total_bug_fixes": 15,
+      "avg_bug_ratio": 0.46875,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: ruledefinition/select\n**Files**: 1\n**Total Changes**: 32\n**Total Bug Fixes**: 15\n**Average Bug Ratio**: 46.9%\n**Files**: - pkg/src/app/pages/negotiatedfares/ruledefinition/select/select.component.ts (HIGH, 46.9% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "voluntaryChangesRefundsOverride/display-panel": {
+      "group_name": "voluntaryChangesRefundsOverride/display-panel",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.html",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 25,
+          "bug_count": 13,
+          "bug_ratio": 0.52,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.html\n**Risk Level**: HIGH\n**Total Changes**: 25\n**Bug Fixes**: 13 (52.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 51,
+          "bug_count": 26,
+          "bug_ratio": 0.5098039215686274,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 51\n**Bug Fixes**: 26 (51.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 130,
+      "total_changes": 76,
+      "total_bug_fixes": 39,
+      "avg_bug_ratio": 0.5131578947368421,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: voluntaryChangesRefundsOverride/display-panel\n**Files**: 2\n**Total Changes**: 76\n**Total Bug Fixes**: 39\n**Average Bug Ratio**: 51.3%\n**Files**: - pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.html (HIGH, 52.0% bug ratio)\n- pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/display-panel/display-panel.component.ts (HIGH, 51.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "voluntaryChangesRefundsOverride/form": {
+      "group_name": "voluntaryChangesRefundsOverride/form",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/form/form-factory.ts",
+          "risk_level": "HIGH",
+          "risk_score": 70,
+          "total_changes": 57,
+          "bug_count": 31,
+          "bug_ratio": 0.543859649122807,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/form/form-factory.ts\n**Risk Level**: HIGH\n**Total Changes**: 57\n**Bug Fixes**: 31 (54.4% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 70,
+      "total_changes": 57,
+      "total_bug_fixes": 31,
+      "avg_bug_ratio": 0.543859649122807,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: voluntaryChangesRefundsOverride/form\n**Files**: 1\n**Total Changes**: 57\n**Total Bug Fixes**: 31\n**Average Bug Ratio**: 54.4%\n**Files**: - pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/form/form-factory.ts (HIGH, 54.4% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "voluntaryChangesRefundsOverride/vcr-select": {
+      "group_name": "voluntaryChangesRefundsOverride/vcr-select",
+      "files": [
+        {
+          "file_path": "pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/vcr-select/vcr-select.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 26,
+          "bug_count": 12,
+          "bug_ratio": 0.46153846153846156,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/vcr-select/vcr-select.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 26\n**Bug Fixes**: 12 (46.2% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 26,
+      "total_bug_fixes": 12,
+      "avg_bug_ratio": 0.46153846153846156,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: voluntaryChangesRefundsOverride/vcr-select\n**Files**: 1\n**Total Changes**: 26\n**Total Bug Fixes**: 12\n**Average Bug Ratio**: 46.2%\n**Files**: - pkg/src/app/pages/negotiatedfares/voluntaryChangesRefundsOverride/vcr-select/vcr-select.component.ts (HIGH, 46.2% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/fxp-currency-selector": {
+      "group_name": "components/fxp-currency-selector",
+      "files": [
+        {
+          "file_path": "pkg/src/app/shared/components/fxp-currency-selector/fxp-currency-selector.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 27,
+          "bug_count": 16,
+          "bug_ratio": 0.5925925925925926,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/shared/components/fxp-currency-selector/fxp-currency-selector.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 27\n**Bug Fixes**: 16 (59.3% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 27,
+      "total_bug_fixes": 16,
+      "avg_bug_ratio": 0.5925925925925926,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/fxp-currency-selector\n**Files**: 1\n**Total Changes**: 27\n**Total Bug Fixes**: 16\n**Average Bug Ratio**: 59.3%\n**Files**: - pkg/src/app/shared/components/fxp-currency-selector/fxp-currency-selector.component.ts (HIGH, 59.3% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/fxp-passenger-type": {
+      "group_name": "components/fxp-passenger-type",
+      "files": [
+        {
+          "file_path": "pkg/src/app/shared/components/fxp-passenger-type/fxp-passenger-type.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 26,
+          "bug_count": 13,
+          "bug_ratio": 0.5,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/shared/components/fxp-passenger-type/fxp-passenger-type.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 26\n**Bug Fixes**: 13 (50.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 26,
+      "total_bug_fixes": 13,
+      "avg_bug_ratio": 0.5,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/fxp-passenger-type\n**Files**: 1\n**Total Changes**: 26\n**Total Bug Fixes**: 13\n**Average Bug Ratio**: 50.0%\n**Files**: - pkg/src/app/shared/components/fxp-passenger-type/fxp-passenger-type.component.ts (HIGH, 50.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/searchable-carrier": {
+      "group_name": "components/searchable-carrier",
+      "files": [
+        {
+          "file_path": "pkg/src/app/shared/components/searchable-carrier/searchable-carrier.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 29,
+          "bug_count": 13,
+          "bug_ratio": 0.4482758620689655,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/shared/components/searchable-carrier/searchable-carrier.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 29\n**Bug Fixes**: 13 (44.8% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 29,
+      "total_bug_fixes": 13,
+      "avg_bug_ratio": 0.4482758620689655,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/searchable-carrier\n**Files**: 1\n**Total Changes**: 29\n**Total Bug Fixes**: 13\n**Average Bug Ratio**: 44.8%\n**Files**: - pkg/src/app/shared/components/searchable-carrier/searchable-carrier.component.ts (HIGH, 44.8% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/searchable-rule": {
+      "group_name": "components/searchable-rule",
+      "files": [
+        {
+          "file_path": "pkg/src/app/shared/components/searchable-rule/searchable-rule.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 34,
+          "bug_count": 20,
+          "bug_ratio": 0.5882352941176471,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/shared/components/searchable-rule/searchable-rule.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 34\n**Bug Fixes**: 20 (58.8% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 34,
+      "total_bug_fixes": 20,
+      "avg_bug_ratio": 0.5882352941176471,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/searchable-rule\n**Files**: 1\n**Total Changes**: 34\n**Total Bug Fixes**: 20\n**Average Bug Ratio**: 58.8%\n**Files**: - pkg/src/app/shared/components/searchable-rule/searchable-rule.component.ts (HIGH, 58.8% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "components/searchable-tariff": {
+      "group_name": "components/searchable-tariff",
+      "files": [
+        {
+          "file_path": "pkg/src/app/shared/components/searchable-tariff/searchable-tariff.component.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 43,
+          "bug_count": 23,
+          "bug_ratio": 0.5348837209302325,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/app/shared/components/searchable-tariff/searchable-tariff.component.ts\n**Risk Level**: HIGH\n**Total Changes**: 43\n**Bug Fixes**: 23 (53.5% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 60,
+      "total_changes": 43,
+      "total_bug_fixes": 23,
+      "avg_bug_ratio": 0.5348837209302325,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: components/searchable-tariff\n**Files**: 1\n**Total Changes**: 43\n**Total Bug Fixes**: 23\n**Average Bug Ratio**: 53.5%\n**Files**: - pkg/src/app/shared/components/searchable-tariff/searchable-tariff.component.ts (HIGH, 53.5% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    },
+    "pkg/src": {
+      "group_name": "pkg/src",
+      "files": [
+        {
+          "file_path": "pkg/src/main.ts",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 27,
+          "bug_count": 10,
+          "bug_ratio": 0.37037037037037035,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/main.ts\n**Risk Level**: HIGH\n**Total Changes**: 27\n**Bug Fixes**: 10 (37.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        },
+        {
+          "file_path": "pkg/src/styles.scss",
+          "risk_level": "HIGH",
+          "risk_score": 60,
+          "total_changes": 26,
+          "bug_count": 13,
+          "bug_ratio": 0.5,
+          "complexity_score": 0,
+          "genai_analysis_request": "Analyze the bug patterns and provide explanations for this high-risk file:\n\n**File**: pkg/src/styles.scss\n**Risk Level**: HIGH\n**Total Changes**: 26\n**Bug Fixes**: 13 (50.0% of changes)\n**Complexity Score**: 0\n\nPlease provide:\n1. **Bug Pattern Analysis**: What types of bugs commonly occur in this file?\n2. **Root Cause Analysis**: Why does this file have a high bug ratio?\n3. **Code Structure Issues**: What structural problems contribute to bugs?\n4. **Knowledge Gaps**: What knowledge is missing that causes these bugs?\n5. **Prevention Strategies**: How can similar bugs be prevented in the future?\n6. **Explanation Template**: Create a template for explaining this file's logic to new developers.\n\nFocus on practical, actionable insights that can help reduce the bug rate and improve code quality."
+        }
+      ],
+      "group_risk_score": 120,
+      "total_changes": 53,
+      "total_bug_fixes": 23,
+      "avg_bug_ratio": 0.4339622641509434,
+      "genai_group_analysis_request": "Analyze this group of related high-risk files:\n\n**Group**: pkg/src\n**Files**: 2\n**Total Changes**: 53\n**Total Bug Fixes**: 23\n**Average Bug Ratio**: 43.4%\n**Files**: - pkg/src/main.ts (HIGH, 37.0% bug ratio)\n- pkg/src/styles.scss (HIGH, 50.0% bug ratio)\n\nPlease provide:\n1. **Group Pattern Analysis**: What common issues exist across these files?\n2. **Architecture Problems**: Are there architectural issues affecting this group?\n3. **Shared Knowledge Gaps**: What knowledge is missing across this group?\n4. **Cross-File Dependencies**: How do bugs in one file affect others?\n5. **Group Refactoring Strategy**: How can this group be improved?\n6. **Documentation Strategy**: What documentation would help prevent bugs in this group?\n\nFocus on systemic issues and group-level solutions."
+    }
+  },
+  "genai_prompts": [
+    {
+      "type": "overall_analysis",
+      "prompt": "Provide a comprehensive analysis of the code quality and bug patterns in this repository:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\fxp_ui\n**Period**: 12 months\n**Total Files Analyzed**: 1084\n**Critical Files**: 0\n**High Risk Files**: 63\n**File Groups**: 42\n\nPlease provide:\n1. **Overall Code Quality Assessment**: What is the current state of code quality?\n2. **Bug Pattern Trends**: What are the most common types of bugs?\n3. **Risk Hotspot Analysis**: Which areas need immediate attention?\n4. **Process Improvement Recommendations**: How can the development process be improved?\n5. **Knowledge Management Strategy**: What knowledge needs to be captured?\n6. **GenAI Integration Plan**: How can GenAI best assist with this codebase?\n\nFocus on strategic recommendations for improving code quality and reducing bugs.",
+      "priority": "high"
+    },
+    {
+      "type": "bug_pattern_analysis",
+      "prompt": "Analyze the bug patterns across all high-risk files and provide actionable insights:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\fxp_ui\n**Total Bug Fixes**: 1616\n\nPlease provide:\n1. **Bug Classification**: Categorize the types of bugs (UI, logic, data, etc.)\n2. **Recurring Patterns**: What bugs keep happening?\n3. **Bug Prevention Checklist**: Create a checklist to prevent common bugs\n4. **Testing Strategy**: What tests would catch these bugs early?\n5. **Code Review Guidelines**: What should reviewers focus on?\n6. **GenAI Prompt Templates**: Create templates for GenAI to help with bug prevention\n\nFocus on practical, implementable bug prevention strategies.",
+      "priority": "high"
+    },
+    {
+      "type": "knowledge_capture_strategy",
+      "prompt": "Design a comprehensive knowledge capture strategy for this repository:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\fxp_ui\n**High-Risk Groups**: 42\n\nPlease provide:\n1. **Knowledge Prioritization**: Which knowledge should be captured first?\n2. **Documentation Structure**: How should the knowledge be organized?\n3. **GenAI Integration**: How can GenAI help capture and maintain this knowledge?\n4. **Knowledge Transfer Plan**: How to transfer knowledge to team members?\n5. **Maintenance Strategy**: How to keep the knowledge up-to-date?\n6. **Success Metrics**: How to measure the effectiveness of knowledge capture?\n\nFocus on creating a sustainable knowledge management system.",
+      "priority": "medium"
+    }
+  ]
+}

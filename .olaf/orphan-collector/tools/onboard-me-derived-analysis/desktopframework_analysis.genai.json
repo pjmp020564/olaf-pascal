@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "repository": "C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\desktopframework",
+    "analysis_period_months": 12,
+    "analysis_date": "2025-12-31T01:37:26.579217",
+    "total_files_analyzed": 81,
+    "critical_files": 0,
+    "high_files": 2,
+    "meaningful_groups": 0,
+    "min_commits_threshold": 10,
+    "min_bug_fixes_threshold": 5
+  },
+  "file_groups": {},
+  "genai_prompts": [
+    {
+      "type": "overall_analysis",
+      "prompt": "Provide a comprehensive analysis of the code quality and bug patterns in this repository:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\desktopframework\n**Period**: 12 months\n**Total Files Analyzed**: 81\n**Critical Files**: 0\n**High Risk Files**: 2\n**File Groups**: 0\n\nPlease provide:\n1. **Overall Code Quality Assessment**: What is the current state of code quality?\n2. **Bug Pattern Trends**: What are the most common types of bugs?\n3. **Risk Hotspot Analysis**: Which areas need immediate attention?\n4. **Process Improvement Recommendations**: How can the development process be improved?\n5. **Knowledge Management Strategy**: What knowledge needs to be captured?\n6. **GenAI Integration Plan**: How can GenAI best assist with this codebase?\n\nFocus on strategic recommendations for improving code quality and reducing bugs.",
+      "priority": "high"
+    },
+    {
+      "type": "bug_pattern_analysis",
+      "prompt": "Analyze the bug patterns across all high-risk files and provide actionable insights:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\desktopframework\n**Total Bug Fixes**: 0\n\nPlease provide:\n1. **Bug Classification**: Categorize the types of bugs (UI, logic, data, etc.)\n2. **Recurring Patterns**: What bugs keep happening?\n3. **Bug Prevention Checklist**: Create a checklist to prevent common bugs\n4. **Testing Strategy**: What tests would catch these bugs early?\n5. **Code Review Guidelines**: What should reviewers focus on?\n6. **GenAI Prompt Templates**: Create templates for GenAI to help with bug prevention\n\nFocus on practical, implementable bug prevention strategies.",
+      "priority": "high"
+    },
+    {
+      "type": "knowledge_capture_strategy",
+      "prompt": "Design a comprehensive knowledge capture strategy for this repository:\n\n**Repository**: C:\\Users\\ppaccaud\\coderepos\\genai.olaf-pascal-clean\\.olaf\\your-repos\\farexpert\\desktopframework\n**High-Risk Groups**: 0\n\nPlease provide:\n1. **Knowledge Prioritization**: Which knowledge should be captured first?\n2. **Documentation Structure**: How should the knowledge be organized?\n3. **GenAI Integration**: How can GenAI help capture and maintain this knowledge?\n4. **Knowledge Transfer Plan**: How to transfer knowledge to team members?\n5. **Maintenance Strategy**: How to keep the knowledge up-to-date?\n6. **Success Metrics**: How to measure the effectiveness of knowledge capture?\n\nFocus on creating a sustainable knowledge management system.",
+      "priority": "medium"
+    }
+  ]
+}
